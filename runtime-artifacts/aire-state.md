@@ -37,7 +37,7 @@
 ## Branching
 - Base Branch: main
 - Epic Branch: epic/health-endpoint
-- Epic PR: (not raised — raised manually at cycle end via pr-generator)
+- Epic PR: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/2
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
@@ -82,4 +82,4 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - Recorded: 2026-10-22T05:14:02Z
 
 ## Current Status
-Story 1.1 merged and Ready for Testing. Raising Epic PR (epic/health-endpoint → main).
+Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting Epic PR merge.

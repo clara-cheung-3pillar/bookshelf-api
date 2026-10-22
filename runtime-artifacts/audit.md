@@ -248,3 +248,20 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **Story Tracker updated**: 1.1 → Ready for Testing, Merged=yes
 **Epic branch pulled**: epic/health-endpoint fast-forwarded to 69f1478
 **Next**: pr-generator — epic/health-endpoint → main
+
+---
+
+## Epic PR Raised
+
+**Timestamp**: 2026-10-22T05:52:03Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Cycle close — pr-generator
+**Action**: Epic PR raised via pr-generator (cycle-close path, auto-resolved target)
+
+**Epic PR**: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/2
+**Title**: [EPIC] health-endpoint — Add GET /health endpoint
+**Source**: epic/health-endpoint
+**Target**: main
+**Labels**: ai-generated, aire-v1
+**Stories included**: 1.1 (merged, Ready for Testing)
