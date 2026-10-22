@@ -1,0 +1,21 @@
+const { test, beforeEach } = require('node:test');
+const assert = require('node:assert');
+const store = require('../src/store');
+
+beforeEach(() => store.seed());
+
+test('lists the seeded books', () => {
+  assert.equal(store.listBooks().length, 4);
+});
+
+test('lends an available book once', () => {
+  const first = store.lend(1, 'sam');
+  assert.ok(first.loan);
+  assert.equal(store.lend(1, 'alex').error, 'unavailable');
+});
+
+test('returning a loan makes the book available again', () => {
+  const { loan } = store.lend(2, 'sam');
+  store.giveBack(loan.id);
+  assert.equal(store.getBook(2).available, true);
+});
