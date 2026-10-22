@@ -3,7 +3,7 @@
 ## Project Information
 - **Project Type**: Brownfield
 - **Start Date**: 2026-10-22T04:53:00Z
-- **Current Stage**: PLANNING - User Stories
+- **Current Stage**: PLANNING - Workflow Planning
 
 ## Tracker
 - Type: LOCAL
@@ -59,12 +59,30 @@
 | Resiliency Baseline | Yes | Requirements Analysis |
 | Property-Based Testing | Yes (Full) | Requirements Analysis |
 
+## Dependency Graph
+- **Generated**: 2026-10-22T05:24:25Z
+- **Artifact**: spec/plans/dependency-graph.yml
+
+```mermaid
+graph TD
+    1_1["1.1 — Search bookshelf by title and author\n(independently startable)"]
+    1_2["1.2 — Match books by year for 4-digit queries\n(requires 1.1)"]
+    1_3["1.3 — Document ?q in README\n(requires 1.2)"]
+
+    1_1 --> 1_2
+    1_2 --> 1_3
+```
+
+**Ready stories (no unfinished prerequisites)**: 1.1
+**Blocked until 1.1 Done**: 1.2
+**Blocked until 1.2 Done**: 1.3
+
 ## Stage Progress
 - [x] Workspace Detection
 - [x] Reverse Engineering
-- [ ] Requirements Analysis
-- [ ] User Stories
-- [ ] Dependency Graph
+- [x] Requirements Analysis
+- [x] User Stories
+- [x] Dependency Graph
 - [ ] Workflow Planning
 - [ ] Application Design (TBD — conditional)
 - [ ] System-Level Design Stages (TBD — conditional)
@@ -72,7 +90,14 @@
 - [ ] STOP CHECKPOINT
 - [ ] Code Generation (per story, via dev-implement)
 
+## Story Settings
+- team_size: 2
+- story_creation_mode: all-at-once
+- target_story_count: 2
+
 ## Story Tracker
 | Story | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
 |---|---|---|---|---|---|---|---|---|---|
-| (populated after User Stories stage) | | | | | | | | | |
+| 1.1 | Search bookshelf by title and author | none | LOCAL | Ready for Development | — | — | | | 2026-10-22T05:24:25Z |
+| 1.2 | Match books by year for 4-digit search queries | 1.1 | LOCAL | Ready for Development | — | — | | | 2026-10-22T05:24:25Z |
+| 1.3 | Document the ?q search parameter in the README | 1.2 | LOCAL | Ready for Development | — | — | | | 2026-10-22T05:24:25Z |

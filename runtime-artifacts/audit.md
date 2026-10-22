@@ -174,6 +174,81 @@
 
 ---
 
+## Entry 15 — User Stories: Plan + Generation
+
+**Timestamp**: 2026-10-22T05:17:33Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories
+
+**team_size**: 2 (fixed default — not asked)
+**story_creation_mode**: all-at-once (fixed default — not asked)
+**SPIDR axes applied**: Rules (text search vs year match) + Paths (happy path, empty result, base path)
+**Story count question**: Presented. User answered: "2 stories (Recommended)". target_story_count=2 recorded.
+**Plan announced** (auto-approved, no gate): story-generation.md, Feature-Based approach, 2 stories, team_size 2.
+**Generation**: All stories generated at once (all-at-once mode).
+
+**Step 18.5 — Requirements coverage check**:
+- All 10 REQ-IDs covered: REQ-F-01/02/03/04/05/06/07, REQ-NF-01/02/03. PASS.
+
+**Step 18.6 — Granularity check**:
+- Story 1.1: 5 ACs — at ceiling, no violation
+- Story 1.2 (original "Year search and README documentation"): title contained "and" → hard ceiling violation (SPIDR R/I axis)
+- Auto-split applied: Story 1.2 → Story 1.2 (year logic, 3 ACs) + Story 1.3 (README docs, 2 ACs)
+- Deviation from target: 2→3 stories (required by hard sizing ceiling rule, logged per Step 18.6)
+- Post-split granularity check: 1.1=5ACs ✓, 1.2=3ACs ✓, 1.3=2ACs ✓. PASS.
+
+**Coverage re-check post-split**: All 10 REQ-IDs still covered. PASS.
+**GATE 1 presented (awaiting response).**
+
+---
+
+## Entry 17 — Dependency Graph (resumed after worker restart)
+
+**Timestamp**: 2026-10-22T05:26:39Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Dependency Graph
+
+**Action**: Dependency graph generated automatically (no user prompt). Inferred edges:
+- 1.1 → requires: none. Justification: creates searchBooks() and the ?q route integration; independently startable.
+- 1.2 → requires: 1.1. Justification: year matching extends searchBooks() from 1.1; function must exist at runtime.
+- 1.3 → requires: 1.2. Justification: README documents complete ?q behaviour finalized by 1.2 (1.1 transitively required).
+
+**Ready stories (immediately startable)**: 1.1
+**Artifacts**: spec/plans/dependency-graph.yml written; ## Dependency Graph section added to aire-state.md; Story Tracker Requires column stamped.
+**Epic Branch Commit and Push (Step 9)**: executing now.
+
+---
+
+## Entry 16 — GATE 1: Story Set Approved + LOCAL Tracker Push
+
+**Timestamp**: 2026-10-22T05:23:55Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — GATE 1 + Part 3 Push
+
+**Raw user response**: "Approve & Continue"
+**Tracker type**: LOCAL — no external calls. IDs 1.1, 1.2, 1.3 minted locally in the Story Tracker (runtime-artifacts/aire-state.md).
+**Stories pushed to tracker**: LOCAL — 1.1, 1.2, 1.3 recorded with status "Ready for Development".
+**Outcome**: Proceeding to Dependency Graph stage.
+
+---
+
+## Entry 14 — Epic Branch Commit and Push (Requirements Analysis Step 10)
+
+**Timestamp**: 2026-10-22T05:09:37Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Requirements Analysis — Step 10 Epic Branch Commit and Push
+
+**Action**: Committed all planning artifacts to epic/books-search-query-param and pushed to origin.
+**Commit hash**: 1460a87
+**Branch**: epic/books-search-query-param → origin/epic/books-search-query-param
+**Result**: Push succeeded. No Epic PR raised at this point (raised manually at cycle end via pr-generator).
+
+---
+
 ## Entry 7 — Epic Branch Created (Step 4.5)
 
 **Timestamp**: 2026-10-22T04:54:51Z
