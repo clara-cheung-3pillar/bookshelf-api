@@ -14,7 +14,7 @@ npm test
 
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/books` | List every book |
+| GET | `/books` | List every book; add `?q=<term>` to search — matches title, author, or year (4-digit number); matching is case-insensitive |
 | GET | `/books/:id` | One book |
 | POST | `/books` | Add a book (`title`, `author`, optional `year`) |
 | POST | `/books/:id/loans` | Lend a book to a `borrower` |

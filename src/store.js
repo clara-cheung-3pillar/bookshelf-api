@@ -27,6 +27,15 @@ function listBooks() {
   return [...books.values()];
 }
 
+// Story 1.1: title and author matching (case-insensitive substring).
+// Year matching is added in Story 1.2.
+function searchBooks(q) {
+  const lower = q.toLowerCase();
+  return [...books.values()].filter(
+    b => b.title.toLowerCase().includes(lower) || b.author.toLowerCase().includes(lower)
+  );
+}
+
 function getBook(id) {
   return books.get(id) ?? null;
 }
@@ -49,4 +58,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, searchBooks, getBook, lend, giveBack };

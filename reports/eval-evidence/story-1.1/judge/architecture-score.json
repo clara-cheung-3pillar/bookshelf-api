@@ -1,0 +1,43 @@
+{
+  "gate": "J1_architecture",
+  "story": "story-1.1",
+  "generatedAt": "2026-10-22T06:02:15Z",
+  "judgeModel": "claude-3-5-sonnet (AIRE automated review)",
+  "rubricVersion": "1.0.0",
+  "rubricSource": "spec/plans/architecture.md#10-verifiable-constraints",
+  "score": 1.0,
+  "threshold": 0.7,
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "ARCH-01",
+      "metric": "Route delegation, not filtering",
+      "weight": 0.30,
+      "score": 1.0,
+      "evidence": "src/app.js line 9-10: `const { q } = req.query; res.json(q ? store.searchBooks(q) : store.listBooks())` — pure delegation, no filtering expression in the route handler"
+    },
+    {
+      "id": "ARCH-02",
+      "metric": "All filtering logic in the store layer",
+      "weight": 0.30,
+      "score": 1.0,
+      "evidence": "src/app.js diff contains no filter/includes/toLowerCase/regex. All such expressions are in src/store.js searchBooks()."
+    },
+    {
+      "id": "ARCH-03",
+      "metric": "Case-insensitive matching via toLowerCase normalisation",
+      "weight": 0.25,
+      "score": 1.0,
+      "evidence": "src/store.js: `const lower = q.toLowerCase()` then `b.title.toLowerCase().includes(lower) || b.author.toLowerCase().includes(lower)` — both sides normalised"
+    },
+    {
+      "id": "ARCH-04",
+      "metric": "4-digit guard for year matching",
+      "weight": 0.15,
+      "score": "N/A",
+      "reason": "Year matching (/^\\d{4}$/ guard) is not in this story's diff — it is introduced by Story 1.2. Criterion inapplicable per eval-framework.md Section 4.1 rule 5."
+    }
+  ],
+  "applicableWeight": 0.85,
+  "normalisedScore": 1.0
+}

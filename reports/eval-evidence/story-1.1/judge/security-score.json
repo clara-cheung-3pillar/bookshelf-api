@@ -1,0 +1,41 @@
+{
+  "gate": "J2_security",
+  "story": "story-1.1",
+  "generatedAt": "2026-10-22T06:02:15Z",
+  "judgeModel": "claude-3-5-sonnet (AIRE automated review)",
+  "rubricVersion": "1.0.0",
+  "rubricSource": "tests/.evals/rubrics/security-rubric.json",
+  "score": 1.0,
+  "threshold": 0.7,
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "SEC-01",
+      "metric": "No injection via ?q parameter",
+      "weight": 0.35,
+      "score": 1.0,
+      "evidence": "src/store.js searchBooks(): q used only for `.toLowerCase()` and `.includes()` string comparison. Never passed to eval(), shell, database, or file path."
+    },
+    {
+      "id": "SEC-02",
+      "metric": "No new sensitive data exposure",
+      "weight": 0.25,
+      "score": 1.0,
+      "evidence": "searchBooks() returns the same Book shape as listBooks() (id, title, author, year, available). No new fields. Loan/borrower data not exposed."
+    },
+    {
+      "id": "SEC-03",
+      "metric": "No prototype pollution risk",
+      "weight": 0.25,
+      "score": 1.0,
+      "evidence": "q is never used as a property key. Only string methods (.toLowerCase, .includes) are called on it."
+    },
+    {
+      "id": "SEC-04",
+      "metric": "Input handled without crashing on edge values",
+      "weight": 0.15,
+      "score": 1.0,
+      "evidence": "Empty string, whitespace, and long strings all pass through .toLowerCase().includes() without throwing. PBT subset-invariant test (200 random inputs) confirmed no exceptions."
+    }
+  ]
+}

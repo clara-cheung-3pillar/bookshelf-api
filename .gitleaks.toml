@@ -1,0 +1,4 @@
+# gitleaks configuration — minimal default ruleset
+title = "bookshelf-api gitleaks config"
+[extend]
+useDefault = true

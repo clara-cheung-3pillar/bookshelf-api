@@ -1,0 +1,119 @@
+TAP version 13
+# Subtest: lists the seeded books
+ok 1 - lists the seeded books
+  ---
+  duration_ms: 0.801707
+  type: 'test'
+  ...
+# Subtest: lends an available book once
+ok 2 - lends an available book once
+  ---
+  duration_ms: 0.304166
+  type: 'test'
+  ...
+# Subtest: returning a loan makes the book available again
+ok 3 - returning a loan makes the book available again
+  ---
+  duration_ms: 0.120166
+  type: 'test'
+  ...
+# Subtest: searchBooks with empty string returns all books
+ok 4 - searchBooks with empty string returns all books
+  ---
+  duration_ms: 0.1225
+  type: 'test'
+  ...
+# Subtest: searchBooks matches title case-insensitively
+ok 5 - searchBooks matches title case-insensitively
+  ---
+  duration_ms: 0.175416
+  type: 'test'
+  ...
+# Subtest: searchBooks title search case-insensitive — uppercase same as lowercase
+ok 6 - searchBooks title search case-insensitive — uppercase same as lowercase
+  ---
+  duration_ms: 0.092125
+  type: 'test'
+  ...
+# Subtest: searchBooks matches author case-insensitively
+ok 7 - searchBooks matches author case-insensitively
+  ---
+  duration_ms: 0.087999
+  type: 'test'
+  ...
+# Subtest: searchBooks matches partial author name
+ok 8 - searchBooks matches partial author name
+  ---
+  duration_ms: 0.094833
+  type: 'test'
+  ...
+# Subtest: searchBooks returns empty array when nothing matches
+ok 9 - searchBooks returns empty array when nothing matches
+  ---
+  duration_ms: 0.502124
+  type: 'test'
+  ...
+# Subtest: GET /books with no ?q returns all books
+ok 10 - GET /books with no ?q returns all books
+  ---
+  duration_ms: 17.066557
+  type: 'test'
+  ...
+# Subtest: GET /books?q=pragmatic returns The Pragmatic Programmer
+ok 11 - GET /books?q=pragmatic returns The Pragmatic Programmer
+  ---
+  duration_ms: 3.803494
+  type: 'test'
+  ...
+# Subtest: GET /books?q=MARTIN returns 2 books (case-insensitive author match)
+ok 12 - GET /books?q=MARTIN returns 2 books (case-insensitive author match)
+  ---
+  duration_ms: 2.938163
+  type: 'test'
+  ...
+# Subtest: GET /books?q=zzz-no-match returns 200 with empty array
+ok 13 - GET /books?q=zzz-no-match returns 200 with empty array
+  ---
+  duration_ms: 1.627581
+  type: 'test'
+  ...
+# Subtest: PBT subset invariant: searchBooks result is always a subset of listBooks
+ok 14 - PBT subset invariant: searchBooks result is always a subset of listBooks
+  ---
+  duration_ms: 7.960529
+  type: 'test'
+  ...
+# Subtest: PBT empty-string completeness: searchBooks('') === listBooks()
+ok 15 - PBT empty-string completeness: searchBooks('') === listBooks()
+  ---
+  duration_ms: 0.205667
+  type: 'test'
+  ...
+# Subtest: PBT case-insensitivity: upper and lower queries return same count
+ok 16 - PBT case-insensitivity: upper and lower queries return same count
+  ---
+  duration_ms: 5.662075
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.487454
+# start of coverage report
+# -----------------------------------------------------------------------
+# file           | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------------------
+# src            |        |          |         | 
+#  app.js        |  65.12 |   100.00 |   33.33 | 14-16 20-22 26-31 35-37
+#  store.js      | 100.00 |    80.00 |  100.00 | 
+# test           |        |          |         | 
+#  books.test.js | 100.00 |   100.00 |  100.00 | 
+# -----------------------------------------------------------------------
+# all files      |  94.49 |    94.74 |   92.00 | 
+# -----------------------------------------------------------------------
+# end of coverage report
