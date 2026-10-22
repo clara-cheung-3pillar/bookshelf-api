@@ -6,7 +6,8 @@ function createApp() {
   app.use(express.json());
 
   app.get('/books', (req, res) => {
-    res.json(store.listBooks());
+    const { q } = req.query;
+    res.json(q ? store.searchBooks(q) : store.listBooks());
   });
 
   app.get('/books/:id', (req, res) => {

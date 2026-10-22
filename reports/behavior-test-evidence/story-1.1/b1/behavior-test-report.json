@@ -1,0 +1,1382 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;get-/books-with-no-query-parameter-returns-all-books-unchanged",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "GET /books with no query parameter returns all books unchanged",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5829073
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 274249
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79417
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 36153739
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "the client sends GET /books with no query parameters",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:34"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 165123
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 74083
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "the response body is a JSON array containing all 4 seeded books",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:46"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 107373
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "the response shape is identical to a request before the ?q parameter was added",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 326750
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.1",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;unfiltered-path-does-not-run-filtering-logic",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "Unfiltered path does not run filtering logic",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1828538
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 72958
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79124
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1932413
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "the client sends GET /books with no query parameters",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:34"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 97250
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the response is produced by listBooks() with no filtering applied",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:56"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 55957
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "no call to searchBooks() occurs",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:60"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 156957
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.1",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;search-by-partial-title-(lowercase)-returns-matching-books",
+        "keyword": "Scenario",
+        "line": 26,
+        "name": "Search by partial title (lowercase) returns matching books",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 411125
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69166
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 43000
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4711659
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 27,
+            "name": "the client sends GET /books?q=pragmatic",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 401749
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 28,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81792
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "the response body contains exactly 1 book",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:64"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66124
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "that book's title is \"The Pragmatic Programmer\"",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:68"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 240207
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.2",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;search-by-partial-title-finds-no-match-and-returns-empty-array",
+        "keyword": "Scenario",
+        "line": 33,
+        "name": "Search by partial title finds no match and returns empty array",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 386623
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58834
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 39625
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1519497
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 34,
+            "name": "the client sends GET /books?q=nonexistentxyz",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 55207
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 35,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 395749
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 36,
+            "name": "the response body is an empty JSON array []",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:72"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 120249
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.2",
+            "line": 32
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;title-search-is-case-insensitive-—-uppercase-query-returns-same-result-as-lowercase",
+        "keyword": "Scenario",
+        "line": 39,
+        "name": "Title search is case-insensitive — uppercase query returns same result as lowercase",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 328873
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 48583
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1365622
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 40,
+            "name": "the client sends GET /books?q=PRAGMATIC",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 156916
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 46625
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "the response body contains exactly 1 book",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:64"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 52915
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "that book's title is \"The Pragmatic Programmer\"",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:68"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 126749
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.3",
+            "line": 38
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;title-search-is-case-insensitive-—-mixed-case-query-returns-same-result",
+        "keyword": "Scenario",
+        "line": 46,
+        "name": "Title search is case-insensitive — mixed-case query returns same result",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 265207
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44249
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 59874
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1273415
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 47,
+            "name": "the client sends GET /books?q=Pragmatic",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 54957
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 48,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 42624
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 49,
+            "name": "the response body contains exactly 1 book",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:64"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 41916
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "that book's title is \"The Pragmatic Programmer\"",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:68"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 113374
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.3",
+            "line": 45
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;search-by-partial-author-name-returns-all-matching-books",
+        "keyword": "Scenario",
+        "line": 53,
+        "name": "Search by partial author name returns all matching books",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 294415
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 45917
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33959
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1048956
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 54,
+            "name": "the client sends GET /books?q=martin",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 53541
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 55,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 41583
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 56,
+            "name": "the response body contains exactly 2 books",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:64"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 91541
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 57,
+            "name": "the books include \"Designing Data-Intensive Applications\" (author: Martin Kleppmann)",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:76"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 41791
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 58,
+            "name": "the books include \"Refactoring\" (author: Martin Fowler)",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:76"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 97084
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.4",
+            "line": 52
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;author-search-is-case-insensitive-—-uppercase-query-returns-same-matches",
+        "keyword": "Scenario",
+        "line": 61,
+        "name": "Author search is case-insensitive — uppercase query returns same matches",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 359582
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 37958
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29583
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2265580
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 62,
+            "name": "the client sends GET /books?q=MARTIN",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 63,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31542
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "the response body contains exactly 2 books",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:64"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 127542
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.4",
+            "line": 60
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "search-bookshelf-by-title-and-author;search-with-no-matching-results-returns-200-with-empty-array,-not-404",
+        "keyword": "Scenario",
+        "line": 67,
+        "name": "Search with no matching results returns 200 with empty array, not 404",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 709958
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57000
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "the bookshelf is seeded with the standard four books:",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:31"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26250
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "the API is running",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2489205
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 68,
+            "name": "the client sends GET /books?q=zzz-guaranteed-no-match",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38292
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 69,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:42"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30458
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 70,
+            "name": "the response body is an empty JSON array []",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:72"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 100791
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 71,
+            "name": "the response is NOT a 404 error",
+            "match": {
+              "location": "tests/behavior/story-1.1.steps.js:81"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 101083
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1.1.5",
+            "line": 66
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "search-bookshelf-by-title-and-author",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Search bookshelf by title and author",
+    "tags": [],
+    "uri": "spec/behavior/story-1.1.feature"
+  }
+]

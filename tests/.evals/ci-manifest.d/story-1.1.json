@@ -1,0 +1,24 @@
+{
+  "story": "story-1.1",
+  "branch": "story/1.1-search-bookshelf-by-title-and-author",
+  "generatedAt": "2026-10-22T06:02:15Z",
+  "roots": [
+    {
+      "root": ".",
+      "stack": "node",
+      "markerFile": "package.json",
+      "nodeVersion": "22",
+      "installCommands": ["npm install"],
+      "buildCommand": null,
+      "coverageCommand": "node --test --experimental-test-coverage test/books.test.js",
+      "testPaths": ["test/"],
+      "sourcePaths": ["src/"],
+      "tools": ["eslint", "semgrep", "gitleaks"],
+      "toolInstallCommands": {
+        "eslint": "npm install --save-dev eslint @eslint/js globals",
+        "semgrep": "pip install semgrep --break-system-packages",
+        "gitleaks": "curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.27.2/gitleaks_8.27.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz && tar xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks"
+      }
+    }
+  ]
+}

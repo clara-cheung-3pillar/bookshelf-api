@@ -1,0 +1,175 @@
+.....F--UU..............U..................UUUUU..UUUUUUU..UUUUU.
+
+Undefined scenarios:
+  1) 2-digit numeric query does NOT trigger year matching # spec/behavior/story-1.2.feature:29
+       And the books with year 1999 are NOT returned
+  2) All search tests pass (year matching tests included) # spec/behavior/story-1.2.feature:48
+       Given the test suite includes tests for year matching (AC-1.2.1) and the 4-digit guard (AC-1.2.2)
+       When the test suite is run with node --test test/books.test.js
+       Then all tests pass with exit code 0
+       And at least one test covers "searchBooks returns books by year"
+       And at least one test covers "searchBooks does not treat non-4-digit numbers as years"
+  3) README states that ?q matches title and author case-insensitively # spec/behavior/story-1.3.feature:8
+       Given the README.md file exists at the repository root
+       And it contains an Endpoints table
+       When a reader opens the README.md file
+       Then the GET /books row in the Endpoints table references the ?q parameter
+       And the description explicitly states that matching is case-insensitive
+       And the description mentions that title is matched
+       And the description mentions that author is matched
+  4) README states that a 4-digit query also matches by year # spec/behavior/story-1.3.feature:16
+       Given the README.md file exists at the repository root
+       And it contains an Endpoints table
+       When a reader opens the README.md file
+       Then the GET /books row in the Endpoints table references year matching
+       And the description states that a 4-digit query (or "4-digit number") matches by year
+
+Failed scenarios:
+  1) 4-digit year query returns all books published in that year # spec/behavior/story-1.2.feature:13
+       And the response body contains exactly 2 books # tests/behavior/story-1.1.steps.js:64
+           AssertionError [ERR_ASSERTION]: 0 == 2
+               + expected - actual
+           
+               -0
+               +2
+           
+               at World.<anonymous> (/workspace/repo/tests/behavior/story-1.1.steps.js:65:10)
+       And the books do NOT include "Designing Data-Intensive Applications" (year 2017)
+       And the books do NOT include "Accelerate" (year 2018)
+
+8 scenarios (3 passed, 4 undefined, 1 failed)
+65 steps (42 passed, 2 skipped, 20 undefined, 1 failed)
+0m 0.052s (0m 0.027s executing your code)
+
+You can implement missing steps with the snippets below:
+
+Then('the books do NOT include {string} \\(year {int})', function (string, int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the books do NOT include {string} \\(year {float})', function (string, float) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the books with year {int} are NOT returned', function (int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the books with year {float} are NOT returned', function (float) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{int}) and the {int}-digit guard \\(AC-{float}.{int})', function (float, int, int2, float2, int3) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{int}) and the {int}-digit guard \\(AC-{float}.{float})', function (float, int, int2, float2, float3) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{int}) and the {float}-digit guard \\(AC-{float}.{int})', function (float, int, float2, float3, int2) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{int}) and the {float}-digit guard \\(AC-{float}.{float})', function (float, int, float2, float3, float4) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{float}) and the {int}-digit guard \\(AC-{float}.{int})', function (float, float2, int, float3, int2) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{float}) and the {int}-digit guard \\(AC-{float}.{float})', function (float, float2, int, float3, float4) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{float}) and the {float}-digit guard \\(AC-{float}.{int})', function (float, float2, float3, float4, int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the test suite includes tests for year matching \\(AC-{float}.{float}) and the {float}-digit guard \\(AC-{float}.{float})', function (float, float2, float3, float4, float5) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+When('the test suite is run with node --test test\\/books.test.js', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('all tests pass with exit code {int}', function (int) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('all tests pass with exit code {float}', function (float) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('at least one test covers {string}', function (string) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('the README.md file exists at the repository root', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Given('it contains an Endpoints table', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+When('a reader opens the README.md file', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the GET \\/books row in the Endpoints table references the ?q parameter', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the description explicitly states that matching is case-insensitive', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the description mentions that title is matched', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the description mentions that author is matched', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the GET \\/books row in the Endpoints table references year matching', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the description states that a {int}-digit query \\(or {string}) matches by year', function (int, string) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('the description states that a {float}-digit query \\(or {string}) matches by year', function (float, string) {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+

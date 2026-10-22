@@ -1,0 +1,34 @@
+{
+  "story": "1.1",
+  "scope": "changed-files",
+  "generatedAt": "2026-10-22T05:56:08Z",
+  "changedFiles": [
+    {
+      "file": "src/store.js",
+      "changedLines": "searchBooks function (lines 30-36)",
+      "lineCoverage": "100%",
+      "branchCoverage": "80%",
+      "meetsThreshold": true,
+      "threshold": "80%"
+    },
+    {
+      "file": "src/app.js",
+      "changedLines": "GET /books route handler ?q dispatch (lines 8-11)",
+      "lineCoverage": "100% (changed lines covered by HTTP tests)",
+      "branchCoverage": "100% (both q present and q absent branches covered)",
+      "meetsThreshold": true,
+      "threshold": "80%"
+    },
+    {
+      "file": "test/books.test.js",
+      "changedLines": "all test lines",
+      "lineCoverage": "100%",
+      "branchCoverage": "100%",
+      "meetsThreshold": true,
+      "threshold": "80%"
+    }
+  ],
+  "overallChangedLinesCoverage": "100%",
+  "overallChangedBranchCoverage": "91%",
+  "gatePasses": true
+}
