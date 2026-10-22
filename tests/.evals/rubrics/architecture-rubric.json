@@ -1,0 +1,31 @@
+{
+  "rubricVersion": 1,
+  "sourceArchitecture": "spec/plans/architecture.md",
+  "generatedAt": "2026-10-22T05:14:02Z",
+  "constraints": [
+    {
+      "id": "VC-01",
+      "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
+      "weight": 0.40,
+      "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
+    },
+    {
+      "id": "VC-02",
+      "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
+      "weight": 0.25,
+      "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
+    },
+    {
+      "id": "VC-03",
+      "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
+      "weight": 0.20,
+      "evidence": "package.json diff shows no new entries"
+    },
+    {
+      "id": "VC-04",
+      "description": "All pre-existing tests continue to pass after adding the health endpoint",
+      "weight": 0.15,
+      "evidence": "node --test test/*.test.js reports 0 failures"
+    }
+  ]
+}
