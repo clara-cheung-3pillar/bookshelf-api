@@ -1,0 +1,31 @@
+{
+  "rubricName": "Security — OWASP Top 10:2025 — bookshelf-api",
+  "rubricVersion": "1.0.0",
+  "derivedFrom": ["OWASP Top 10:2025", "spec/plans/architecture.md"],
+  "evalCriteria": [
+    {
+      "id": "SEC-01",
+      "owasp": "A02:2025",
+      "metric": "Security Misconfiguration",
+      "weight": 0.30,
+      "prompt": "Check every changed route handler in the diff. Score 0 if any handler (a) trusts a req.body field without validating its type and range before using it, (b) echoes back raw user input in a success response without stripping unexpected fields, or (c) exposes stack traces or internal error details in any error response body. Cite the file and line.",
+      "source": "https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/"
+    },
+    {
+      "id": "SEC-02",
+      "owasp": "A06:2025",
+      "metric": "Insecure Design",
+      "weight": 0.40,
+      "prompt": "Review the return-check enforcement logic in the POST /books/:id/reviews handler and its delegated store function. Score 0 if (a) the borrower eligibility check (completed loan) can be bypassed by supplying a borrower name that partially matches a loan record (e.g., the match is case-insensitive when loans are case-sensitive, or uses .includes() instead of ===), or (b) the duplicate-review guard can be bypassed by any combination of inputs that the store's comparison logic treats as different but business logic should treat as the same. Cite the file and line.",
+      "source": "https://owasp.org/Top10/2025/A06_2025-Insecure_Design/"
+    },
+    {
+      "id": "SEC-03",
+      "owasp": "A10:2025",
+      "metric": "Mishandling of Exceptional Conditions",
+      "weight": 0.30,
+      "prompt": "Check every error response in the changed review route handlers. Score 0 if any error branch (a) returns an HTTP 200 instead of the correct 4xx status code, (b) returns a body that is not a JSON object with an `error` key, or (c) propagates an unhandled exception that would result in an uncaught error or a 500 with no body. Cite the file and line.",
+      "source": "https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/"
+    }
+  ]
+}

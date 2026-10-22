@@ -1,0 +1,35 @@
+{
+  "rubricName": "Architectural Alignment — bookshelf-api book review feature",
+  "rubricVersion": "1.0.0",
+  "derivedFrom": ["spec/plans/architecture.md#10-verifiable-constraints"],
+  "evalCriteria": [
+    {
+      "id": "ARCH-01",
+      "metric": "Store encapsulation",
+      "weight": 0.30,
+      "prompt": "In the diff for src/app.js, no reference to `reviews` (the Map variable) appears. All review-related store calls go through store.addReview(), store.listReviews(), or store.getAverageRating(). Score 0 if any direct Map access appears in src/app.js.",
+      "source": "spec/plans/architecture.md Section 3 (Layering and Boundaries)"
+    },
+    {
+      "id": "ARCH-02",
+      "metric": "Input validation before store access",
+      "weight": 0.25,
+      "prompt": "In the route handler for POST /books/:id/reviews, a guard clause returning 400 for invalid input appears before the first store.* call. Score 0 if a store function is called before the validation guard.",
+      "source": "requirements.md REQ-NF-01; spec/plans/architecture.md Section 6 (Validation order)"
+    },
+    {
+      "id": "ARCH-03",
+      "metric": "Consistent error shape",
+      "weight": 0.20,
+      "prompt": "All res.status(...).json(...) calls in the review route handlers pass an object with exactly the key `error`. Score 0 for any error response with a different shape (e.g., { message: '...' }, or a non-object body).",
+      "source": "requirements.md REQ-NF-02; spec/plans/architecture.md Section 5 (Error model)"
+    },
+    {
+      "id": "ARCH-04",
+      "metric": "Business logic in store layer",
+      "weight": 0.25,
+      "prompt": "The diff for src/app.js contains no inline logic for checking loans, detecting duplicates, or computing averages — those are delegated to store functions. Score 0 if any such logic appears in src/app.js directly.",
+      "source": "spec/plans/architecture.md Section 3 (Layering and Boundaries); requirements.md REQ-F-01"
+    }
+  ]
+}

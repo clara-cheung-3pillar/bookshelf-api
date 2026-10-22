@@ -222,6 +222,56 @@ Documents found on Atlas (all unrelated — Helix internal QA docs):
 
 **Auto-approved — no gate**
 
+---
+
+## Entry 14 — STOP CHECKPOINT: architecture.md, rubrics, CI/CD opt-out
+
+**Timestamp**: 2026-10-22T05:18:05Z
+**User Email**: clara.cheung@3pillarglobal.com
+**Stage**: STOP CHECKPOINT
+**Action**: Step 1.2 CI/CD opt-in asked; Steps 1.3-1.6 artifacts written
+
+**CI/CD opt-in response**: No — skip (user opt-out). Recorded: Enabled: No, Source: user opt-out.
+**Step 1.3**: spec/behavior.feature written (3 cross-story scenarios, @REQ-F-01/@REQ-F-02/@REQ-F-04)
+**Step 1.4**: spec/plans/architecture.md written (version 1.0.0, 4 sections, 4 verifiable constraints ARCH-01–ARCH-04)
+**Step 1.5**: tests/.evals/rubrics/architecture-rubric.json derived mechanically from Section 10; tests/.evals/rubrics/security-rubric.json created (3 OWASP Top 10:2025 criteria); tests/.evals/config.json written
+**Step 1.6**: SKIPPED (CI/CD opted out)
+
+---
+
+## Entry 15 — STOP CHECKPOINT: Behaviour Specs and Test Plans (Step 1.7)
+
+**Timestamp**: 2026-10-22T05:25:04Z
+**User Email**: clara.cheung@3pillarglobal.com
+**Stage**: STOP CHECKPOINT — Step 1.7
+**Action**: Per-story behavior specs and manual test plans generated (WORKFLOW MODE — no ve branch, no ve PR)
+
+**Story 1.1 behavior spec**: spec/behavior/story-1.1.feature — 6 scenarios, AC-1 through AC-5 fully tagged
+**Story 1.2 behavior spec**: spec/behavior/story-1.2.feature — 12 scenarios, AC-1 through AC-5 fully tagged
+
+**Story 1.1 test plans**: spec/test-plans/story-1.1-read-reviews-and-average-rating/
+  - integration-test-steps.md (6 test cases: TC-INT-01–TC-INT-06)
+  - api-test-steps.md (6 test cases: TC-API-01–TC-API-06)
+  - e2e-test-steps.md (4 test cases: TC-E2E-01–TC-E2E-04)
+  - security-test-steps.md (3 test cases: TC-SEC-01–TC-SEC-03)
+  - Contract: N/A (single service); Performance: N/A; Accessibility: N/A
+
+**Story 1.2 test plans**: spec/test-plans/story-1.2-submit-a-review/
+  - integration-test-steps.md (7 test cases: TC-INT-01–TC-INT-07)
+  - api-test-steps.md (10 test cases: TC-API-01–TC-API-10)
+  - e2e-test-steps.md (3 test cases: TC-E2E-01–TC-E2E-03)
+  - security-test-steps.md (4 test cases: TC-SEC-01–TC-SEC-04)
+  - Contract: N/A (single service); Performance: N/A; Accessibility: N/A
+
+**Mode**: workflow (invoked by the STOP CHECKPOINT specs and test-plans stage) — no Verification Engineer approval, no Verification Engineer branch, no Verification Engineer PR
+
+**AC coverage check**:
+  - Story 1.1: AC-1 through AC-5 all covered by ≥1 scenario AND ≥1 test case — PASS
+  - Story 1.2: AC-1 through AC-5 all covered by ≥1 scenario AND ≥1 test case — PASS
+
+**Complete Raw Response**: Continue to Next Stage (Approve & Continue)
+
+
 
 
 

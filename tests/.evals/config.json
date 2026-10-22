@@ -1,0 +1,13 @@
+{
+  "projectName": "bookshelf-api",
+  "stack": "nodejs-express",
+  "rubricVersion": "1.0.0",
+  "unitTestCoverageMin": 80,
+  "llmJudgeArchitectureScoreMin": 0.75,
+  "llmJudgeSecurityScoreMin": 0.85,
+  "securityVulnerabilitiesAllowed": 0,
+  "rubrics": {
+    "architecture": "tests/.evals/rubrics/architecture-rubric.json",
+    "security": "tests/.evals/rubrics/security-rubric.json"
+  }
+}
