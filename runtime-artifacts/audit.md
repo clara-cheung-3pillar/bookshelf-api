@@ -203,6 +203,18 @@
 
 ---
 
+## Entry 22 — CI/CD Disabled (user instruction)
+
+**Timestamp**: 2026-10-22T06:10:30Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Post-STOP CHECKPOINT fix
+
+**Raw user instruction**: "The token cannot push GitHub workflow files, and that will not change. Please turn CI/CD off for this cycle: remove the .github/workflows files from the epic and story branches (amend or add a commit), record CI/CD as disabled in aire-state.md, then push both branches and raise the story 1.1 pull request into the epic branch."
+**Action**: Removed .github/workflows/agentic-eval-pipeline.yml from epic branch. Updated aire-state.md CI/CD Configuration to Enabled: No. Committed as fix(ci) commit. Same removal applied to story branch.
+
+---
+
 ## Entry 19 — STOP CHECKPOINT (Steps 1.2–1.7)
 
 **Timestamp**: 2026-10-22T05:37:40Z

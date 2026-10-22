@@ -44,9 +44,9 @@
 - new-references/: empty (user skipped)
 
 ## CI/CD Configuration
-- Enabled: Yes
-- Source: user opt-in
-- Decided At: 2026-10-22T05:29:44Z
+- Enabled: No
+- Source: user opt-out (PAT lacks `workflow` scope; cannot push .github/workflows/ files)
+- Decided At: 2026-10-22T06:10:30Z
 
 ## Reverse Engineering Status
 - [x] Reverse Engineering — Completed on 2026-10-22T04:57:36Z
