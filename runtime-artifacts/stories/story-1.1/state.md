@@ -28,12 +28,12 @@
 - [x] Gate chain (regression PASS, D1-D7 PASS, J1=1.00 PASS, J2=1.00 PASS)
 - [x] Code Review v1 — APPROVED (zero findings)
 - [x] Commit (c1fb2c4)
-- [ ] Push + PR (CI disabled; removing workflow file before push)
-- [ ] PR Review
+- [x] Push + PR — https://github.com/clara-cheung-3pillar/bookshelf-api/pull/3
+- [x] PR Review — auto COMMENT posted on PR #3
 
 ## PR
-- **PR URL**: (not yet raised)
-- **Merged**: —
+- **PR URL**: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/3
+- **Merged**: no
 
 ## Self-Healing Counters
 - SH-LOOP-1 (unit tests): 0/3
