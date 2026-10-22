@@ -18,8 +18,8 @@
 - Cut from: epic/health-endpoint
 
 ## PR
-- PR URL: —
-- Merged: —
+- PR URL: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1
+- Merged: no
 
 ## Progress
 - [ ] Baseline regression captured
@@ -35,7 +35,7 @@
 - [ ] Static eval D1-D7 pass
 - [ ] J1/J2 judge gates pass
 - [ ] Code review clean
-- [ ] Committed and PR raised
+- [x] Committed and PR raised
 
 ## Self-Healing Counters
 - SH-LOOP-1 (unit tests): 0/3
