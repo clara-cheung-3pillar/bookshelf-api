@@ -1,0 +1,55 @@
+{
+  "evalFrameworkVersion": "1.0",
+  "scope": "bookshelf-api search feature",
+  "retryLimitForSelfRepair": 3,
+  "thresholds": {
+    "unitTestCoverageMin": 80,
+    "lintErrorsAllowedDelta": 0,
+    "semgrepFindingsAllowed": { "ERROR": 0, "WARNING": 5 },
+    "dependencyVulnerabilitiesAllowed": { "critical": 0, "high": 0 },
+    "disallowedLicenses": ["GPL-2.0", "GPL-3.0", "AGPL-3.0"],
+    "maxCyclomaticComplexity": 10,
+    "secretFindingsAllowed": 0,
+    "behaviorScenarioPassRateMin": 100,
+    "llmJudgeArchitectureScoreMin": 0.70,
+    "llmJudgeSecurityScoreMin": 0.70,
+    "securityVulnerabilitiesAllowed": 0
+  },
+  "behavior": {
+    "containerRuntime": "docker",
+    "image": "aire-behavior:latest",
+    "containerfile": "tests/.evals/behavior/Containerfile",
+    "entrypoint": "tests/.evals/behavior/run.sh"
+  },
+  "sonarqube": {
+    "enabled": false
+  },
+  "playwright": {
+    "enabled": false,
+    "startCommand": null,
+    "readinessUrl": null,
+    "testCommand": null,
+    "backendStartCommand": null,
+    "backendReadinessUrl": null
+  },
+  "ci": {
+    "manifestState": "resolved",
+    "baseBranch": "main",
+    "integrationBranchPrefixes": ["epic/", "story/", "ve/"],
+    "gates": ["D1_lint", "D2_types", "D3_sast", "D4_deps", "D5_licenses", "D6_complexity", "D7_secrets"],
+    "roots": [
+      {
+        "root": ".",
+        "stack": "node",
+        "markerFile": "package.json",
+        "nodeVersion": "22",
+        "installCommands": ["npm install"],
+        "buildCommand": "N/A",
+        "coverageCommand": "node --test --experimental-test-coverage test/books.test.js",
+        "testPaths": ["test/"],
+        "sourcePaths": ["src/"],
+        "toolInstallCommands": ["npm install -g semgrep || true", "npm install -g gitleaks || true"]
+      }
+    ]
+  }
+}

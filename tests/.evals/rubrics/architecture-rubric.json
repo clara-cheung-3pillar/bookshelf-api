@@ -1,0 +1,35 @@
+{
+  "rubricName": "Architectural Alignment — bookshelf-api search feature",
+  "rubricVersion": "1.0.0",
+  "derivedFrom": ["spec/plans/architecture.md#10-verifiable-constraints"],
+  "evalCriteria": [
+    {
+      "id": "ARCH-01",
+      "metric": "Route delegation, not filtering",
+      "weight": 0.30,
+      "prompt": "In src/app.js, the GET /books route body is a conditional dispatch to store.searchBooks or store.listBooks. Any call to Array.prototype.filter, String.prototype.includes, or String.prototype.toLowerCase inside a route handler scores 0.",
+      "source": "spec/plans/architecture.md Section 10 ARCH-01"
+    },
+    {
+      "id": "ARCH-02",
+      "metric": "All filtering logic in the store layer",
+      "weight": 0.30,
+      "prompt": "src/app.js diff contains no filtering expression (no .filter(), .includes(), .toLowerCase(), regex). Score 0 if any such expression appears in the router.",
+      "source": "spec/plans/architecture.md Section 10 ARCH-02"
+    },
+    {
+      "id": "ARCH-03",
+      "metric": "Case-insensitive matching via lowercase normalisation",
+      "weight": 0.25,
+      "prompt": "The implementation calls .toLowerCase() (or equivalent) on both the query and the field values before comparing. An implementation that only lowercases one side scores 0.",
+      "source": "spec/plans/architecture.md Section 10 ARCH-03"
+    },
+    {
+      "id": "ARCH-04",
+      "metric": "4-digit guard for year matching",
+      "weight": 0.15,
+      "prompt": "searchBooks contains a guard that tests q against /^\\d{4}$/ before comparing against book.year. A direct Number(q) comparison without such a guard scores 0; a guard admitting strings shorter or longer than 4 digits also scores 0.",
+      "source": "spec/plans/architecture.md Section 10 ARCH-04"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 ## Project Information
 - **Project Type**: Brownfield
 - **Start Date**: 2026-10-22T04:53:00Z
-- **Current Stage**: PLANNING - Workflow Planning
+- **Current Stage**: IMPLEMENTATION - Design complete — awaiting dev-implement
 
 ## Tracker
 - Type: LOCAL
@@ -44,7 +44,9 @@
 - new-references/: empty (user skipped)
 
 ## CI/CD Configuration
-- Enabled: (pending Step 1.2 opt-in at STOP CHECKPOINT)
+- Enabled: Yes
+- Source: user opt-in
+- Decided At: 2026-10-22T05:29:44Z
 
 ## Reverse Engineering Status
 - [x] Reverse Engineering — Completed on 2026-10-22T04:57:36Z
@@ -77,18 +79,29 @@ graph TD
 **Blocked until 1.1 Done**: 1.2
 **Blocked until 1.2 Done**: 1.3
 
+## Execution Plan Summary
+- **Total Stages**: 11 assessed
+- **Stages to Execute**: Behaviour Specs and Test Plans, Code Generation (per story)
+- **Stages to Skip**: Application Design, Functional Design, NFR Requirements, NFR Design, Infrastructure Design
+
 ## Stage Progress
+
+### PLANNING PHASE
 - [x] Workspace Detection
-- [x] Reverse Engineering
+- [x] Reverse Engineering (local generation)
 - [x] Requirements Analysis
-- [x] User Stories
+- [x] User Stories (3 stories, GATE 1 approved)
 - [x] Dependency Graph
-- [ ] Workflow Planning
-- [ ] Application Design (TBD — conditional)
-- [ ] System-Level Design Stages (TBD — conditional)
-- [ ] Behaviour Specs and Test Plans
-- [ ] STOP CHECKPOINT
-- [ ] Code Generation (per story, via dev-implement)
+- [x] Workflow Planning
+
+### IMPLEMENTATION PHASE
+- [ ] Application Design — SKIP (within existing component boundaries)
+- [ ] Functional Design — SKIP (no new data models or complex logic)
+- [ ] NFR Requirements — SKIP (existing NFRs sufficient)
+- [ ] NFR Design — SKIP (NFR Requirements skipped)
+- [ ] Infrastructure Design — SKIP (no infra changes)
+- [x] Behaviour Specs and Test Plans — COMPLETED 2026-10-22T05:42:51Z
+- [ ] Code Generation — EXECUTE (per story, via dev-implement)
 
 ## Story Settings
 - team_size: 2

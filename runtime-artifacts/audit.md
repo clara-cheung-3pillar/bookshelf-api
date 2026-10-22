@@ -203,6 +203,73 @@
 
 ---
 
+## Entry 19 — STOP CHECKPOINT (Steps 1.2–1.7)
+
+**Timestamp**: 2026-10-22T05:37:40Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP CHECKPOINT
+
+**Step 1.2 — CI/CD Opt-In**: Question presented in chat. Raw user response: "Yes". Recorded: Enabled: Yes, Source: user opt-in.
+
+**Step 1.3 — spec/behavior.feature**: Written. One genuine cross-unit scenario (4-digit q that also appears in title tests the union of year+text matching across stories 1.1 and 1.2). Plus one non-4-digit guard scenario.
+
+**Step 1.4 — spec/plans/architecture.md**: Written v1.0.0. Assembled from RE artifacts + requirements.md + stories.md. All 4 design stages were skipped (noted explicitly per stage). Section 10: 4 verifiable constraints (ARCH-01 through ARCH-04), weights summing to 1.0. Two inline Mermaid diagrams validated.
+
+**Step 1.5 — Rubrics + config.json**:
+- tests/.evals/rubrics/architecture-rubric.json — derived 1:1 from architecture.md Section 10 (4 criteria)
+- tests/.evals/rubrics/security-rubric.json — derived from OWASP Top 10:2025 for Node.js/Express (4 criteria)
+- tests/.evals/config.json — ci.manifestState: resolved; stack: node 22; install: npm install (no lockfile found); coverage: node --experimental-test-coverage
+
+**Step 1.6 — CI pipeline generated**:
+- .github/workflows/agentic-eval-pipeline.yml — copied from template, slots substituted (BASE_BRANCH=main, PR_BRANCH_FILTERS for epic/story/ve branches)
+- tests/.evals/scripts/*.sh — all 12 scripts copied from templates/ci/
+- tests/.evals/behavior/Containerfile + run.sh — copied from templates
+- validate-pipeline.sh run: V14 (no unresolved slots) PASS; V1 (YAML parse) skipped (python yaml not installed); V2 (actionlint) not available; all other checks PASS
+- Section 4.1.2 setup gate emitted verbatim in plain text. Raw user response: "skip — continue without SonarQube". Sonarqube.enabled remains false.
+
+**Step 1.7 — Behaviour Specs and Test Plans (ve-implement WORKFLOW MODE)**:
+- spec/behavior/story-1.1.feature: 9 scenarios, covers all 5 ACs
+- spec/behavior/story-1.2.feature: 6 scenarios, covers all 3 ACs
+- spec/behavior/story-1.3.feature: 2 scenarios, covers all 2 ACs
+- spec/test-plans/1.1-search-bookshelf-by-title-and-author/test-plan.md: 7 test cases
+- spec/test-plans/1.2-match-books-by-year-for-4-digit-search-queries/test-plan.md: 6 test cases
+- spec/test-plans/1.3-document-the-q-search-parameter-in-the-readme/test-plan.md: 5 test cases
+- AC coverage check: 10/10 ACs covered (every AC has ≥1 scenario and ≥1 test case). PASS.
+- Approve/Request-Changes checkpoint: SKIPPED (workflow mode — gate covers the whole set)
+- Mode: workflow (invoked by STOP CHECKPOINT) — no Verification Engineer branch, no Verification Engineer PR
+
+**Approval gate presented (awaiting response).**
+
+---
+
+## Entry 20 — Behaviour Specs and Test Plans Approved
+
+**Timestamp**: 2026-10-22T05:42:51Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP CHECKPOINT — Step 1.7 Approval Gate
+
+**Raw user response**: "Approve & Continue"
+**Outcome**: Specs and test plans approved. Proceeding to design commit and Development Handoff.
+
+---
+
+## Entry 18 — Workflow Planning
+
+**Timestamp**: 2026-10-22T05:26:39Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Workflow Planning
+
+**Analysis**: Single-component additive change. Risk: Low.
+**Stages to EXECUTE**: Behaviour Specs and Test Plans (mandatory), Code Generation (per story via dev-implement).
+**Stages to SKIP**: Application Design (within existing boundaries), Functional Design (no new data models), NFR Requirements (no new NFR surface), NFR Design (NFR skipped), Infrastructure Design (no infra).
+**Artifact**: spec/plans/executions.md written. Plan announced (automatic — no gate).
+**Outcome**: Proceeding to STOP CHECKPOINT (Behaviour Specs and Test Plans).
+
+---
+
 ## Entry 17 — Dependency Graph (resumed after worker restart)
 
 **Timestamp**: 2026-10-22T05:26:39Z

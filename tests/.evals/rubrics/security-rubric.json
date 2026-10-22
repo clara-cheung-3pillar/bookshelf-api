@@ -1,0 +1,35 @@
+{
+  "rubricName": "Security Alignment — bookshelf-api (OWASP Top 10:2025, Node.js/Express)",
+  "rubricVersion": "1.0.0",
+  "derivedFrom": ["OWASP Top 10:2025", "spec/plans/technology-stack.md", "spec/plans/atlas-deep-dive.md"],
+  "evalCriteria": [
+    {
+      "id": "SEC-01",
+      "metric": "No injection via ?q parameter",
+      "weight": 0.35,
+      "prompt": "The ?q query parameter is used only as a plain string for in-memory comparison; it is never passed to a shell command, eval(), require(), file path, or database query. Score 0 if q is used in any context other than string comparison.",
+      "source": "OWASP A03:2021 Injection; spec/plans/requirements.md REQ-NF-02"
+    },
+    {
+      "id": "SEC-02",
+      "metric": "No new sensitive data exposure",
+      "weight": 0.25,
+      "prompt": "The search response returns the same Book fields as listBooks() (id, title, author, year, available). No new fields, no internal state, no loan or borrower data is leaked through the search path. Score 0 if searchBooks() or the route returns any additional fields not present in the existing listBooks() response.",
+      "source": "OWASP A02:2021 Cryptographic Failures / Data Exposure"
+    },
+    {
+      "id": "SEC-03",
+      "metric": "No prototype pollution risk",
+      "weight": 0.25,
+      "prompt": "The search implementation does not use Object.assign, object spread, or any dynamic key access using q as a key. Score 0 if q is used as a property name on any object.",
+      "source": "OWASP A03:2021 Injection (Prototype Pollution)"
+    },
+    {
+      "id": "SEC-04",
+      "metric": "Input handled without crashing on edge values",
+      "weight": 0.15,
+      "prompt": "searchBooks(q) handles empty string, whitespace-only, and excessively long strings without throwing. Score 0 if the function can throw an uncaught exception for any string value of q.",
+      "source": "OWASP A05:2021 Security Misconfiguration"
+    }
+  ]
+}
