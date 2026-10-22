@@ -56,7 +56,7 @@
 
 | Story ID | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Add GET /health endpoint | none | LOCAL | Ready for Development | — | — | — | — | 2026-10-22T05:10:35Z |
+| 1.1 | Add GET /health endpoint | none | LOCAL | Ready for Testing | https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1 | yes | 2026-10-22T05:29:58Z | 2026-10-22T05:52:03Z | 2026-10-22T05:52:03Z |
 
 ## Dependency Graph
 
@@ -82,4 +82,4 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - Recorded: 2026-10-22T05:14:02Z
 
 ## Current Status
-Design complete — awaiting dev-implement
+Story 1.1 merged and Ready for Testing. Raising Epic PR (epic/health-endpoint → main).

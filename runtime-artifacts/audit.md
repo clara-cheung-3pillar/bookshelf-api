@@ -230,3 +230,21 @@ Artifacts:
 ve-implement mode: workflow (invoked by STOP CHECKPOINT — no ve branch, no ve PR)
 AC coverage gate: all 5 ACs covered. PASS.
 Approve / Request Changes checkpoint: automatic (workflow mode)
+
+---
+
+## Story 1.1 — PR Merged / Story Ready for Testing
+
+**Timestamp**: 2026-10-22T05:52:03Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Cycle close
+**Action**: PR #1 confirmed merged; story marked Ready for Testing; raising Epic PR
+
+**COMPLETE RAW USER INPUT**:
+> PR #1 is merged into epic/health-endpoint, and story 1.1 is the only story. Please close the cycle: mark the story done, then raise the epic pull request from epic/health-endpoint into main with pr-generator.
+
+**PR merge verified**: state=MERGED, mergedAt=2026-10-22T05:45:38Z, merge commit=69f1478
+**Story Tracker updated**: 1.1 → Ready for Testing, Merged=yes
+**Epic branch pulled**: epic/health-endpoint fast-forwarded to 69f1478
+**Next**: pr-generator — epic/health-endpoint → main

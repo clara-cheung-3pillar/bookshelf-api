@@ -8,7 +8,7 @@
 
 ## Claim
 - Tracker: LOCAL (no external tracker — Story 1.1 is local-only)
-- Status: In Development
+- Status: Ready for Testing
 - Start: 2026-10-22T05:29:58Z
 - Assignee: clara.cheung@3pillarglobal.com
 - Claimed at: 2026-10-22T05:29:58Z
@@ -19,7 +19,7 @@
 
 ## PR
 - PR URL: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1
-- Merged: no
+- Merged: yes (2026-10-22T05:45:38Z, merge commit 69f1478)
 
 ## Progress
 - [ ] Baseline regression captured
