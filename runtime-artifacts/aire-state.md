@@ -43,13 +43,37 @@
 - Existing Knowledge: No
 - New References: No
 
+## Team Settings
+- team_size: 2 (fixed — not asked)
+- story_creation_mode: all-at-once (fixed — not asked)
+- target_story_count: 2
+
+## Story Tracker
+
+| Story | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.1 | Read reviews and average rating | none | LOCAL | Ready for Development | — | — | | | 2026-10-22 05:05 |
+| 1.2 | Submit a review | 1.1 | LOCAL | Ready for Development | — | — | | | 2026-10-22 05:05 |
+
+## Dependency Graph
+
+```mermaid
+graph TD
+    S11["1.1 Read reviews and average rating\n(no prerequisites — start immediately)"]
+    S12["1.2 Submit a review\n(requires 1.1)"]
+    S11 --> S12
+```
+
+**Ready to start now**: Story 1.1 (no prerequisites)
+**Blocked until 1.1 is Done**: Story 1.2
+
 ## Stage Progress
 ### PLANNING PHASE
 - [x] Workspace Detection
 - [x] Reverse Engineering (brownfield — local generation)
 - [x] Requirements Analysis
-- [ ] User Stories
-- [ ] Dependency Graph
+- [x] User Stories (GATE 1 approved)
+- [x] Dependency Graph
 - [ ] Workflow Planning
 
 ## Current Phase

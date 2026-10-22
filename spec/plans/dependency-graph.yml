@@ -1,0 +1,24 @@
+version: 1
+generated_at: "2026-10-22T05:11:58Z"
+team_size: 2
+
+shared_files:
+  - src/store.js    # both stories touch the store — 1.1 adds the reviews Map; 1.2 calls addReview/listReviews
+  - src/app.js      # both stories add routes
+
+stories:
+  - id: "1.1"
+    title: "Read reviews and average rating"
+    tracker_id: LOCAL
+    requires: []
+    enables:
+      - "1.2"
+    justification: "No prerequisites — introduces the review store and read endpoints from scratch."
+
+  - id: "1.2"
+    title: "Submit a review"
+    tracker_id: LOCAL
+    requires:
+      - "1.1"
+    enables: []
+    justification: "1.2 requires 1.1 — POST /books/:id/reviews calls store.addReview() and store.listReviews() (for the duplicate check), both introduced in Story 1.1."
