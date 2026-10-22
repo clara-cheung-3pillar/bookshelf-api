@@ -74,7 +74,12 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - [x] Requirements Analysis
 - [x] User Stories — GATE 1 approved 2026-10-22T05:10:35Z
 - [x] Dependency Graph — 2026-10-22T05:10:35Z
-- [ ] Workflow Planning
+- [x] Workflow Planning — 2026-10-22T05:10:35Z
+
+## CI/CD Configuration
+- Enabled: No
+- Source: user opt-out
+- Recorded: 2026-10-22T05:14:02Z
 
 ## Current Status
-Dependency Graph complete. Proceeding to Workflow Planning.
+Design complete — awaiting dev-implement

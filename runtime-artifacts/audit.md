@@ -188,3 +188,45 @@ LOCAL tracker: no external push. Stories remain in stories.md + Story Tracker on
 Inferred edges: none — only 1 story (1.1), no inter-story dependencies.
 TRUE-PARALLELISM RULES applied: R4 (no artificial chains), R5 (parallelism target N/A — single story).
 Ready stories: 1.1 (immediately startable)
+
+---
+
+## STOP Checkpoint — CI/CD Opt-In
+
+**Timestamp**: 2026-10-22T05:14:02Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint — Step 1.2
+**Action**: CI/CD opt-in question presented and answered
+
+Question: Set up the CI/CD eval pipeline for this project? (yes/no)
+COMPLETE RAW USER RESPONSE: No (Recommended)
+Recorded: CI/CD Configuration = Enabled: No, Source: user opt-out
+Steps 1.6 and 4 (pipeline generation, smoke test) SKIPPED entirely.
+
+---
+
+## STOP Checkpoint — Behaviour Specs + Test Plans (Step 1.7)
+
+**Timestamp**: 2026-10-22T05:16:55Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint — Behaviour Specs and Test Plans
+**Action**: Gherkin feature and manual test plans generated (WORKFLOW MODE) for story 1.1
+
+Artifacts:
+- spec/behavior.feature (no cross-story journeys — single story cycle)
+- spec/behavior/1.1-health-endpoint.feature (3 scenarios covering AC-1–5)
+- spec/plans/architecture.md (4 verifiable constraints, weights sum to 1.00)
+- tests/.evals/rubrics/architecture-rubric.json (derived from architecture.md Section 10)
+- tests/.evals/rubrics/security-rubric.json
+- tests/.evals/config.json
+- spec/test-plans/story-1.1-add-get-health-endpoint/test-plan-summary.md
+- spec/test-plans/story-1.1-add-get-health-endpoint/integration-test-steps.md
+- spec/test-plans/story-1.1-add-get-health-endpoint/e2e-test-steps.md
+- spec/test-plans/story-1.1-add-get-health-endpoint/api-test-steps.md
+- spec/test-plans/story-1.1-add-get-health-endpoint/security-test-steps.md
+
+ve-implement mode: workflow (invoked by STOP CHECKPOINT — no ve branch, no ve PR)
+AC coverage gate: all 5 ACs covered. PASS.
+Approve / Request Changes checkpoint: automatic (workflow mode)
