@@ -36,6 +36,14 @@ function createApp() {
     res.json(result.loan);
   });
 
+  app.get('/health', (req, res) => {
+    res.json({
+      status: 'ok',
+      uptimeSeconds: process.uptime(),
+      bookCount: store.listBooks().length,
+    });
+  });
+
   return app;
 }
 
