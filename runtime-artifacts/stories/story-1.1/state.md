@@ -18,7 +18,7 @@
 - Cut from: epic/books-pagination-sorting
 
 ## PR
-- PR URL: (to be filled after push)
+- PR URL: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/5
 - Merged: no
 
 ## Progress
@@ -35,7 +35,7 @@
 - [x] Static eval D1-D7 pass
 - [x] J1/J2 judge gates pass (J1=1.0, J2=1.0)
 - [x] Code review clean (v1, 0 blockers)
-- [ ] Committed and PR raised
+- [x] Committed and PR raised
 
 ## Self-Healing Counters
 - SH-LOOP-1 (unit tests): 0/3
