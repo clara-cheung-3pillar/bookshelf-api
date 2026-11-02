@@ -1,0 +1,132 @@
+TAP version 13
+# Subtest: lists the seeded books
+ok 1 - lists the seeded books
+  ---
+  duration_ms: 11.201298
+  type: 'test'
+  ...
+# Subtest: lends an available book once
+ok 2 - lends an available book once
+  ---
+  duration_ms: 4.751336
+  type: 'test'
+  ...
+# Subtest: returning a loan makes the book available again
+ok 3 - returning a loan makes the book available again
+  ---
+  duration_ms: 0.821834
+  type: 'test'
+  ...
+# Subtest: GET /books default returns envelope with data, total, page, limit (AC-1)
+ok 4 - GET /books default returns envelope with data, total, page, limit (AC-1)
+  ---
+  duration_ms: 22.156929
+  type: 'test'
+  ...
+# Subtest: GET /books response is NOT a bare array (AC-1)
+ok 5 - GET /books response is NOT a bare array (AC-1)
+  ---
+  duration_ms: 3.59621
+  type: 'test'
+  ...
+# Subtest: GET /books?page=2&limit=2 returns correct slice (AC-2)
+ok 6 - GET /books?page=2&limit=2 returns correct slice (AC-2)
+  ---
+  duration_ms: 4.807336
+  type: 'test'
+  ...
+# Subtest: GET /books beyond last page returns empty data with correct total (AC-2)
+ok 7 - GET /books beyond last page returns empty data with correct total (AC-2)
+  ---
+  duration_ms: 3.700669
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=title returns books sorted by title asc (AC-3)
+ok 8 - GET /books?sort=title returns books sorted by title asc (AC-3)
+  ---
+  duration_ms: 3.143627
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=author returns books sorted by author asc (AC-3)
+ok 9 - GET /books?sort=author returns books sorted by author asc (AC-3)
+  ---
+  duration_ms: 2.980127
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year returns books sorted by year asc (AC-3)
+ok 10 - GET /books?sort=year returns books sorted by year asc (AC-3)
+  ---
+  duration_ms: 1.858168
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+ok 11 - GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+  ---
+  duration_ms: 3.125085
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=isbn returns 400 (AC-5)
+ok 12 - GET /books?sort=isbn returns 400 (AC-5)
+  ---
+  duration_ms: 3.109377
+  type: 'test'
+  ...
+# Subtest: GET /books?page=0 returns 400 (AC-5)
+ok 13 - GET /books?page=0 returns 400 (AC-5)
+  ---
+  duration_ms: 2.424001
+  type: 'test'
+  ...
+# Subtest: GET /books?limit=-1 returns 400 (AC-5)
+ok 14 - GET /books?limit=-1 returns 400 (AC-5)
+  ---
+  duration_ms: 2.272043
+  type: 'test'
+  ...
+# Subtest: GET /books?order=sideways returns 400 (AC-5)
+ok 15 - GET /books?order=sideways returns 400 (AC-5)
+  ---
+  duration_ms: 3.236252
+  type: 'test'
+  ...
+# Subtest: GET /health returns 200 with status ok (AC-1, AC-2)
+ok 16 - GET /health returns 200 with status ok (AC-1, AC-2)
+  ---
+  duration_ms: 28.999558
+  type: 'test'
+  ...
+# Subtest: GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
+ok 17 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
+  ---
+  duration_ms: 2.798876
+  type: 'test'
+  ...
+# Subtest: GET /health body.bookCount equals store length (AC-4)
+ok 18 - GET /health body.bookCount equals store length (AC-4)
+  ---
+  duration_ms: 1.371001
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 364.811871
+# start of coverage report
+# ------------------------------------------------------------------------
+# file            | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------------
+# src             |        |          |         | 
+#  app.js         |  79.17 |   100.00 |   42.86 | 35-37 41-43 47-52 56-58
+#  store.js       | 100.00 |    78.26 |  100.00 | 
+# test            |        |          |         | 
+#  books.test.js  | 100.00 |    88.89 |  100.00 | 
+#  health.test.js | 100.00 |   100.00 |  100.00 | 
+# ------------------------------------------------------------------------
+# all files       |  95.91 |    90.11 |   92.98 | 
+# ------------------------------------------------------------------------
+# end of coverage report

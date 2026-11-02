@@ -1,41 +1,118 @@
 TAP version 13
-# Subtest: GET /health returns 200 with status ok (AC-1, AC-2)
-ok 1 - GET /health returns 200 with status ok (AC-1, AC-2)
+# Subtest: lists the seeded books
+ok 1 - lists the seeded books
   ---
-  duration_ms: 13.8499
+  duration_ms: 16.434051
+  type: 'test'
+  ...
+# Subtest: lends an available book once
+ok 2 - lends an available book once
+  ---
+  duration_ms: 2.326001
+  type: 'test'
+  ...
+# Subtest: returning a loan makes the book available again
+ok 3 - returning a loan makes the book available again
+  ---
+  duration_ms: 0.952918
+  type: 'test'
+  ...
+# Subtest: GET /books default returns envelope with data, total, page, limit (AC-1)
+ok 4 - GET /books default returns envelope with data, total, page, limit (AC-1)
+  ---
+  duration_ms: 11.23784
+  type: 'test'
+  ...
+# Subtest: GET /books response is NOT a bare array (AC-1)
+ok 5 - GET /books response is NOT a bare array (AC-1)
+  ---
+  duration_ms: 3.197501
+  type: 'test'
+  ...
+# Subtest: GET /books?page=2&limit=2 returns correct slice (AC-2)
+ok 6 - GET /books?page=2&limit=2 returns correct slice (AC-2)
+  ---
+  duration_ms: 3.822294
+  type: 'test'
+  ...
+# Subtest: GET /books beyond last page returns empty data with correct total (AC-2)
+ok 7 - GET /books beyond last page returns empty data with correct total (AC-2)
+  ---
+  duration_ms: 3.096002
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=title returns books sorted by title asc (AC-3)
+ok 8 - GET /books?sort=title returns books sorted by title asc (AC-3)
+  ---
+  duration_ms: 2.172543
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=author returns books sorted by author asc (AC-3)
+ok 9 - GET /books?sort=author returns books sorted by author asc (AC-3)
+  ---
+  duration_ms: 2.830002
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year returns books sorted by year asc (AC-3)
+ok 10 - GET /books?sort=year returns books sorted by year asc (AC-3)
+  ---
+  duration_ms: 3.098918
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+ok 11 - GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+  ---
+  duration_ms: 2.423168
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=isbn returns 400 (AC-5)
+ok 12 - GET /books?sort=isbn returns 400 (AC-5)
+  ---
+  duration_ms: 3.830502
+  type: 'test'
+  ...
+# Subtest: GET /books?page=0 returns 400 (AC-5)
+ok 13 - GET /books?page=0 returns 400 (AC-5)
+  ---
+  duration_ms: 1.874876
+  type: 'test'
+  ...
+# Subtest: GET /books?limit=-1 returns 400 (AC-5)
+ok 14 - GET /books?limit=-1 returns 400 (AC-5)
+  ---
+  duration_ms: 1.520876
+  type: 'test'
+  ...
+# Subtest: GET /books?order=sideways returns 400 (AC-5)
+ok 15 - GET /books?order=sideways returns 400 (AC-5)
+  ---
+  duration_ms: 1.360168
+  type: 'test'
+  ...
+# Subtest: GET /health returns 200 with status ok (AC-1, AC-2)
+ok 16 - GET /health returns 200 with status ok (AC-1, AC-2)
+  ---
+  duration_ms: 18.163552
   type: 'test'
   ...
 # Subtest: GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
-ok 2 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
+ok 17 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
   ---
-  duration_ms: 2.35574
+  duration_ms: 2.071918
   type: 'test'
   ...
 # Subtest: GET /health body.bookCount equals store length (AC-4)
-ok 3 - GET /health body.bookCount equals store length (AC-4)
+ok 18 - GET /health body.bookCount equals store length (AC-4)
   ---
-  duration_ms: 1.02812
+  duration_ms: 2.295251
   type: 'test'
   ...
-1..3
-# tests 3
+1..18
+# tests 18
 # suites 0
-# pass 3
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 98.864875
-# start of coverage report
-# --------------------------------------------------------------------------
-# file            | line % | branch % | funcs % | uncovered lines
-# --------------------------------------------------------------------------
-# src             |        |          |         | 
-#  app.js         |  68.00 |   100.00 |   28.57 | 9 13-15 19-21 25-30 34-36
-#  store.js       |  63.46 |   100.00 |   50.00 | 30-32 34-42 44-50
-# test            |        |          |         | 
-#  health.test.js | 100.00 |   100.00 |  100.00 | 
-# --------------------------------------------------------------------------
-# all files       |  76.35 |   100.00 |   69.23 | 
-# --------------------------------------------------------------------------
-# end of coverage report
+# duration_ms 257.092352

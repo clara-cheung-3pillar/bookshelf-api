@@ -27,6 +27,26 @@ function listBooks() {
   return [...books.values()];
 }
 
+function queryBooks({ page = 1, limit = 10, sort, order = 'asc' } = {}) {
+  let result = [...books.values()];
+
+  if (sort) {
+    const dir = order === 'desc' ? -1 : 1;
+    result = result.slice().sort((a, b) => {
+      const av = a[sort] ?? '';
+      const bv = b[sort] ?? '';
+      if (av < bv) return -1 * dir;
+      if (av > bv) return 1 * dir;
+      return 0;
+    });
+  }
+
+  const total = result.length;
+  const start = (page - 1) * limit;
+  const data = result.slice(start, start + limit);
+  return { data, total };
+}
+
 function getBook(id) {
   return books.get(id) ?? null;
 }
@@ -49,4 +69,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, queryBooks, getBook, lend, giveBack };

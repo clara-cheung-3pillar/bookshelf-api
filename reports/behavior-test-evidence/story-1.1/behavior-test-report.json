@@ -1,0 +1,2150 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;default-response-shape-contains-data-envelope-and-total",
+        "keyword": "Scenario",
+        "line": 17,
+        "name": "Default response shape contains data envelope and total",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12141548
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 508626
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7278836
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 18,
+            "name": "a client sends GET /books with no query parameters",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:66"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2346418
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 19,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 399584
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "the response body is a JSON object with keys \"data\", \"total\", \"page\", \"limit\"",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:99"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86250
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "\"total\" equals 4",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:107"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 82333
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "\"page\" equals 1",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81375
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "\"limit\" equals 10",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:109"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 239833
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "\"data\" is an array of at most 10 book objects",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:111"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 640209
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;response-is-not-a-bare-array",
+        "keyword": "Scenario",
+        "line": 27,
+        "name": "Response is not a bare array",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1890042
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 576749
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31323308
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "a client sends GET /books with no query parameters",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:66"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 412041
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 29,
+            "name": "the response body is NOT a JSON array",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:116"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 914084
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-1",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;pagination-slices-books-correctly",
+        "keyword": "Scenario",
+        "line": 32,
+        "name": "Pagination slices books correctly",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 929709
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66084
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2422834
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 33,
+            "name": "a client sends GET /books?page=2&limit=2",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64250
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 34,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70582
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 35,
+            "name": "\"data\" contains exactly 2 books",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:120"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47291
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 36,
+            "name": "\"total\" equals 4",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:107"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47541
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 37,
+            "name": "\"page\" equals 2",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47790
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 38,
+            "name": "\"limit\" equals 2",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:109"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 134999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "the books in \"data\" are the 3rd and 4th books in insertion order",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:124"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 241916
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-2",
+            "line": 31
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;requesting-a-page-beyond-the-last-page-returns-empty-data-with-correct-total",
+        "keyword": "Scenario",
+        "line": 42,
+        "name": "Requesting a page beyond the last page returns empty data with correct total",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 382291
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 65249
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1869042
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "a client sends GET /books?page=99&limit=10",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 78917
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 665292
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "\"data\" is an empty array",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:128"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 105708
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "\"total\" equals 4",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:107"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 234749
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-2",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;sort-by-title-ascending",
+        "keyword": "Scenario",
+        "line": 49,
+        "name": "Sort by title ascending",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 736209
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 50291
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1896750
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 50,
+            "name": "a client sends GET /books?sort=title",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 61000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 51,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 167207
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 52,
+            "name": "the books in \"data\" are ordered by \"title\" ascending (case-insensitive)",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:132"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 165126
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-3",
+            "line": 48
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;sort-by-author-ascending",
+        "keyword": "Scenario",
+        "line": 55,
+        "name": "Sort by author ascending",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 556707
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73250
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1614792
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 56,
+            "name": "a client sends GET /books?sort=author",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 75083
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 57,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47540
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 58,
+            "name": "the books in \"data\" are ordered by \"author\" ascending",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:132"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 135582
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-3",
+            "line": 54
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;sort-by-year-ascending",
+        "keyword": "Scenario",
+        "line": 61,
+        "name": "Sort by year ascending",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 383416
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 49041
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1222501
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 62,
+            "name": "a client sends GET /books?sort=year",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 50708
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 63,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 48332
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "the books in \"data\" are ordered by \"year\" ascending",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:132"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 115125
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-3",
+            "line": 60
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;sort-by-year-descending",
+        "keyword": "Scenario",
+        "line": 67,
+        "name": "Sort by year descending",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 247250
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 39083
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2093709
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 68,
+            "name": "a client sends GET /books?sort=year&order=desc",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68833
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 69,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86959
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 70,
+            "name": "the first book in \"data\" has year 2018",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:138"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69457
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 71,
+            "name": "the last book in \"data\" has year 1999",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:142"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 120625
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-4",
+            "line": 66
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;invalid-sort-field-returns-400",
+        "keyword": "Scenario",
+        "line": 74,
+        "name": "Invalid sort field returns 400",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 711166
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 40291
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4086127
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 75,
+            "name": "a client sends GET /books?sort=isbn",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67041
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 76,
+            "name": "the response status is 400",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 75832
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 77,
+            "name": "the response body contains an \"error\" field describing the invalid parameter",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:147"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 115250
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-5",
+            "line": 73
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;page=0-returns-400",
+        "keyword": "Scenario",
+        "line": 80,
+        "name": "page=0 returns 400",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 477292
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63083
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1448542
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 81,
+            "name": "a client sends GET /books?page=0",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71166
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 82,
+            "name": "the response status is 400",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 51375
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 83,
+            "name": "the response body contains an \"error\" field",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:147"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 133708
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-5",
+            "line": 79
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;limit=-1-returns-400",
+        "keyword": "Scenario",
+        "line": 86,
+        "name": "limit=-1 returns 400",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 442583
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 77792
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2362002
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 87,
+            "name": "a client sends GET /books?limit=-1",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71207
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 88,
+            "name": "the response status is 400",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 48458
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 89,
+            "name": "the response body contains an \"error\" field",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:147"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 105333
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-5",
+            "line": 85
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "paginate-and-sort-get-/books;invalid-order-value-returns-400",
+        "keyword": "Scenario",
+        "line": 92,
+        "name": "Invalid order value returns 400",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 563375
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf API is running locally on the epic branch",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 36790
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "id",
+                      "title",
+                      "author",
+                      "year"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Designing Data-Intensive Applications",
+                      "Martin Kleppmann",
+                      "2017"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "The Pragmatic Programmer",
+                      "Andrew Hunt",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "Refactoring",
+                      "Martin Fowler",
+                      "1999"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "Accelerate",
+                      "Nicole Forsgren",
+                      "2018"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the in-memory store is seeded with 4 books:",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1936043
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 93,
+            "name": "a client sends GET /books?order=sideways",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:71"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44290
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 94,
+            "name": "the response status is 400",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 39875
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 95,
+            "name": "the response body contains an \"error\" field",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:147"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 111666
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@AC-5",
+            "line": 91
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "paginate-and-sort-get-/books",
+    "line": 5,
+    "keyword": "Feature",
+    "name": "Paginate and sort GET /books",
+    "tags": [],
+    "uri": "spec/behavior/story-1.1.feature"
+  },
+  {
+    "description": "  As a developer or service operator\n  I want a GET /health endpoint\n  So that I can confirm the service is alive and inspect its uptime and book count",
+    "elements": [
+      {
+        "description": "",
+        "id": "get-/health-endpoint;health-check-returns-200-with-all-three-required-fields",
+        "keyword": "Scenario",
+        "line": 11,
+        "name": "Health check returns 200 with all three required fields",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 318624
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1361876
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I send GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 62208
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 62000
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "the response Content-Type is application/json",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 105749
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "the response body contains \"status\" equal to \"ok\"",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:159"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 78708
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "the response body contains \"uptimeSeconds\" which is a finite number greater than or equal to 0",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:163"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58208
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "the response body contains \"bookCount\" which is a non-negative integer",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:168"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 106958
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-1",
+            "line": 10
+          },
+          {
+            "name": "@AC-2",
+            "line": 10
+          },
+          {
+            "name": "@AC-3",
+            "line": 10
+          },
+          {
+            "name": "@AC-4",
+            "line": 10
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-/health-endpoint;bookcount-reflects-the-current-number-of-books-in-the-store",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "bookCount reflects the current number of books in the store",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 381916
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79165
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "the store contains 4 seeded books",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:54"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1948960
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 22,
+            "name": "I send GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 119749
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the response body \"bookCount\" is 4",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:173"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 101083
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-4",
+            "line": 19
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-/health-endpoint;automated-test-covers-the-endpoint",
+        "keyword": "Scenario",
+        "line": 26,
+        "name": "Automated test covers the endpoint",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 460833
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 228791
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 27,
+            "name": "the test suite includes a test for GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:58"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 356486032
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "I run \"node --test test/*.test.js\"",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92167
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 29,
+            "name": "all tests pass including the health endpoint test",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:177"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 243500
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "no new test dependencies are present in package.json",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:181"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 220459
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-5",
+            "line": 25
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 25
+          },
+          {
+            "name": "@REQ-NF-02",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "get-/health-endpoint",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "GET /health endpoint",
+    "tags": [
+      {
+        "name": "@REQ-F-01",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-02",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-03",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-04",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-05",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-06",
+        "line": 1
+      }
+    ],
+    "uri": "spec/behavior/1.1-health-endpoint.feature"
+  }
+]

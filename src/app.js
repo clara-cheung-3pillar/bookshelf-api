@@ -5,8 +5,30 @@ function createApp() {
   const app = express();
   app.use(express.json());
 
+  const SORT_FIELDS = ['title', 'author', 'year'];
+  const ORDER_VALUES = ['asc', 'desc'];
+
   app.get('/books', (req, res) => {
-    res.json(store.listBooks());
+    const { page: pageStr, limit: limitStr, sort, order } = req.query;
+
+    const page = pageStr === undefined ? 1 : parseInt(pageStr, 10);
+    const limit = limitStr === undefined ? 10 : parseInt(limitStr, 10);
+
+    if (!Number.isInteger(page) || page < 1) {
+      return res.status(400).json({ error: 'Invalid page: must be a positive integer' });
+    }
+    if (!Number.isInteger(limit) || limit < 1) {
+      return res.status(400).json({ error: 'Invalid limit: must be a positive integer' });
+    }
+    if (sort !== undefined && !SORT_FIELDS.includes(sort)) {
+      return res.status(400).json({ error: `Invalid sort field: ${sort}. Allowed: ${SORT_FIELDS.join(', ')}` });
+    }
+    if (order !== undefined && !ORDER_VALUES.includes(order)) {
+      return res.status(400).json({ error: `Invalid order: ${order}. Allowed: asc, desc` });
+    }
+
+    const { data, total } = store.queryBooks({ page, limit, sort, order });
+    res.json({ data, total, page, limit });
   });
 
   app.get('/books/:id', (req, res) => {
