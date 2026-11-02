@@ -1,4 +1,4 @@
-# Requirements — Health Endpoint
+# Requirements — Books Pagination and Sorting
 
 > **Existing-system context derived locally; Atlas was not consulted.**
 
@@ -6,10 +6,10 @@
 
 | Field | Value |
 |---|---|
-| User request | Add a GET /health endpoint to bookshelf-api that returns status ok, the uptime in seconds and the number of books, with a test. Keep it small. |
-| Request type | New Feature |
-| Scope | Single component — `src/app.js` (new route) + `src/store.js` (read-only, existing `listBooks`) + new test |
-| Complexity | Trivial |
+| User request | Add pagination and sorting to GET /books (`page`, `limit`, `sort=title\|author\|year`, `order=asc\|desc`). Return total count. Add tests. Keep it to a single story. |
+| Request type | Enhancement |
+| Scope | Single component — `src/app.js` (route handler) + `src/store.js` (listBooks or new helper) + `test/books.test.js` |
+| Complexity | Simple |
 | Depth | Minimal |
 
 ---
@@ -18,12 +18,14 @@
 
 | ID | Requirement |
 |---|---|
-| REQ-F-01 | The API MUST expose a `GET /health` endpoint. |
-| REQ-F-02 | The endpoint MUST return HTTP status `200 OK` in the response. |
-| REQ-F-03 | The response body MUST be a JSON object containing a `status` field with the value `"ok"`. |
-| REQ-F-04 | The response body MUST contain an `uptimeSeconds` field holding the process uptime in seconds (a number). |
-| REQ-F-05 | The response body MUST contain a `bookCount` field holding the current number of books in the in-memory store (a non-negative integer). |
-| REQ-F-06 | A unit/integration test MUST exist for the endpoint that asserts the three fields above are present and have correct types. |
+| REQ-F-01 | `GET /books` MUST accept an optional `page` query parameter (positive integer, default 1). |
+| REQ-F-02 | `GET /books` MUST accept an optional `limit` query parameter (positive integer, default 10). |
+| REQ-F-03 | `GET /books` MUST accept an optional `sort` query parameter with allowed values: `title`, `author`, `year`. Omitting it returns books in insertion order. |
+| REQ-F-04 | `GET /books` MUST accept an optional `order` query parameter with allowed values: `asc`, `desc`. Default `asc`; ignored when `sort` is omitted. |
+| REQ-F-05 | The response body MUST change from a bare array to an object: `{ "data": [...], "total": N, "page": P, "limit": L }`. |
+| REQ-F-06 | `total` MUST reflect the count of ALL books in the catalogue before pagination is applied. |
+| REQ-F-07 | Passing an invalid value for `page`, `limit`, `sort`, or `order` MUST return `400 Bad Request` with a descriptive `error` field. |
+| REQ-F-08 | Tests MUST cover: (a) default (no params) — response shape and total; (b) pagination slicing; (c) sort by title asc, author asc, year desc; (d) invalid-param 400s. |
 
 ---
 
@@ -31,27 +33,27 @@
 
 | ID | Requirement |
 |---|---|
-| REQ-NF-01 | The implementation MUST stay small: a single route added to `src/app.js`, using existing `store.listBooks()` and `process.uptime()`; no new files in `src/`. |
-| REQ-NF-02 | The test MUST use the existing `node:test` + `node:assert` toolchain; no new test dependencies. |
-| REQ-NF-03 | The endpoint MUST NOT require authentication or special headers. |
-| REQ-NF-04 | Security Baseline (always enabled): the endpoint exposes only non-sensitive operational data (uptime, book count); no credentials, PII, or internal stack details are returned. |
+| REQ-NF-01 | The implementation MUST NOT break any existing passing tests. |
+| REQ-NF-02 | Sorting MUST be performed in-memory; no new runtime dependencies are introduced. |
+| REQ-NF-03 | Tests MUST use the existing `node:test` + `node:assert` toolchain; no new test libraries. |
+| REQ-NF-04 | Security Baseline (always enabled): no sensitive data exposed; invalid query parameters are rejected with a clear error (no internal stack traces). |
 
 ---
 
-## Extension Configuration (decided at Requirements Analysis)
+## Extension Configuration (this cycle)
 
 | Extension | Enabled | Decided At |
 |---|---|---|
 | Security Baseline | Yes (mandatory) | workflow start |
 | Playwright Test Automation | Yes (mandatory) | workflow start |
-| Resiliency Baseline | No | Requirements Analysis |
-| Property-Based Testing | No | Requirements Analysis |
+| Resiliency Baseline | No | Requirements Analysis (carried from prior cycle) |
+| Property-Based Testing | No | Requirements Analysis (carried from prior cycle) |
 
 ---
 
 ## Out of Scope
 
-- Authentication or authorisation on the health endpoint
-- Persistence layer changes
-- Additional health-check signals (memory, disk, DB ping)
-- Changes to any existing route
+- Sorting or filtering by fields other than `title`, `author`, `year`
+- Persistent storage or database changes
+- Authentication on `GET /books`
+- Changes to any other existing route

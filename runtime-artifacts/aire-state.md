@@ -17,27 +17,27 @@
 - Workspace Root: /workspace/repo
 - Code Root: src/
 - Brownfield: true
-- Reverse Engineering Artifacts: none
+- Reverse Engineering Artifacts: spec/plans/
 
 ## Helix MCP Binding
 - Server: helix-atlas
 - Docs tool(s): mcp__helix-atlas__list_solution_documents_tool, mcp__helix-atlas__get_solution_document_tool
 - Status: Connected — no deep dive document found for this codebase
-- Resolved: 2026-10-22T04:44:11Z
+- Resolved: 2026-11-02T22:29:45Z
 
 ## Atlas Gate Decision
 - Decision: B — proceed without Atlas; generate reverse-engineering artifacts locally
-- Source: local-generation (Atlas unavailable — user approved)
-- Recorded: 2026-10-22T04:50:03Z
+- Source: local-generation (Atlas unavailable — reusing prior cycle RE artifacts)
+- Recorded: 2026-11-02T22:29:45Z
 
 ## Reverse Engineering Status
-- [x] Reverse Engineering — Completed 2026-10-22T04:52:10Z
+- [x] Reverse Engineering — Reusing artifacts from prior cycle (2026-10-22T04:52:10Z)
 - **Artifacts Location**: spec/plans/
 
 ## Branching
 - Base Branch: main
-- Epic Branch: epic/health-endpoint
-- Epic PR: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/2
+- Epic Branch: epic/books-pagination-sorting
+- Epic PR: —
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
@@ -56,30 +56,43 @@
 
 | Story ID | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Add GET /health endpoint | none | LOCAL | Ready for Testing | https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1 | yes | 2026-10-22T05:29:58Z | 2026-10-22T05:52:03Z | 2026-10-22T05:52:03Z |
+| 1.1 | Paginate and sort GET /books | none | LOCAL | Backlog | — | — | — | — | 2026-11-02T22:33:30Z |
 
 ## Dependency Graph
 
 ```mermaid
 graph TD
-    S11["1.1 — Add GET /health endpoint\n(ready — no prerequisites)"]
+    S11["1.1 — Paginate and sort GET /books\n(ready — no prerequisites)"]
 ```
 
 Ready stories (no prerequisites, can start immediately): **1.1**
 
 ## Stage Progress
 ### PLANNING PHASE
-- [x] Workspace Detection
-- [x] Reverse Engineering
-- [x] Requirements Analysis
-- [x] User Stories — GATE 1 approved 2026-10-22T05:10:35Z
-- [x] Dependency Graph — 2026-10-22T05:10:35Z
-- [x] Workflow Planning — 2026-10-22T05:10:35Z
+- [x] Workspace Detection — 2026-11-02T22:29:45Z
+- [x] Reverse Engineering — reusing prior cycle artifacts
+- [x] Requirements Analysis — 2026-11-02T22:33:30Z
+- [x] User Stories — GATE 1 approved 2026-11-02T22:34:57Z
+- [x] Dependency Graph — 2026-11-02T22:34:57Z
+- [x] Workflow Planning — 2026-11-02T22:34:57Z
 
 ## CI/CD Configuration
 - Enabled: No
-- Source: user opt-out
-- Recorded: 2026-10-22T05:14:02Z
+- Source: user opt-out (prior cycle decision, reused)
+- Recorded: 2026-11-02T22:29:45Z
+
+## Implementation Phase Progress
+- [x] Functional Design — 2026-11-02T22:39:17Z (inline — route handler logic + queryBooks helper)
+- [x] NFR Requirements — skipped (no new NFR targets beyond security baseline)
+- [x] NFR Design — skipped
+- [x] Infrastructure Design — skipped (no infra changes)
+- [x] spec/behavior.feature (cycle-level) — 2026-11-02T22:39:17Z
+- [x] spec/plans/architecture.md — 2026-11-02T22:39:17Z (version 2)
+- [x] tests/.evals/rubrics/architecture-rubric.json — 2026-11-02T22:39:17Z (version 2)
+- [x] spec/behavior/story-1.1.feature — 2026-11-02T22:39:17Z
+- [x] spec/test-plans/story-1.1-paginate-sort-books/ — 2026-11-02T22:39:17Z (WORKFLOW MODE)
+- [ ] Design commit — pending (before STOP gate)
+- Design complete — awaiting dev-implement
 
 ## Current Status
-Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting Epic PR merge.
+STOP CHECKPOINT reached. Design artifacts complete. Awaiting dev-implement to build story 1.1.

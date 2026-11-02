@@ -1,14 +1,16 @@
-# Requirement Verification Questions — health-endpoint
+# Requirement Verification Questions — books-pagination-sorting
 
 ## Intent Analysis
 
-- **Request**: Add a GET /health endpoint to bookshelf-api that returns status ok, uptime in seconds, and book count, with a test.
-- **Type**: New Feature
-- **Scope**: Single component (src/app.js + store.js read-only access + test file)
-- **Complexity**: Trivial — no new data model, no authentication, no external dependencies
+- **Request**: Add pagination and sorting to GET /books (`page`, `limit`, `sort=title|author|year`, `order=asc|desc`). Return total count. Add tests. Keep it to a single story.
+- **Type**: Enhancement (improving existing endpoint)
+- **Scope**: Single component (src/app.js handler + src/store.js listBooks + test/books.test.js)
+- **Complexity**: Simple — no new data model, no authentication, no external dependencies
 - **Depth**: Minimal
 
-No functional clarifying questions required — the request is clear and complete.
+No functional clarifying questions required — the request is complete and unambiguous.
+
+**Extension answers carried forward from prior cycle (same project, same prototype API):**
 
 ---
 

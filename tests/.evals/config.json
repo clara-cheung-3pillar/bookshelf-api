@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-22T05:14:02Z",
+  "generatedAt": "2026-11-02T22:34:57Z",
   "project": "bookshelf-api",
-  "cycle": "health-endpoint",
+  "cycle": "books-pagination-sorting",
   "unitTestCoverageMin": 80,
   "rubrics": {
     "architecture": "tests/.evals/rubrics/architecture-rubric.json",

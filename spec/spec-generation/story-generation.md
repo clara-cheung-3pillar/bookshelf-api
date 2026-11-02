@@ -1,8 +1,8 @@
-# Story Generation Plan — Health Endpoint
+# Story Generation Plan — books-pagination-sorting
 
 ## SPIDR Analysis (Step 1.5)
 
-Capability: GET /health endpoint (REQ-F-01 through REQ-F-06 + REQ-NF-01 through REQ-NF-04)
+Capability: Pagination + sorting on GET /books (REQ-F-01 through REQ-F-08 + REQ-NF-01 through REQ-NF-04)
 
 | Axis | Finding |
 |---|---|

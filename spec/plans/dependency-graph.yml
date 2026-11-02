@@ -1,13 +1,16 @@
 version: 1
-generated_at: "2026-10-22T05:10:35Z"
+cycle: books-pagination-sorting
+generated_at: "2026-11-02T22:33:30Z"
 team_size: 2
 
 shared_files:
-  - src/app.js        # only story 1.1 touches it; no conflict risk
+  - src/app.js       # route handler change
+  - src/store.js     # listBooks helper or inline sort/slice
+  - test/books.test.js  # new test cases added
 
 stories:
   - id: "1.1"
-    title: "Add GET /health endpoint"
+    title: "Paginate and sort GET /books"
     tracker_id: LOCAL
     requires: []       # no prerequisites — starts immediately
-    enables: []        # no dependents
+    enables: []        # no dependents in this cycle

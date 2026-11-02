@@ -1,31 +1,38 @@
 {
-  "rubricVersion": 1,
+  "rubricVersion": 2,
   "sourceArchitecture": "spec/plans/architecture.md",
-  "generatedAt": "2026-10-22T05:14:02Z",
+  "generatedAt": "2026-11-02T22:34:57Z",
+  "cycle": "books-pagination-sorting",
   "constraints": [
     {
       "id": "VC-01",
-      "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-      "weight": 0.40,
-      "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
+      "description": "GET /books with no params returns { data, total, page, limit } — not a bare array",
+      "weight": 0.30,
+      "evidence": "test/books.test.js asserts response has data array, total number, page and limit fields"
     },
     {
       "id": "VC-02",
-      "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
-      "weight": 0.25,
-      "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
+      "description": "GET /books?page=2&limit=2 returns the correct slice of books",
+      "weight": 0.20,
+      "evidence": "test/books.test.js pagination slicing test"
     },
     {
       "id": "VC-03",
-      "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
-      "weight": 0.20,
-      "evidence": "package.json diff shows no new entries"
+      "description": "GET /books?sort=title returns books sorted by title ascending; sort=year&order=desc returns books sorted by year descending",
+      "weight": 0.25,
+      "evidence": "test/books.test.js sort assertions"
     },
     {
       "id": "VC-04",
-      "description": "All pre-existing tests continue to pass after adding the health endpoint",
+      "description": "GET /books with invalid sort, page<1, or limit<1 returns 400 with an error field",
       "weight": 0.15,
-      "evidence": "node --test test/*.test.js reports 0 failures"
+      "evidence": "test/books.test.js invalid-param 400 assertions"
+    },
+    {
+      "id": "VC-05",
+      "description": "All pre-existing tests continue to pass; no new npm dependencies introduced",
+      "weight": 0.10,
+      "evidence": "node --test test/*.test.js reports 0 failures; package.json unchanged"
     }
   ]
 }
