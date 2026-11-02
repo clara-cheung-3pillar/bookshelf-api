@@ -2,45 +2,219 @@ TAP version 13
 # Subtest: lists the seeded books
 ok 1 - lists the seeded books
   ---
-  duration_ms: 0.936621
+  duration_ms: 12.19859
   type: 'test'
   ...
 # Subtest: lends an available book once
 ok 2 - lends an available book once
   ---
-  duration_ms: 0.403123
+  duration_ms: 2.518501
   type: 'test'
   ...
 # Subtest: returning a loan makes the book available again
 ok 3 - returning a loan makes the book available again
   ---
-  duration_ms: 0.184291
+  duration_ms: 0.991917
+  type: 'test'
+  ...
+# Subtest: GET /books default returns envelope with data, total, page, limit (AC-1)
+ok 4 - GET /books default returns envelope with data, total, page, limit (AC-1)
+  ---
+  duration_ms: 14.465466
+  type: 'test'
+  ...
+# Subtest: GET /books response is NOT a bare array (AC-1)
+ok 5 - GET /books response is NOT a bare array (AC-1)
+  ---
+  duration_ms: 15.324425
+  type: 'test'
+  ...
+# Subtest: GET /books?page=2&limit=2 returns correct slice (AC-2)
+ok 6 - GET /books?page=2&limit=2 returns correct slice (AC-2)
+  ---
+  duration_ms: 5.791878
+  type: 'test'
+  ...
+# Subtest: GET /books beyond last page returns empty data with correct total (AC-2)
+ok 7 - GET /books beyond last page returns empty data with correct total (AC-2)
+  ---
+  duration_ms: 3.813293
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=title returns books sorted by title asc (AC-3)
+ok 8 - GET /books?sort=title returns books sorted by title asc (AC-3)
+  ---
+  duration_ms: 2.167793
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=author returns books sorted by author asc (AC-3)
+ok 9 - GET /books?sort=author returns books sorted by author asc (AC-3)
+  ---
+  duration_ms: 4.049585
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year returns books sorted by year asc (AC-3)
+ok 10 - GET /books?sort=year returns books sorted by year asc (AC-3)
+  ---
+  duration_ms: 2.41346
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+ok 11 - GET /books?sort=year&order=desc returns books with highest year first (AC-4)
+  ---
+  duration_ms: 1.676584
+  type: 'test'
+  ...
+# Subtest: GET /books?sort=isbn returns 400 (AC-5)
+ok 12 - GET /books?sort=isbn returns 400 (AC-5)
+  ---
+  duration_ms: 4.718752
+  type: 'test'
+  ...
+# Subtest: GET /books?page=0 returns 400 (AC-5)
+ok 13 - GET /books?page=0 returns 400 (AC-5)
+  ---
+  duration_ms: 2.646085
+  type: 'test'
+  ...
+# Subtest: GET /books?limit=-1 returns 400 (AC-5)
+ok 14 - GET /books?limit=-1 returns 400 (AC-5)
+  ---
+  duration_ms: 1.786085
+  type: 'test'
+  ...
+# Subtest: GET /books?order=sideways returns 400 (AC-5)
+ok 15 - GET /books?order=sideways returns 400 (AC-5)
+  ---
+  duration_ms: 3.240543
   type: 'test'
   ...
 # Subtest: GET /health returns 200 with status ok (AC-1, AC-2)
-ok 4 - GET /health returns 200 with status ok (AC-1, AC-2)
+ok 16 - GET /health returns 200 with status ok (AC-1, AC-2)
   ---
-  duration_ms: 13.106236
+  duration_ms: 18.32601
   type: 'test'
   ...
 # Subtest: GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
-ok 5 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
+ok 17 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
   ---
-  duration_ms: 2.189615
+  duration_ms: 2.94671
   type: 'test'
   ...
 # Subtest: GET /health body.bookCount equals store length (AC-4)
-ok 6 - GET /health body.bookCount equals store length (AC-4)
+ok 18 - GET /health body.bookCount equals store length (AC-4)
   ---
-  duration_ms: 2.593197
+  duration_ms: 2.555002
   type: 'test'
   ...
-1..6
-# tests 6
+# Subtest: [API] GET /books — 200 with correct response envelope
+ok 19 - [API] GET /books — 200 with correct response envelope
+  ---
+  duration_ms: 23.74668
+  type: 'test'
+  ...
+# Subtest: [API] GET /books — response is not a bare array
+ok 20 - [API] GET /books — response is not a bare array
+  ---
+  duration_ms: 2.186001
+  type: 'test'
+  ...
+# Subtest: [API] GET /books — each book object has required fields
+ok 21 - [API] GET /books — each book object has required fields
+  ---
+  duration_ms: 1.344459
+  type: 'test'
+  ...
+# Subtest: [API] GET /books?page=0 — 400
+ok 22 - [API] GET /books?page=0 — 400
+  ---
+  duration_ms: 2.160834
+  type: 'test'
+  ...
+# Subtest: [API] GET /books?limit=-5 — 400
+ok 23 - [API] GET /books?limit=-5 — 400
+  ---
+  duration_ms: 3.18196
+  type: 'test'
+  ...
+# Subtest: [API] GET /books?sort=isbn — 400
+ok 24 - [API] GET /books?sort=isbn — 400
+  ---
+  duration_ms: 1.846335
+  type: 'test'
+  ...
+# Subtest: [API] GET /books?order=random — 400
+ok 25 - [API] GET /books?order=random — 400
+  ---
+  duration_ms: 1.927251
+  type: 'test'
+  ...
+# Subtest: [API] Error response has "error" field (string)
+ok 26 - [API] Error response has "error" field (string)
+  ---
+  duration_ms: 3.860211
+  type: 'test'
+  ...
+# Subtest: [API] No stack trace in error response
+ok 27 - [API] No stack trace in error response
+  ---
+  duration_ms: 2.817877
+  type: 'test'
+  ...
+# Subtest: [API] page must be a positive integer — string rejected
+ok 28 - [API] page must be a positive integer — string rejected
+  ---
+  duration_ms: 1.267751
+  type: 'test'
+  ...
+# Subtest: [API] limit must be a positive integer — string rejected
+ok 29 - [API] limit must be a positive integer — string rejected
+  ---
+  duration_ms: 0.954042
+  type: 'test'
+  ...
+# Subtest: [API] sort enum enforced — only title/author/year allowed
+ok 30 - [API] sort enum enforced — only title/author/year allowed
+  ---
+  duration_ms: 5.823586
+  type: 'test'
+  ...
+# Subtest: [API] order enum enforced — only asc/desc allowed
+ok 31 - [API] order enum enforced — only asc/desc allowed
+  ---
+  duration_ms: 5.913837
+  type: 'test'
+  ...
+# Subtest: [API] response schema: data is array of books matching Book schema
+ok 32 - [API] response schema: data is array of books matching Book schema
+  ---
+  duration_ms: 0.907167
+  type: 'test'
+  ...
+# Subtest: [API] response schema: total/page/limit are non-negative integers
+ok 33 - [API] response schema: total/page/limit are non-negative integers
+  ---
+  duration_ms: 0.678126
+  type: 'test'
+  ...
+# Subtest: [API] pagination contract: total is unchanged by page/limit
+ok 34 - [API] pagination contract: total is unchanged by page/limit
+  ---
+  duration_ms: 1.062376
+  type: 'test'
+  ...
+# Subtest: [API] sorting contract: sort=title produces alphabetically ordered response
+ok 35 - [API] sorting contract: sort=title produces alphabetically ordered response
+  ---
+  duration_ms: 1.066292
+  type: 'test'
+  ...
+1..35
+# tests 35
 # suites 0
-# pass 6
+# pass 35
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 130.96374
+# duration_ms 484.742729

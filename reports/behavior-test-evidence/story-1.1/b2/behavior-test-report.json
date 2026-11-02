@@ -1,0 +1,414 @@
+[
+  {
+    "description": "  As a developer or service operator\n  I want a GET /health endpoint\n  So that I can confirm the service is alive and inspect its uptime and book count",
+    "elements": [
+      {
+        "description": "",
+        "id": "get-/health-endpoint;health-check-returns-200-with-all-three-required-fields",
+        "keyword": "Scenario",
+        "line": 11,
+        "name": "Health check returns 200 with all three required fields",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 10956964
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9744088
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I send GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 181500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "the response status is 200",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 95208
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "the response Content-Type is application/json",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:155"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 143458
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "the response body contains \"status\" equal to \"ok\"",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:159"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93041
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "the response body contains \"uptimeSeconds\" which is a finite number greater than or equal to 0",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:163"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 94959
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "the response body contains \"bookCount\" which is a non-negative integer",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:168"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 399916
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-1",
+            "line": 10
+          },
+          {
+            "name": "@AC-2",
+            "line": 10
+          },
+          {
+            "name": "@AC-3",
+            "line": 10
+          },
+          {
+            "name": "@AC-4",
+            "line": 10
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-/health-endpoint;bookcount-reflects-the-current-number-of-books-in-the-store",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "bookCount reflects the current number of books in the store",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1847334
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 334583
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "the store contains 4 seeded books",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:54"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2457542
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 22,
+            "name": "I send GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 232166
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the response body \"bookCount\" is 4",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:173"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 179333
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-4",
+            "line": 19
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-/health-endpoint;automated-test-covers-the-endpoint",
+        "keyword": "Scenario",
+        "line": 26,
+        "name": "Automated test covers the endpoint",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 612625
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the bookshelf-api is running locally with the seeded book catalogue",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 147584
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 27,
+            "name": "the test suite includes a test for GET /health",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:58"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 339435024
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "I run \"node --test test/*.test.js\"",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 221166
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 29,
+            "name": "all tests pass including the health endpoint test",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:177"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 310999
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "no new test dependencies are present in package.json",
+            "match": {
+              "location": "tests/behavior/steps/steps.js:181"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 286084
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@REQ-F-01",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-02",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-03",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-04",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-05",
+            "line": 1
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 1
+          },
+          {
+            "name": "@AC-5",
+            "line": 25
+          },
+          {
+            "name": "@REQ-F-06",
+            "line": 25
+          },
+          {
+            "name": "@REQ-NF-02",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "get-/health-endpoint",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "GET /health endpoint",
+    "tags": [
+      {
+        "name": "@REQ-F-01",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-02",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-03",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-04",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-05",
+        "line": 1
+      },
+      {
+        "name": "@REQ-F-06",
+        "line": 1
+      }
+    ],
+    "uri": "spec/behavior/1.1-health-endpoint.feature"
+  }
+]
