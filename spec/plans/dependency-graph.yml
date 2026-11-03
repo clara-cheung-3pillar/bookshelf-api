@@ -1,13 +1,18 @@
-version: 1
-generated_at: "2026-10-22T05:10:35Z"
+cycle: books-pagination-sorting
+generated_at: "2026-11-03T00:26:11Z"
 team_size: 2
-
-shared_files:
-  - src/app.js        # only story 1.1 touches it; no conflict risk
+aire_version: "1.0"
 
 stories:
   - id: "1.1"
-    title: "Add GET /health endpoint"
+    title: "Paginate and sort GET /books"
+    requires: []
+    enables: []
+    status: pending
     tracker_id: LOCAL
-    requires: []       # no prerequisites — starts immediately
-    enables: []        # no dependents
+
+ready_stories:
+  - "1.1"
+
+notes: >
+  Single-story cycle; no dependencies. Story 1.1 can start immediately.

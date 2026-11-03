@@ -1,31 +1,39 @@
 {
-  "rubricVersion": 1,
-  "sourceArchitecture": "spec/plans/architecture.md",
-  "generatedAt": "2026-10-22T05:14:02Z",
+  "rubricVersion": 2,
+  "architectureVersion": 2,
+  "cycle": "books-pagination-sorting",
+  "generatedAt": "2026-11-03T00:26:11Z",
   "constraints": [
     {
       "id": "VC-01",
-      "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-      "weight": 0.40,
-      "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
+      "description": "GET /books returns {total, page, limit, data[]} object (not a bare array) with correct pagination for arbitrary page/limit values",
+      "weight": 0.35,
+      "evidence": "test/books.test.js HTTP tests asserting response shape and correct page slicing"
     },
     {
       "id": "VC-02",
-      "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
+      "description": "GET /books sorts by title/author/year in asc/desc order; string sort is case-insensitive; sort applied before pagination",
       "weight": 0.25,
-      "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
+      "evidence": "test/books.test.js sort/order assertions; store.queryBooks uses localeCompare + allowlist field map"
     },
     {
       "id": "VC-03",
-      "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
+      "description": "GET /books returns 400 for invalid sort, order, page, or limit values; valid params return 200",
       "weight": 0.20,
-      "evidence": "package.json diff shows no new entries"
+      "evidence": "test/books.test.js 400-response assertions; app.js allowlist validation"
     },
     {
       "id": "VC-04",
-      "description": "All pre-existing tests continue to pass after adding the health endpoint",
-      "weight": 0.15,
-      "evidence": "node --test test/*.test.js reports 0 failures"
+      "description": "store.listBooks() is unchanged; all pre-existing tests pass without modification",
+      "weight": 0.10,
+      "evidence": "test/books.test.js and test/health.test.js pass without changes; listBooks() still exported"
+    },
+    {
+      "id": "VC-05",
+      "description": "No new runtime dependencies added (package.json unchanged)",
+      "weight": 0.10,
+      "evidence": "package.json diff shows no new entries in dependencies or devDependencies"
     }
-  ]
+  ],
+  "weightSum": 1.0
 }

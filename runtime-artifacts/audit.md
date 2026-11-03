@@ -265,3 +265,85 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **Target**: main
 **Labels**: ai-generated, aire-v1
 **Stories included**: 1.1 (merged, Ready for Testing)
+
+---
+
+## Entry — New Cycle Start / Workspace Detection
+
+**Timestamp**: 2026-11-03T00:21:58Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Workspace Detection — New Cycle
+**Action**: New cycle initiated for pagination/sorting feature
+
+**COMPLETE RAW USER INPUT**:
+> Add pagination and sorting to GET /books (`page`, `limit`, `sort=title|author|year`, `order=asc|desc`). Return total count. Add tests. Keep it to a single story.
+
+**Workspace**: brownfield, on main (up to date with origin/main, clean)
+**Base branch synced**: yes — already up to date (fast-forward not needed)
+**Tracker**: LOCAL (carried from previous cycle — not re-asked)
+**Parent Epic**: none (LOCAL, no external tracker)
+**Prior RE artifacts**: reused from spec/plans/ (previous cycle)
+**New Epic branch created**: epic/books-pagination-sorting (cut from main)
+**Recorded in aire-state.md**: ## Branching updated
+
+---
+
+## Entry — Requirements Analysis Approved
+
+**Timestamp**: 2026-11-03T00:24:56Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Requirements Analysis
+**Action**: Requirements presented and approved
+
+**Artifacts**: spec/plans/requirements.md
+**Depth**: Minimal (scope is clear and well-defined)
+**COMPLETE RAW USER RESPONSE**: Approve & Continue
+
+---
+
+## Entry — STOP Checkpoint: Specs and Test Plans Approved
+
+**Timestamp**: 2026-11-03T00:31:26Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint — Behaviour Specs and Test Plans (Step 1.7)
+**Action**: Presented for approval; user requested changes (limit 1–50); changes applied; re-approved
+
+**COMPLETE RAW USER REQUEST-CHANGES NOTE**:
+> Cap limit at 50: accept 1–50, and return 400 for anything above 50. Update the requirements, feature file and test plan to match. Make the changes, then ask for approval again with request_approval.
+
+**COMPLETE RAW USER RESPONSE (final approval)**: Approve & Continue
+
+**Artifacts committed**:
+- spec/behavior.feature (no cross-story journeys — single-story cycle)
+- spec/behavior/1.1-paginate-sort-books.feature (10 scenarios, ACs 1–5)
+- spec/plans/architecture.md v2 (5 verifiable constraints, weights sum to 1.0)
+- tests/.evals/rubrics/architecture-rubric.json v2
+- spec/test-plans/story-1.1-paginate-and-sort-get-books/test-plan-summary.md
+- spec/test-plans/story-1.1-paginate-and-sort-get-books/api-test-steps.md (TC-API-01 through TC-API-13)
+- spec/test-plans/story-1.1-paginate-and-sort-get-books/integration-test-steps.md (TC-INT-01 through TC-INT-05)
+- spec/test-plans/story-1.1-paginate-and-sort-get-books/security-test-steps.md (TC-SEC-01 through TC-SEC-04)
+- spec/plans/requirements.md (limit cap updated to 1–50)
+- spec/plans/stories.md (AC-5 updated to 1–50)
+- spec/plans/dependency-graph.yml
+- spec/plans/personas.md
+- runtime-artifacts/aire-state.md
+- runtime-artifacts/audit.md
+
+AC coverage gate: PASS (all 5 ACs covered)
+
+---
+
+## Entry — GATE 1 Story Set Approved
+
+**Timestamp**: 2026-11-03T00:26:11Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — GATE 1
+**Action**: Story set presented and approved; pushed to LOCAL tracker
+
+**Stories generated**: 1 (single story — user explicitly specified)
+**Story Tracker updated**: Story 1.1 added to aire-state.md (Pending)
+**COMPLETE RAW USER RESPONSE**: Approve & Continue
