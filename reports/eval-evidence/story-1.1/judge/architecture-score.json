@@ -1,1 +1,14 @@
-{"story":"1.1","rubricVersion":1,"score":1.0,"threshold":0.85,"verdict":"PASS","criteria":[{"id":"VC-01","weight":0.40,"score":1.0,"evidence":"test/health.test.js: 3 assertions on statusCode=200, body.status='ok', body.uptimeSeconds (number), body.bookCount (integer)"},{"id":"VC-02","weight":0.25,"score":1.0,"evidence":"git diff: only src/app.js modified in src/; no new source files created"},{"id":"VC-03","weight":0.20,"score":1.0,"evidence":"package.json diff vs main: only whitespace formatting; no new dependencies"},{"id":"VC-04","weight":0.15,"score":1.0,"evidence":"full-regression.log: 6/6 tests pass (3 pre-existing + 3 new)"}]}
+{
+  "story": "1.1",
+  "rubricVersion": 2,
+  "totalScore": 1.0,
+  "threshold": 0.85,
+  "verdict": "PASS",
+  "criteria": [
+    {"id": "VC-01", "weight": 0.35, "score": 1.0, "evidence": "HTTP tests assert object shape with total/page/limit/data; slicing verified at page=2&limit=2"},
+    {"id": "VC-02", "weight": 0.25, "score": 1.0, "evidence": "localeCompare for strings, numeric comparison for year; SORT_FIELDS allowlist; sort before slice"},
+    {"id": "VC-03", "weight": 0.20, "score": 1.0, "evidence": "5 invalid-param 400-tests pass; app.js allowlist validation before store call"},
+    {"id": "VC-04", "weight": 0.10, "score": 1.0, "evidence": "listBooks() export unchanged; 6/6 pre-existing tests pass unmodified"},
+    {"id": "VC-05", "weight": 0.10, "score": 1.0, "evidence": "package.json dependencies = {express} only; @cucumber/cucumber is devDependency"}
+  ]
+}
