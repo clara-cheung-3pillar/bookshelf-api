@@ -1,1 +1,12 @@
-{"story":"1.1","score":1.0,"threshold":0.85,"verdict":"PASS","rulesChecked":["SECURITY-03","SECURITY-07","SECURITY-11","SECURITY-13","SECURITY-16"],"rulesNA":["SECURITY-01","SECURITY-02","SECURITY-04","SECURITY-05","SECURITY-06","SECURITY-08","SECURITY-09","SECURITY-10","SECURITY-12","SECURITY-14","SECURITY-15"],"findings":[]}
+{
+  "story": "1.1",
+  "totalScore": 0.975,
+  "threshold": 0.85,
+  "verdict": "PASS",
+  "criteria": [
+    {"id": "SECURITY-04", "score": 1.0, "evidence": "sort/order via allowlist; page/limit via Number.isInteger()+range; no raw prop access"},
+    {"id": "SECURITY-07", "score": 1.0, "evidence": "No credentials, PII, or stack traces in any response"},
+    {"id": "SECURITY-13", "score": 0.90, "evidence": "@cucumber/cucumber added as devDependency (not runtime); widely audited package"},
+    {"id": "SECURITY-16", "score": 1.0, "evidence": "400 errors return {error:'...'} only; no internals leaked"}
+  ]
+}

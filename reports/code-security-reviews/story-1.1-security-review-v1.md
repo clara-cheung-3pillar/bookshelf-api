@@ -1,37 +1,32 @@
-# Security Review — Story 1.1: Add GET /health endpoint (v1)
+# Security Review — Story 1.1: Paginate and sort GET /books (v1)
 
-**Date**: 2026-10-22T05:37:49Z
-**Scan scope**: This work unit's diff — src/app.js (one route added), test/health.test.js, eslint.config.js
-**Note**: Diff-scoped, not a full-codebase audit.
+**Date**: 2026-11-03T00:48:27Z
+**Scope**: diff on story/1.1-paginate-and-sort-get-books (src/store.js, src/app.js, test/books.test.js, tests/)
+**Mode**: diff-scoped (changed surface only)
+**VERDICT**: PASS — 0 Critical, 0 High findings on changed surface
 
-## Summary
+---
 
-No Critical or High findings on the changed surface. The GET /health endpoint returns only non-sensitive operational data and requires no authentication.
+## SECURITY-01 Encryption: N/A — in-memory store, no persistence
+## SECURITY-02 Access logging: N/A — no load balancer/gateway
+## SECURITY-03 Security headers: N/A for this diff — no header changes
+## SECURITY-04 Input validation: PASS
+  - page: Number() + Number.isInteger() + >= 1 check
+  - limit: Number() + Number.isInteger() + range [1,50]
+  - sort: VALID_SORT.includes() allowlist before use
+  - order: VALID_ORDER.includes() allowlist before use
+  - store.js uses SORT_FIELDS[sort] (allowlisted) — never book[rawInput]
+## SECURITY-05 SSRF: N/A — no outbound HTTP
+## SECURITY-06 File upload: N/A
+## SECURITY-07 Access control: PASS — no credentials/PII/stack in response body
+## SECURITY-08 CSRF: N/A — read-only GET endpoint
+## SECURITY-09 JWT: N/A — no auth
+## SECURITY-10 Network config: N/A
+## SECURITY-11 Credential management: PASS — no secrets in response
+## SECURITY-12 Session integrity: N/A — stateless
+## SECURITY-13 Supply chain: PASS (minor advisory) — @cucumber/cucumber added as devDep only
+## SECURITY-14 XML/XXE: N/A — JSON only
+## SECURITY-15 Alerting: N/A
+## SECURITY-16 Error handling: PASS — {error:"..."} only, no internal details
 
-## Rule Results
-
-| Rule | Severity | Status | Notes |
-|---|---|---|---|
-| SECURITY-01 Encryption at rest/transit | — | N/A | No storage in scope |
-| SECURITY-02 Access logging | — | N/A | No intermediaries in scope |
-| SECURITY-03 Security headers | INFO | ✅ Compliant | Express sets Content-Type: application/json; no sensitive headers added by this change |
-| SECURITY-04 Input validation | — | N/A | GET with no body/parameters |
-| SECURITY-05 SSRF prevention | — | N/A | No outbound HTTP |
-| SECURITY-06 File upload controls | — | N/A | No uploads |
-| SECURITY-07 Access control | INFO | ✅ Compliant | Response: {status, uptimeSeconds, bookCount} only — no credentials, PII, or internal paths |
-| SECURITY-08 CSRF | — | N/A | GET, no state mutation |
-| SECURITY-09 JWT security | — | N/A | No authentication |
-| SECURITY-10 Network configuration | — | N/A | No infrastructure changes |
-| SECURITY-11 Credential management | INFO | ✅ Compliant | No secrets in response |
-| SECURITY-12 Session integrity | — | N/A | Stateless |
-| SECURITY-13 Supply chain | INFO | ✅ Compliant | No new production or devDependencies introduced |
-| SECURITY-14 XML/XXE | — | N/A | JSON only |
-| SECURITY-15 Alerting | — | N/A | No alerting scope |
-| SECURITY-16 Error handling | INFO | ✅ Compliant | No error path exists on this route; res.json() does not expose stack traces |
-
-## Findings
-
-None.
-
-## Advisory (pre-existing, not introduced by this change)
-- SECURITY-03: Express does not add X-Frame-Options or X-Content-Type-Options by default — pre-existing across all routes. Not introduced by this story; recommend a follow-up ticket to add helmet.js.
+Advisory (pre-existing, not this diff): body-parser high severity vuln in node_modules — present since baseline

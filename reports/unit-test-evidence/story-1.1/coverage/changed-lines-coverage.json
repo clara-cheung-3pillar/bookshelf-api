@@ -1,16 +1,32 @@
 {
   "story": "1.1",
-  "title": "Add GET /health endpoint",
-  "changedFiles": ["src/app.js"],
-  "newLines": {
-    "src/app.js": {
-      "description": "GET /health route (lines added after existing POST /loans/:id/return)",
-      "lineCoverage": "100%",
-      "branchCoverage": "100%",
-      "coveredBy": ["GET /health returns 200 with status ok (AC-1, AC-2)", "GET /health body.uptimeSeconds is a finite non-negative number (AC-3)", "GET /health body.bookCount equals store length (AC-4)"]
+  "unit": "story-1.1",
+  "threshold": 80,
+  "changedFiles": [
+    {
+      "file": "src/store.js",
+      "changedLines": "30-52",
+      "lineCoverage": 100.0,
+      "branchCoverage": 83.33,
+      "verdict": "PASS"
+    },
+    {
+      "file": "src/app.js",
+      "changedLines": "8-37",
+      "lineCoverage": 100.0,
+      "branchCoverage": 100.0,
+      "verdict": "PASS",
+      "note": "Uncovered lines 40-71 are pre-existing other routes not touched by this story"
+    },
+    {
+      "file": "test/books.test.js",
+      "changedLines": "all",
+      "lineCoverage": 100.0,
+      "branchCoverage": 100.0,
+      "verdict": "PASS"
     }
-  },
-  "verdict": "PASS",
-  "threshold": "80%",
-  "measured": "100%"
+  ],
+  "overallVerdict": "PASS",
+  "SH_LOOP": "SH-LOOP-1",
+  "attempts": 0
 }

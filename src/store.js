@@ -27,6 +27,30 @@ function listBooks() {
   return [...books.values()];
 }
 
+// Allowlist for sort fields — never use raw query input as a property key.
+const SORT_FIELDS = { title: 'title', author: 'author', year: 'year' };
+
+function queryBooks({ page = 1, limit = 20, sort = 'title', order = 'asc' } = {}) {
+  const field = SORT_FIELDS[sort]; // already validated by the route handler
+  const all = [...books.values()];
+
+  all.sort((a, b) => {
+    let cmp;
+    if (field === 'year') {
+      cmp = a.year - b.year;
+    } else {
+      cmp = String(a[field]).localeCompare(String(b[field]));
+    }
+    return order === 'desc' ? -cmp : cmp;
+  });
+
+  const total = all.length;
+  const start = (page - 1) * limit;
+  const data = all.slice(start, start + limit);
+
+  return { total, page, limit, data };
+}
+
 function getBook(id) {
   return books.get(id) ?? null;
 }
@@ -49,4 +73,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, getBook, lend, giveBack, queryBooks };

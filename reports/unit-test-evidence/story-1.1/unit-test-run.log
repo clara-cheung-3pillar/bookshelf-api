@@ -1,41 +1,163 @@
 TAP version 13
-# Subtest: GET /health returns 200 with status ok (AC-1, AC-2)
-ok 1 - GET /health returns 200 with status ok (AC-1, AC-2)
+# Subtest: store unit tests
+    # Subtest: lists the seeded books
+    ok 1 - lists the seeded books
+      ---
+      duration_ms: 0.665501
+      type: 'test'
+      ...
+    # Subtest: lends an available book once
+    ok 2 - lends an available book once
+      ---
+      duration_ms: 0.328542
+      type: 'test'
+      ...
+    # Subtest: returning a loan makes the book available again
+    ok 3 - returning a loan makes the book available again
+      ---
+      duration_ms: 0.143917
+      type: 'test'
+      ...
+    # Subtest: queryBooks: default response shape (AC-1)
+    ok 4 - queryBooks: default response shape (AC-1)
+      ---
+      duration_ms: 10.529096
+      type: 'test'
+      ...
+    # Subtest: queryBooks: default sort is title ascending (AC-1)
+    ok 5 - queryBooks: default sort is title ascending (AC-1)
+      ---
+      duration_ms: 0.129541
+      type: 'test'
+      ...
+    # Subtest: queryBooks: pagination page 2 limit 2 (AC-2)
+    ok 6 - queryBooks: pagination page 2 limit 2 (AC-2)
+      ---
+      duration_ms: 0.105542
+      type: 'test'
+      ...
+    # Subtest: queryBooks: sort=author order=asc (AC-3)
+    ok 7 - queryBooks: sort=author order=asc (AC-3)
+      ---
+      duration_ms: 0.109708
+      type: 'test'
+      ...
+    # Subtest: queryBooks: sort=year order=desc (AC-3)
+    ok 8 - queryBooks: sort=year order=desc (AC-3)
+      ---
+      duration_ms: 0.095876
+      type: 'test'
+      ...
+    # Subtest: queryBooks: out-of-range page returns empty data array (AC-4)
+    ok 9 - queryBooks: out-of-range page returns empty data array (AC-4)
+      ---
+      duration_ms: 0.112042
+      type: 'test'
+      ...
+    # Subtest: queryBooks: listBooks() is still unchanged (REQ-NF-03)
+    ok 10 - queryBooks: listBooks() is still unchanged (REQ-NF-03)
+      ---
+      duration_ms: 0.0905
+      type: 'test'
+      ...
+    1..10
+ok 1 - store unit tests
   ---
-  duration_ms: 13.8499
-  type: 'test'
+  duration_ms: 13.094891
+  type: 'suite'
   ...
-# Subtest: GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
-ok 2 - GET /health body.uptimeSeconds is a finite non-negative number (AC-3)
+# Subtest: GET /books HTTP tests
+    # Subtest: AC-1: default response is an object with total/page/limit/data
+    ok 1 - AC-1: default response is an object with total/page/limit/data
+      ---
+      duration_ms: 23.659904
+      type: 'test'
+      ...
+    # Subtest: AC-1: default sort is title ascending
+    ok 2 - AC-1: default sort is title ascending
+      ---
+      duration_ms: 1.765836
+      type: 'test'
+      ...
+    # Subtest: AC-2: pagination — page 2, limit 2
+    ok 3 - AC-2: pagination — page 2, limit 2
+      ---
+      duration_ms: 2.048836
+      type: 'test'
+      ...
+    # Subtest: AC-3: sort=author&order=asc
+    ok 4 - AC-3: sort=author&order=asc
+      ---
+      duration_ms: 15.301227
+      type: 'test'
+      ...
+    # Subtest: AC-3: sort=year&order=desc
+    ok 5 - AC-3: sort=year&order=desc
+      ---
+      duration_ms: 1.356502
+      type: 'test'
+      ...
+    # Subtest: AC-4: page beyond range returns empty data with 200
+    ok 6 - AC-4: page beyond range returns empty data with 200
+      ---
+      duration_ms: 1.035543
+      type: 'test'
+      ...
+    # Subtest: AC-5: invalid sort returns 400
+    ok 7 - AC-5: invalid sort returns 400
+      ---
+      duration_ms: 1.04846
+      type: 'test'
+      ...
+    # Subtest: AC-5: invalid order returns 400
+    ok 8 - AC-5: invalid order returns 400
+      ---
+      duration_ms: 1.269918
+      type: 'test'
+      ...
+    # Subtest: AC-5: non-integer page returns 400
+    ok 9 - AC-5: non-integer page returns 400
+      ---
+      duration_ms: 1.371751
+      type: 'test'
+      ...
+    # Subtest: AC-5: limit=0 returns 400
+    ok 10 - AC-5: limit=0 returns 400
+      ---
+      duration_ms: 1.378168
+      type: 'test'
+      ...
+    # Subtest: AC-5: limit=51 returns 400
+    ok 11 - AC-5: limit=51 returns 400
+      ---
+      duration_ms: 0.972917
+      type: 'test'
+      ...
+    1..11
+ok 2 - GET /books HTTP tests
   ---
-  duration_ms: 2.35574
-  type: 'test'
+  duration_ms: 56.954653
+  type: 'suite'
   ...
-# Subtest: GET /health body.bookCount equals store length (AC-4)
-ok 3 - GET /health body.bookCount equals store length (AC-4)
-  ---
-  duration_ms: 1.02812
-  type: 'test'
-  ...
-1..3
-# tests 3
-# suites 0
-# pass 3
+1..2
+# tests 21
+# suites 2
+# pass 21
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 98.864875
+# duration_ms 180.283054
 # start of coverage report
-# --------------------------------------------------------------------------
-# file            | line % | branch % | funcs % | uncovered lines
-# --------------------------------------------------------------------------
-# src             |        |          |         | 
-#  app.js         |  68.00 |   100.00 |   28.57 | 9 13-15 19-21 25-30 34-36
-#  store.js       |  63.46 |   100.00 |   50.00 | 30-32 34-42 44-50
-# test            |        |          |         | 
-#  health.test.js | 100.00 |   100.00 |  100.00 | 
-# --------------------------------------------------------------------------
-# all files       |  76.35 |   100.00 |   69.23 | 
-# --------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# file           | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------------------------
+# src            |        |          |         | 
+#  app.js        |  74.03 |   100.00 |   28.57 | 40-42 46-48 52-57 61-63 67-71
+#  store.js      | 100.00 |    83.33 |  100.00 | 
+# test           |        |          |         | 
+#  books.test.js | 100.00 |   100.00 |  100.00 | 
+# -----------------------------------------------------------------------------
+# all files      |  94.13 |    95.77 |   89.80 | 
+# -----------------------------------------------------------------------------
 # end of coverage report

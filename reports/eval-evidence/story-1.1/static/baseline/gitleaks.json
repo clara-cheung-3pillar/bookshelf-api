@@ -1,127 +1,42 @@
-{
-  "version": "1.5.0",
-  "plugins_used": [
-    {
-      "name": "ArtifactoryDetector"
-    },
-    {
-      "name": "AWSKeyDetector"
-    },
-    {
-      "name": "AzureStorageKeyDetector"
-    },
-    {
-      "name": "Base64HighEntropyString",
-      "limit": 4.5
-    },
-    {
-      "name": "BasicAuthDetector"
-    },
-    {
-      "name": "CloudantDetector"
-    },
-    {
-      "name": "DiscordBotTokenDetector"
-    },
-    {
-      "name": "GitHubTokenDetector"
-    },
-    {
-      "name": "GitLabTokenDetector"
-    },
-    {
-      "name": "HexHighEntropyString",
-      "limit": 3.0
-    },
-    {
-      "name": "IbmCloudIamDetector"
-    },
-    {
-      "name": "IbmCosHmacDetector"
-    },
-    {
-      "name": "IPPublicDetector"
-    },
-    {
-      "name": "JwtTokenDetector"
-    },
-    {
-      "name": "KeywordDetector",
-      "keyword_exclude": ""
-    },
-    {
-      "name": "MailchimpDetector"
-    },
-    {
-      "name": "NpmDetector"
-    },
-    {
-      "name": "OpenAIDetector"
-    },
-    {
-      "name": "PrivateKeyDetector"
-    },
-    {
-      "name": "PypiTokenDetector"
-    },
-    {
-      "name": "SendGridDetector"
-    },
-    {
-      "name": "SlackDetector"
-    },
-    {
-      "name": "SoftlayerDetector"
-    },
-    {
-      "name": "SquareOAuthDetector"
-    },
-    {
-      "name": "StripeDetector"
-    },
-    {
-      "name": "TelegramBotTokenDetector"
-    },
-    {
-      "name": "TwilioKeyDetector"
-    }
-  ],
-  "filters_used": [
-    {
-      "path": "detect_secrets.filters.allowlist.is_line_allowlisted"
-    },
-    {
-      "path": "detect_secrets.filters.common.is_ignored_due_to_verification_policies",
-      "min_level": 2
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_indirect_reference"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_likely_id_string"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_lock_file"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_not_alphanumeric_string"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_potential_uuid"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_prefixed_with_dollar_sign"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_sequential_string"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_swagger_file"
-    },
-    {
-      "path": "detect_secrets.filters.heuristic.is_templated_secret"
-    }
-  ],
-  "results": {},
-  "generated_at": "2026-10-22T05:33:35Z"
-}
+[
+ {
+  "RuleID": "curl-auth-user",
+  "Description": "Discovered a potential basic authorization token provided in a curl command, which could compromise the curl accessed resource.",
+  "StartLine": 803,
+  "EndLine": 803,
+  "StartColumn": 33,
+  "EndColumn": 62,
+  "Match": "curl -sf -u \"${SONAR_TOKEN}:\" ",
+  "Secret": "\"${SONAR_TOKEN}:\"",
+  "File": "aire-workflow/templates/ci/agentic-eval-pipeline.yml.template",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.7345216,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "aire-workflow/templates/ci/agentic-eval-pipeline.yml.template:curl-auth-user:803"
+ },
+ {
+  "RuleID": "curl-auth-user",
+  "Description": "Discovered a potential basic authorization token provided in a curl command, which could compromise the curl accessed resource.",
+  "StartLine": 806,
+  "EndLine": 806,
+  "StartColumn": 20,
+  "EndColumn": 49,
+  "Match": "curl -sf -u \"${SONAR_TOKEN}:\" ",
+  "Secret": "\"${SONAR_TOKEN}:\"",
+  "File": "aire-workflow/templates/ci/agentic-eval-pipeline.yml.template",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.7345216,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "aire-workflow/templates/ci/agentic-eval-pipeline.yml.template:curl-auth-user:806"
+ }
+]

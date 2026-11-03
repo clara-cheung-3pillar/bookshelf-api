@@ -1,7 +1,5 @@
-# Evidence Manifest — Behaviour B3 — Story 1.1
+# Evidence Manifest — Behaviour B3 — story-1.1 (last story)
 
-| File | Status | Notes |
-|---|---|---|
-| behavior-test-run.log | Present | 6/6 tests pass (full suite + health tests) |
-| behavior-test-report.json | Present | Cycle suite complete; spec/behavior.feature has no scenarios |
-| evidence-manifest.md | Present | This file |
+| File | Status |
+|---|---|
+| behavior-test-run.log | PRESENT — PASS (spec/behavior.feature has no cross-story journeys) |
