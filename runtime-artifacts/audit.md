@@ -299,3 +299,17 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **Tests**: 10 pass, 0 fail (`node --test test/*.js`; the `npm test` script's `node --test test/` form does not resolve on local Node v26.3.0 — pre-existing, not changed here)
 **Lint**: eslint clean on src/ and test/ (0 errors, 0 warnings)
 **Self-heal attempts used**: 0 of 3
+
+---
+
+## Quick Change — Helix Submit 1 / Self-Heal 1
+
+**Timestamp**: 2026-11-11T19:15:07Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: quick-change — Code Generation
+**SH-LOOP**: 1 of 3
+**Action**: Helix submit 1 on da6bf29: 5 pass, REG fail, UNIT could not run, 3 n/a
+**Root cause**: package.json test script `node --test test/` treats `test/` as a module path on current Node, so the test run fails before any test executes. Already failing on base 57bf038; not introduced by this change.
+**Fix**: test script changed to `node --test test/*.js`
+**Verification**: `npm test` 10 pass, 0 fail; eslint clean
