@@ -88,7 +88,8 @@ Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting 
 - Title: Add GET /books/latest
 - Branch: helix-work/books-latest
 - Base Branch: main
-- Stage: Code Generation
+- Stage: Pull Request (raised, awaiting merge)
+- PR: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/9
 
 ## Helix Run
 - Run ID: 994
