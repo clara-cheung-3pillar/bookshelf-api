@@ -9,6 +9,14 @@ function createApp() {
     res.json(store.listBooks());
   });
 
+  // Registered before /books/:id so "latest" is not treated as an id.
+  // Books are never deleted and ids only grow, so the last one listed is the newest.
+  app.get('/books/latest', (req, res) => {
+    const books = store.listBooks();
+    if (books.length === 0) return res.status(404).json({ error: 'No books' });
+    res.json(books[books.length - 1]);
+  });
+
   app.get('/books/:id', (req, res) => {
     const book = store.getBook(Number(req.params.id));
     if (!book) return res.status(404).json({ error: 'Book not found' });
