@@ -88,7 +88,8 @@ Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting 
 - Title: Add DELETE /books/:id
 - Branch: helix-work/books-delete
 - Base Branch: main
-- Stage: Code Generation
+- Stage: Pull Request (raised, awaiting merge)
+- PR: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/10
 - Tests: none, at the user's request (deviation from quick-change Section 3)
 
 ## Helix Run
