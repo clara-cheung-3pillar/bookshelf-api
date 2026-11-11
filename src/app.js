@@ -9,6 +9,11 @@ function createApp() {
     res.json(store.listBooks());
   });
 
+  // Registered before /books/:id so "count" is not treated as an id.
+  app.get('/books/count', (req, res) => {
+    res.json({ count: store.listBooks().length });
+  });
+
   app.get('/books/:id', (req, res) => {
     const book = store.getBook(Number(req.params.id));
     if (!book) return res.status(404).json({ error: 'Book not found' });
