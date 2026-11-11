@@ -9,6 +9,12 @@ function createApp() {
     res.json(store.listBooks());
   });
 
+  app.get('/books/search', (req, res) => {
+    const query = typeof req.query.q === 'string' ? req.query.q : '';
+    if (!query.trim()) return res.status(400).json({ error: 'q is required' });
+    res.json(store.searchBooks(query));
+  });
+
   app.get('/books/:id', (req, res) => {
     const book = store.getBook(Number(req.params.id));
     if (!book) return res.status(404).json({ error: 'Book not found' });

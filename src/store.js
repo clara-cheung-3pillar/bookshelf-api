@@ -27,6 +27,13 @@ function listBooks() {
   return [...books.values()];
 }
 
+function searchBooks(query) {
+  const needle = query.trim().toLowerCase();
+  return listBooks().filter(
+    (book) => book.title.toLowerCase().includes(needle) || book.author.toLowerCase().includes(needle),
+  );
+}
+
 function getBook(id) {
   return books.get(id) ?? null;
 }
@@ -49,4 +56,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, searchBooks, getBook, lend, giveBack };
