@@ -31,6 +31,10 @@ function getBook(id) {
   return books.get(id) ?? null;
 }
 
+function deleteBook(id) {
+  return books.delete(id);
+}
+
 function lend(bookId, borrower) {
   const book = books.get(bookId);
   if (!book) return { error: 'not_found' };
@@ -45,8 +49,10 @@ function giveBack(loanId) {
   const loan = loans.get(loanId);
   if (!loan || loan.returnedAt) return { error: 'not_found' };
   loan.returnedAt = new Date().toISOString();
-  books.get(loan.bookId).available = true;
+  // The book may have been deleted while on loan.
+  const book = books.get(loan.bookId);
+  if (book) book.available = true;
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, getBook, deleteBook, lend, giveBack };

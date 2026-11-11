@@ -265,3 +265,43 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **Target**: main
 **Labels**: ai-generated, aire-v1
 **Stories included**: 1.1 (merged, Ready for Testing)
+
+---
+
+## Quick Change — Request / Requirements Analysis
+
+**Timestamp**: 2026-11-11T21:14:24Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: quick-change — Requirements Analysis
+**Action**: Section 1 checks pass (one behaviour change, existing code only, small, no open epic cycle). Branch helix-work/books-delete cut from origin/main 57bf038. Helix run 995 started. npm test is broken on main (node --test test/ under Node 26), so the same script fix as PR #8/#9 is proposed as an AC. The user asked for no tests, which departs from quick-change Section 3 stage 2 ("Add or update a test for each criterion"); this is recorded as a user-directed deviation. Acceptance criteria shown at the gate.
+
+**COMPLETE RAW USER INPUT**:
+> quick-change add DELETE /books/:id that removes a book and returns 204, or 404 when the id does not exist. Do not write tests for it.
+
+---
+
+## Quick Change — Gate Approved
+
+**Timestamp**: 2026-11-11T21:14:44Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: quick-change — Requirements Analysis (gate)
+**Action**: Gate approved via Helix band; 4 acceptance criteria accepted as proposed (AC-3 guard option, not 409). No tests, per user.
+
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+
+---
+
+## Quick Change — Code Generation
+
+**Timestamp**: 2026-11-11T21:15:27Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: quick-change — Code Generation
+**Action**: DELETE /books/:id added to src/app.js; store.deleteBook added and giveBack guarded against a deleted book in src/store.js; package.json test script fixed to node --test test/*.js.
+**Tests**: no new tests (user instruction). Existing suite 6 pass, 0 fail (npm test).
+**Lint**: eslint clean on src/ and test/
+**Manual verification (curl, local server)**: DELETE /books/2 -> 204 empty; GET /books/2 -> 404; list ids [1,3,4]; repeat DELETE /books/2 -> 404; DELETE /books/999 -> 404; DELETE /books/abc -> 404; lend book 3, DELETE /books/3 -> 204, POST /loans/1/return -> 200.
+**Self-heal attempts used**: 0 of 3
