@@ -83,3 +83,13 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 
 ## Current Status
 Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting Epic PR merge.
+
+## Quick Change
+- Title: Add DELETE /books/:id
+- Branch: helix-work/books-delete
+- Base Branch: main
+- Stage: Code Generation
+- Tests: none, at the user's request (deviation from quick-change Section 3)
+
+## Helix Run
+- Run ID: 995

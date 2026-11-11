@@ -15,6 +15,11 @@ function createApp() {
     res.json(book);
   });
 
+  app.delete('/books/:id', (req, res) => {
+    if (!store.deleteBook(Number(req.params.id))) return res.status(404).json({ error: 'Book not found' });
+    res.status(204).end();
+  });
+
   app.post('/books', (req, res) => {
     const { title, author, year } = req.body ?? {};
     if (!title || !author) return res.status(400).json({ error: 'title and author are required' });
