@@ -83,3 +83,12 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 
 ## Current Status
 Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting Epic PR merge.
+
+## Quick Change
+- Title: Add GET /books/latest
+- Branch: helix-work/books-latest
+- Base Branch: main
+- Stage: Code Generation
+
+## Helix Run
+- Run ID: 994
