@@ -7,7 +7,7 @@
 - Project Type: Brownfield
 - Cycle: books-oldest — Add GET /books/oldest
 - Start Date: 2026-11-12T10:09:43Z
-- Current Stage: PLANNING - User Stories
+- Current Stage: PLANNING - Workflow Planning
 
 ## Previous Cycle
 - Cycle: epic/health-endpoint (story 1.1, Add GET /health endpoint)
@@ -74,14 +74,47 @@
 - Enabled: No
 - Source: user opt-out (previous cycle, recorded 2026-10-22T05:14:02Z — reused, not re-asked)
 
+## Story Generation Config
+- team_size: 2
+- story_creation_mode: all-at-once
+- target_story_count: 3 (accepted via Helix band Approve); generated 4 — granularity split of planned 2.3 (logged)
+
+## Story Tracker
+
+| Story ID | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
+|---|---|---|---|---|---|---|---|---|---|
+| 2.1 | Return the oldest book | none | LOCAL | Ready for Development | — | — | — | — | 2026-11-12T17:47:31Z |
+| 2.2 | Return 404 when there is no oldest book | 2.1 | LOCAL | Ready for Development | — | — | — | — | 2026-11-12T17:47:31Z |
+| 2.3 | Break ties on the earliest year by lowest id | 2.1 | LOCAL | Ready for Development | — | — | — | — | 2026-11-12T17:47:31Z |
+| 2.4 | Skip books without a usable publication year | 2.1 | LOCAL | Ready for Development | — | — | — | — | 2026-11-12T17:47:31Z |
+
+## Dependency Graph
+
+```mermaid
+graph TD
+    S21["2.1 Return the oldest book (ready)"]
+    S22["2.2 Return 404 when there is no oldest book"]
+    S23["2.3 Break ties on the earliest year by lowest id"]
+    S24["2.4 Skip books without a usable publication year"]
+    S21 --> S22
+    S21 --> S23
+    S21 --> S24
+```
+
+- 2.2 requires 2.1 — needs the GET /books/oldest route and the store lookup at run time
+- 2.3 requires 2.1 — refines the store lookup 2.1 creates
+- 2.4 requires 2.1 — refines the store lookup 2.1 creates (its 404 outcome is checked at store level, so no edge to 2.2)
+
+Ready now: **2.1**. Blocked: 2.2, 2.3, 2.4 (each by 2.1). After 2.1 merges, 2.2, 2.3 and 2.4 can run in parallel (team_size 2).
+
 ## Stage Progress
 ### PLANNING PHASE
 - [x] Workspace Detection
 - [x] Reverse Engineering — SKIPPED (local RE docs reused)
 - [x] Requirements Analysis — approved 2026-11-12T10:21:19Z
-- [ ] User Stories
-- [ ] Dependency Graph
+- [x] User Stories — GATE 1 approved 2026-11-12T17:47:31Z
+- [x] Dependency Graph — 2026-11-12T17:47:31Z
 - [ ] Workflow Planning
 
 ## Current Status
-Requirements approved; User Stories in progress.
+Dependency Graph done; Workflow Planning in progress.

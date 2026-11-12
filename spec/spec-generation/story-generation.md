@@ -1,27 +1,51 @@
-# Story Generation Plan — Health Endpoint
+# Story Generation Plan — GET /books/oldest
+
+Cycle: books-oldest · AIRE v1.0 · Inputs: spec/plans/requirements.md (Current Cycle, REQ-F-07..13, REQ-NF-05..08)
 
 ## SPIDR Analysis (Step 1.5)
 
-Capability: GET /health endpoint (REQ-F-01 through REQ-F-06 + REQ-NF-01 through REQ-NF-04)
+Capability: GET /books/oldest
 
 | Axis | Finding |
 |---|---|
-| Rules | No distinct business-rule branches — always returns 200 with the three fixed fields |
-| Paths | Single path — no error/failure path (health check never 4xx/5xx by design) |
+| Rules | Two distinct selection rules beyond "smallest year": tie-break by lowest id (REQ-F-10) and ignore books without an integer year (REQ-F-11) |
+| Paths | Happy path (200 with a book, REQ-F-08/09) and an empty path (404 "No books found", REQ-F-12) |
 | Interfaces | One REST endpoint |
-| Data | No data variations |
-| Steps | Single atomic read — `process.uptime()` + `store.listBooks().length` |
-| CRUD | Read-only (GET) |
+| Data | No new data type; reads the existing book shape |
+| Steps | Single atomic read |
+| CRUD | Read only |
 
-**Conclusion**: Cannot SPIDR-split further without producing a valueless pure-plumbing fragment.
-Recommend **1 story**. Parallelism note: `team_size = 2` normally requires ≥ 2 parallel stories, but
-this capability is genuinely atomic — splitting it would strand one half with no observable value on
-its own, which the INVEST rule disallows (Step 1.5 override). One story with the full end-to-end
-slice is the correct output.
+SPIDR axes used: **Paths** (200 vs 404) and **Rules** (tie-break + unusable years).
+
+Granularity ceiling: a single story would hold three scenario classes (happy path, error/empty
+path, edge rules), which breaks the "one scenario class per story" ceiling. Splitting along the axes
+above gives three stories, each with one scenario class and at most 4 ACs:
+
+| Proposed | Title | Scenario class | Covers | Requires |
+|---|---|---|---|---|
+| 2.1 | Return the oldest book | Happy path | REQ-F-07, REQ-F-08, REQ-F-09, REQ-F-13 (200 test), REQ-NF-05..08 | none |
+| 2.2 | Return 404 when there is no oldest book | Error / empty path | REQ-F-12, REQ-F-13 (404 test) | 2.1 (route exists) |
+| 2.3 | Break ties by id and skip books with no usable year | Edge rules | REQ-F-10, REQ-F-11, REQ-F-13 (edge tests) | 2.1 (selection exists) |
+
+Numbering continues from the previous cycle (story 1.1) so IDs never collide in the shared tracker.
+
+Parallelism: 2.1 first; then 2.2 and 2.3 can run in parallel (team_size 2).
+
+## Plan
+
+- [x] SPIDR analysis and granularity ceiling check
+- [x] Answer: target story count
+- [x] Generate stories.md (Epic header, narrative, persona, ACs, Covers per story)
+- [x] Update personas.md (Developer / API consumer)
+- [x] Add Story Tracker rows (Requires TBD, Tracker ID LOCAL, Ready for Development)
+- [x] Requirements full-coverage check (Rule 3) and coverage matrix
+- [x] Granularity check (Step 18.6)
+- [x] GATE 1 — story set approval
+
+Granularity outcome: planned 2.3 split into 2.3 (tie-break) and 2.4 (unusable years) because its title joined two rules with "and" — 4 stories generated instead of 3.
 
 ## Plan Approach
-- Breakdown: Feature-Based (single feature, single story)
-- Target stories: answered below (mandatory question)
+- Breakdown: Feature-based, sliced by path and rule
 - team_size: 2 (fixed default)
 - story_creation_mode: all-at-once (fixed default)
 
@@ -29,26 +53,12 @@ slice is the correct output.
 
 How many user stories should I create for this work?
 
-   Recommended: 1 story  (suggested range: 1–1)
+Recommended: 3 stories (range 1-3). Why: the change carries three scenario classes (200 happy path,
+404 empty path, tie-break and unusable-year rules); the granularity ceiling allows one class per
+story, and 2.2 and 2.3 can then run in parallel after 2.1. Choosing 1 keeps it to a single PR
+(about 15 lines of code) but deliberately overrides the granularity ceiling; that override would be
+logged.
 
-   Why 1:
-   - 6 functional + 4 non-functional REQ-IDs all implement a single atomic GET endpoint — no SPIDR axis produces a meaningful split
-   - Parallelism exception: INVEST disallows splitting into a valueless plumbing fragment; "Keep it small" also supports minimum stories
-   - 4 ACs, one new architectural layer (route in app.js), single scenario class — safely within Step 1.5 ceilings
+Reply with a number, or "ok" to accept 3.
 
-   Reply with a number to override, or "ok" / "use recommended" to accept 1.
-
-[Answer]: 1 story (Recommended)
-
----
-
-## Execution Checklist
-
-- [ ] Record team_size = 2, story_creation_mode = all-at-once, target_story_count (from answer above)
-- [ ] Generate personas.md
-- [ ] Generate stories.md (ALL stories in one pass)
-- [ ] Populate Story Tracker in aire-state.md
-- [ ] Requirements Coverage Matrix (Step 18.5)
-- [ ] Story Granularity Check (Step 18.6)
-- [ ] GATE 1 — Story Set Approval
-- [ ] LOCAL tracker — announce and skip tracker push
+[Answer]: ok — accept 3 (Helix band Approve)

@@ -1,13 +1,31 @@
 version: 1
-generated_at: "2026-10-22T05:10:35Z"
+generated_at: "2026-11-12T17:47:31Z"
 team_size: 2
+cycle: books-oldest   # previous cycle's story 1.1 is merged (PR #1, #2) and not part of this graph
 
 shared_files:
-  - src/app.js        # only story 1.1 touches it; no conflict risk
+  - src/store.js        # 2.1 adds the oldest-book lookup; 2.3 and 2.4 refine it — merge conflict risk
+  - src/app.js          # 2.1 adds the route; 2.2 adds the 404 branch
+  - test/books-oldest.test.js   # every story adds its tests here — append-only, low conflict risk
 
 stories:
-  - id: "1.1"
-    title: "Add GET /health endpoint"
+  - id: "2.1"
+    title: "Return the oldest book"
     tracker_id: LOCAL
-    requires: []       # no prerequisites — starts immediately
-    enables: []        # no dependents
+    requires: []                  # seed story (R1): creates the store lookup, route and test file
+    enables: ["2.2", "2.3", "2.4"]
+  - id: "2.2"
+    title: "Return 404 when there is no oldest book"
+    tracker_id: LOCAL
+    requires: ["2.1"]             # the GET /books/oldest route and the store lookup must exist at run time
+    enables: []
+  - id: "2.3"
+    title: "Break ties on the earliest year by lowest id"
+    tracker_id: LOCAL
+    requires: ["2.1"]             # refines the store lookup 2.1 creates
+    enables: []
+  - id: "2.4"
+    title: "Skip books without a usable publication year"
+    tracker_id: LOCAL
+    requires: ["2.1"]             # refines the store lookup 2.1 creates; its 404 outcome is tested at store level (null), so no edge to 2.2 (R2)
+    enables: []

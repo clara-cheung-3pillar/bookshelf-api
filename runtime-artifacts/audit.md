@@ -374,3 +374,75 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 
 **COMPLETE RAW USER INPUT**:
 > Approve. (I pressed Approve in the Helix band after reading the above.)
+
+---
+
+## User Stories — Part 1 Planning
+
+**Timestamp**: 2026-11-12T10:21:57Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — Part 1
+**Action**: Planning artifacts committed earlier (cb8340f, pushed). team_size 2 (fixed default). SPIDR axes: Paths + Rules. Story plan written to spec/spec-generation/story-generation.md; mandatory story-count question asked (recommended 3, range 1-3).
+
+**Helix reports**: Requirements Analysis finished (approved), User Stories started — run_id 996
+
+---
+
+## User Stories — Story Count Answer
+
+**Timestamp**: 2026-11-12T10:23:33Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — Part 1
+**Action**: Story count accepted (recommended 3). Two identical Approve messages arrived in one turn; treated as one answer (GATE 1 had not been presented yet).
+
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+
+---
+
+## User Stories: GATE 1: Story Set Approval (awaiting response)
+
+**Timestamp**: 2026-11-12T10:23:33Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — Part 2 / GATE 1
+**Action**: All stories generated in one pass (all-at-once); coverage and granularity checks run; GATE 1 presented
+
+- Stories: 2.1, 2.2, 2.3, 2.4 (4) — approach feature-based, sliced by Paths and Rules
+- Deviation from target 3: planned 2.3 split (title joined two rules with "and") into 2.3 tie-break + 2.4 unusable years
+- Coverage: 11/11 REQ-IDs fully covered; seam REQ-F-11/REQ-F-12 owned by 2.2 AC-2
+- Granularity: 0 violations after split; justified exception 2.1 touches route + store (INVEST)
+- Personas: API Consumer added (Persona 2)
+
+---
+
+## User Stories: GATE 1: Story Set Approval (response received)
+
+**Timestamp**: 2026-11-12T17:47:31Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — GATE 1 / Part 3
+**Action**: Story set approved (Approve & Continue). Tracker LOCAL — stories stay local (Tracker ID LOCAL); tracker push Steps 25-28 skipped.
+
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+
+---
+
+## Dependency Graph — Generated
+
+**Timestamp**: 2026-11-12T17:47:31Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Dependency Graph
+**Action**: requires inferred (never asked); dependency-graph.yml written; Requires stamped in stories.md and Story Tracker
+
+- 2.2 requires 2.1 — route and store lookup must exist at run time
+- 2.3 requires 2.1 — refines the store lookup
+- 2.4 requires 2.1 — refines the store lookup; 404 outcome tested at store level (R2: no edge to 2.2)
+- Ready now: 2.1 · After 2.1: 2.2, 2.3, 2.4 in parallel
+- Shared files: src/store.js, src/app.js, test/books-oldest.test.js
+**Helix reports**: User Stories finished (approved), Dependency Graph started — run_id 996
