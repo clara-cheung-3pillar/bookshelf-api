@@ -7,7 +7,7 @@
 - Project Type: Brownfield
 - Cycle: books-oldest — Add GET /books/oldest
 - Start Date: 2026-11-12T10:09:43Z
-- Current Stage: PLANNING - Workflow Planning
+- Current Stage: IMPLEMENTATION - Design complete — awaiting dev-implement
 
 ## Previous Cycle
 - Cycle: epic/health-endpoint (story 1.1, Add GET /health endpoint)
@@ -107,6 +107,23 @@ graph TD
 
 Ready now: **2.1**. Blocked: 2.2, 2.3, 2.4 (each by 2.1). After 2.1 merges, 2.2, 2.3 and 2.4 can run in parallel (team_size 2).
 
+## Execution Plan Summary
+- Total Stages: 15
+- Stages to Execute: Workspace Detection, Requirements Analysis, User Stories, Dependency Graph, Workflow Planning, Architecture Doc, Behaviour Specs and Test Plans, Code Generation, Code Review, Pull Request
+- Stages to Skip: Reverse Engineering (local RE docs reused), Application Design (no new components), Functional Design (rules fully specified in REQ-F-09..12), NFR Requirements and Design (existing setup enough), Infrastructure Design (no infra change)
+
+## Behaviour Specs & Test Plans
+- Work units covered: 2.1, 2.2, 2.3, 2.4
+- Behaviour contracts: 4 files in spec/behavior/ (story-2.1..2.4.feature), 19 scenarios (2 of them outlines with 7 example rows) across 15 ACs; cycle journeys: spec/behavior.feature (2 scenarios)
+- Manual test plans: 4 folders in spec/test-plans/story-2.N-*/, 38 test cases
+- AC coverage: 15/15 ACs have at least one scenario AND at least one test case
+- Approval: Continue to Next Stage — approved 2026-11-12T18:27:02Z (Helix band Approve)
+
+## Architecture
+- spec/plans/architecture.md v2.0.0 — 6 verifiable constraints (ARCH-01..06), weights sum 1.00
+- tests/.evals/rubrics/architecture-rubric.json — rubricVersion 2.0.0, derived 1:1 from Section 10
+- tests/.evals/rubrics/security-rubric.json, tests/.evals/config.json — existing, kept (create-if-missing)
+
 ## Stage Progress
 ### PLANNING PHASE
 - [x] Workspace Detection
@@ -114,7 +131,17 @@ Ready now: **2.1**. Blocked: 2.2, 2.3, 2.4 (each by 2.1). After 2.1 merges, 2.2,
 - [x] Requirements Analysis — approved 2026-11-12T10:21:19Z
 - [x] User Stories — GATE 1 approved 2026-11-12T17:47:31Z
 - [x] Dependency Graph — 2026-11-12T17:47:31Z
-- [ ] Workflow Planning
+- [x] Workflow Planning — 2026-11-12T17:48:11Z
+- [x] Application Design — SKIPPED (no new components)
+### IMPLEMENTATION PHASE
+- [x] Functional Design — SKIPPED (rules fully specified)
+- [x] NFR Requirements — SKIPPED
+- [x] NFR Design — SKIPPED
+- [x] Infrastructure Design — SKIPPED (no infra change)
+- [x] Architecture Doc — 2026-11-12T18:27:02Z
+- [x] Behaviour Specs and Test Plans — approved 2026-11-12T18:27:02Z
+- [x] STOP Checkpoint — Design complete — awaiting dev-implement
+- [ ] Code Generation (per story via dev-implement: 2.1, then 2.2 / 2.3 / 2.4)
 
 ## Current Status
-Dependency Graph done; Workflow Planning in progress.
+Design complete — awaiting dev-implement. Ready now: Story 2.1.

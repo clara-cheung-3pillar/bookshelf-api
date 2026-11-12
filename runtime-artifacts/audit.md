@@ -446,3 +446,67 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 - Ready now: 2.1 · After 2.1: 2.2, 2.3, 2.4 in parallel
 - Shared files: src/store.js, src/app.js, test/books-oldest.test.js
 **Helix reports**: User Stories finished (approved), Dependency Graph started — run_id 996
+
+---
+
+## Workflow Planning - Plan Finalized (auto-approved, no gate)
+
+**Timestamp**: 2026-11-12T17:48:11Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**AI Response**: Execute — Architecture Doc, Behaviour Specs and Test Plans, Code Generation (2.1 then 2.2/2.3/2.4), Code Review, Pull Request. Skip — Application Design, Functional Design, NFR Requirements and Design, Infrastructure Design (rationales in spec/plans/executions.md). Next stage: STOP Checkpoint. Dependency Graph committed 20bd3e7 and pushed.
+**Status**: Auto-approved
+
+---
+
+## STOP Checkpoint — Reached
+
+**Timestamp**: 2026-11-12T17:53:38Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint
+**Action**: Design stages all skipped; STOP checkpoint reached
+- Step 1.2 CI/CD Opt-In: ## CI/CD Configuration already recorded (Enabled: No) — reused, not re-asked; Steps 1.6 and 4 skipped, no CI files generated
+- Step 1.3: spec/behavior.feature rewritten for this cycle — 2 cross-story journeys (@REQ-F-11 @REQ-F-12: 2.2+2.4; @REQ-F-08..11: 2.1+2.3+2.4)
+- Step 1.4: spec/plans/architecture.md v2.0.0 assembled from requirements, stories, executions and local RE docs (design stages skipped, stated in the doc); 3 inline Mermaid diagrams (C4Context, flowchart TB, sequenceDiagram) — no erDiagram (no store/schema change); Section 10: 6 constraints, weights 1.00. Mermaid validated by inspection (no mmdc available).
+- Step 1.5: tests/.evals/rubrics/architecture-rubric.json regenerated 1:1 from Section 10 (rubricVersion 2.0.0); security-rubric.json and config.json existing — kept
+**Helix reports**: Workflow Planning finished; Application Design, Functional Design, NFR Requirements and Design, Infrastructure Design skipped; Architecture Doc started/finished; Behaviour Specs and Test Plans started — run_id 996
+
+---
+
+## Test Plan (ve-implement skill)
+**Timestamp**: 2026-11-12T17:53:38Z
+**User Email**: clara.cheung@3pillarglobal.com
+**User Input**: "mode: workflow — invoked by the STOP CHECKPOINT Step 1.7 for every story of the books-oldest cycle: 2.1, 2.2, 2.3, 2.4"
+**Story**: "2.1 — Return the oldest book; 2.2 — Return 404 when there is no oldest book; 2.3 — Break ties on the earliest year by lowest id; 2.4 — Skip books without a usable publication year (local Story IDs)"
+**Output folder**: `spec/test-plans/story-2.1-return-the-oldest-book/`, `spec/test-plans/story-2.2-return-404-when-there-is-no-oldest-book/`, `spec/test-plans/story-2.3-break-ties-on-the-earliest-year-by-lowest-id/`, `spec/test-plans/story-2.4-skip-books-without-a-usable-publication-year/`
+**Mode**: workflow (invoked by STOP CHECKPOINT Step 1.7) — no Verification Engineer branch, no Verification Engineer PR
+**Verification Engineer branch / PR**: "none — workflow mode, files written on helix-work/add-get-books-oldest and carried by the caller's commit"
+**Test plans generated**: "2.1: API 9, Integration 2, E2E 1, Security 2 · 2.2: API 5, Security 2 · 2.3: API 7 · 2.4: API 9, Security 1 — N/A: Contract (single service), Performance (no targets), Accessibility (no UI), plus per-story Integration/E2E/Security where not applicable (reasons in each summary)"
+**Coverage**: "15/15 acceptance criteria covered (2.1 5/5, 2.2 4/4, 2.3 3/3, 2.4 3/3)"
+**Approve / Request Changes checkpoint**: "Approved (automatic — workflow mode, no Verification Engineer review)"
+**AI Response**: "38 manual test cases generated black-box from ACs and RE docs; empty-store start procedure marked TO CONFIRM; one malformed-JSON step removed from 2.2 TC-SEC-02 as pre-existing, out-of-scope behaviour and recorded as an observation"
+**Context**: `/ve-implement` skill — Test Plan (`test-plan.md`)
+
+---
+
+## Behaviour Specs & Test Plans — Coverage Check and Approval Prompt
+
+**Timestamp**: 2026-11-12T17:53:38Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Behaviour Specs and Test Plans (STOP Checkpoint Step 1.7)
+**Action**: Blocking coverage check PASS (15/15 ACs with >=1 @AC scenario and >=1 test case; every unit has a .feature and a plan folder). Approval prompt presented: Request Changes / Continue to Next Stage.
+
+---
+
+## Behaviour Specs & Test Plans — Approved
+
+**Timestamp**: 2026-11-12T18:27:02Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Behaviour Specs and Test Plans (STOP Checkpoint Step 1.7)
+**Action**: Continue to Next Stage — approved. State marked "Design complete — awaiting dev-implement". Committing design artifacts; Step 4 epic smoke test SKIPPED (CI/CD Enabled: No).
+
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)

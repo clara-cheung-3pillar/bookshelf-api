@@ -1,31 +1,51 @@
 {
-  "rubricVersion": 1,
-  "sourceArchitecture": "spec/plans/architecture.md",
-  "generatedAt": "2026-10-22T05:14:02Z",
-  "constraints": [
+  "rubricName": "Architectural Alignment: bookshelf-api",
+  "rubricVersion": "2.0.0",
+  "derivedFrom": [
+    "spec/plans/architecture.md#10-verifiable-constraints"
+  ],
+  "evalCriteria": [
     {
-      "id": "VC-01",
-      "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-      "weight": 0.40,
-      "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
-    },
-    {
-      "id": "VC-02",
-      "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
+      "id": "ARCH-01",
+      "metric": "Route order",
       "weight": 0.25,
-      "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
+      "prompt": "in `src/app.js`, the `app.get('/books/oldest', ...)` call appears above `app.get('/books/:id', ...)`; score 0 if it is missing, below it, or the word `oldest` is special-cased inside the `/books/:id` handler.",
+      "source": "spec/plans/requirements.md REQ-F-07"
     },
     {
-      "id": "VC-03",
-      "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
-      "weight": 0.20,
-      "evidence": "package.json diff shows no new entries"
+      "id": "ARCH-02",
+      "metric": "Selection lives in the store",
+      "weight": 0.25,
+      "prompt": "`src/store.js` exports the lookup and the `/books/oldest` handler in `src/app.js` contains no loop, `filter`, `sort`, `reduce` or year comparison over books; score 0 if the handler selects the book itself.",
+      "source": "spec/plans/requirements.md REQ-NF-07; Section 3"
     },
     {
-      "id": "VC-04",
-      "description": "All pre-existing tests continue to pass after adding the health endpoint",
+      "id": "ARCH-03",
+      "metric": "Read-only lookup",
       "weight": 0.15,
-      "evidence": "node --test test/*.test.js reports 0 failures"
+      "prompt": "the lookup never calls `set`, `delete` or `clear` on the books map, never assigns to a book's fields, and never sorts the store's internal collection in place; score 0 on any such mutation.",
+      "source": "spec/plans/requirements.md REQ-NF-08; Section 4"
+    },
+    {
+      "id": "ARCH-04",
+      "metric": "Error model",
+      "weight": 0.15,
+      "prompt": "the handler's no-result branch is `res.status(404).json({ error: 'No books found' })` (or equivalent with exactly that body); score 0 if the status or message differs, extra fields are added, or an error or stack is sent.",
+      "source": "spec/plans/requirements.md REQ-F-12, REQ-NF-08"
+    },
+    {
+      "id": "ARCH-05",
+      "metric": "Footprint",
+      "weight": 0.1,
+      "prompt": "the diff adds no file under `src/` and leaves `dependencies` and `devDependencies` in `package.json` unchanged; score 0 otherwise.",
+      "source": "spec/plans/requirements.md REQ-NF-05, REQ-NF-07"
+    },
+    {
+      "id": "ARCH-06",
+      "metric": "Test placement and toolchain",
+      "weight": 0.1,
+      "prompt": "new test code lives under `test/` and imports only `node:test`, `node:assert`, `node:http` and project modules, and the diff does not change `test/books.test.js` or `test/health.test.js`; score 0 otherwise.",
+      "source": "spec/plans/requirements.md REQ-F-13, REQ-NF-05, REQ-NF-06"
     }
   ]
 }
