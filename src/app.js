@@ -21,6 +21,13 @@ function createApp() {
     res.status(201).json(store.addBook({ title, author, year }));
   });
 
+  app.delete('/books/:id', (req, res) => {
+    const result = store.removeBook(Number(req.params.id));
+    if (result.error === 'not_found') return res.status(404).json({ error: 'Book not found' });
+    if (result.error === 'on_loan') return res.status(409).json({ error: 'Book is on loan and cannot be removed' });
+    res.status(204).end();
+  });
+
   app.post('/books/:id/loans', (req, res) => {
     const { borrower } = req.body ?? {};
     if (!borrower) return res.status(400).json({ error: 'borrower is required' });

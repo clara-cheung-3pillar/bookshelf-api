@@ -31,6 +31,14 @@ function getBook(id) {
   return books.get(id) ?? null;
 }
 
+function removeBook(id) {
+  const book = books.get(id);
+  if (!book) return { error: 'not_found' };
+  if (!book.available) return { error: 'on_loan' };
+  books.delete(id);
+  return { book };
+}
+
 function lend(bookId, borrower) {
   const book = books.get(bookId);
   if (!book) return { error: 'not_found' };
@@ -49,4 +57,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { seed, addBook, listBooks, getBook, removeBook, lend, giveBack };
