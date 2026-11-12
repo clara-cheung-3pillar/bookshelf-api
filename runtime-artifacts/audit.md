@@ -402,3 +402,65 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **AIRE VERSION**: 1.0
 **Stage**: Dependency Graph
 **Action**: team_size 2 reused. Inferred edges: none. Story 2.1 requires nothing: GET /health (1.1) is merged on main and 2.1 consumes only the existing store.listBooks(). Immediately startable: 2.1. Shared files: src/app.js, package.json (touched by 2.1 only in this cycle; sibling Helix branches also edit them, so merge-conflict risk exists outside this cycle).
+
+---
+
+## Workflow Planning - Plan Finalized (auto-approved, no gate)
+
+**Timestamp**: 2026-11-12T18:27:32Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**AI Response**: "Execute: Architecture Doc, Behaviour Specs and Test Plans, Code Generation (dev-implement), Code Review, Pull Request. Skip: Application Design, Functional Design, NFR Requirements, NFR Design, Infrastructure Design (single additive route, Low risk). Next: STOP checkpoint (CI/CD config reused: Enabled No)."
+**Status**: Auto-approved
+
+---
+
+## STOP Checkpoint — CI/CD, behaviour.feature, architecture.md, rubrics
+
+**Timestamp**: 2026-11-12T18:29:47Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint Steps 1.2 to 1.6
+**Action**:
+- Step 1.2 CI/CD opt-in: `## CI/CD Configuration` already recorded (Enabled: No, user opt-out), reused, not re-asked. Steps 1.6 and 4 skipped.
+- Step 1.3 spec/behavior.feature: updated; no cross-story journeys in cycle 2 (single story 2.1), recorded explicitly.
+- Step 1.4 spec/plans/architecture.md rewritten as version 2.0.0 (assembled from cycle-2 requirements, story 2.1, the local RE set and architecture v1). Inline Mermaid present: C4Context (Section 1), flowchart TB with layer subgraphs (Section 2), sequenceDiagram (Section 5). No erDiagram (no store or schema change). Section 10: 4 constraints (ARCH-01 to ARCH-04), weights 0.30 + 0.25 + 0.25 + 0.20 = 1.00.
+- Step 1.5 tests/.evals/rubrics/architecture-rubric.json regenerated mechanically from Section 10 (rubricVersion 2.0.0, 4 criteria). security-rubric.json and tests/.evals/config.json already exist; not regenerated.
+
+---
+
+## STOP Checkpoint Step 1.7 — ve-implement (workflow mode), story 2.1
+
+**Timestamp**: 2026-11-12T18:29:47Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**TRACKER ITEM**: "2.1 (LOCAL)"
+**Epic Link**: "none"
+**Mode**: workflow (invoked by the STOP CHECKPOINT Step 1.7) — no Verification Engineer branch, no Verification Engineer PR
+**Action**: spec/behavior/story-2.1.feature written (8 scenarios, every AC-1 to AC-5 tagged). spec/test-plans/story-2.1-add-get-books-random-endpoint/ written: API (5), Integration (2), Security (3), plus TC-UT-01 in the summary = 11 manual test cases. E2E, Contract, Performance, Accessibility N/A with reasons. Applicability auto-confirmed (workflow mode). One TO CONFIRM: how to start an empty-store instance locally.
+**Coverage check**: 5/5 ACs have at least one scenario and at least one test case. PASS
+**Approve / Request Changes checkpoint**: Approved (automatic — workflow mode, no Verification Engineer review); the stage's own 2-option gate follows.
+
+---
+
+## STOP Checkpoint Step 1.7 — Approval Prompt
+
+**Timestamp**: 2026-11-12T18:29:47Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Behaviour Specs & Test Plans (gate)
+**Action**: Presented the 2-option message (Request Changes / Continue to Next Stage).
+
+---
+
+## STOP Checkpoint Step 1.7 — User Response
+
+**Timestamp**: 2026-11-12T19:50:22Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**TRACKER ITEM**: "2.1 (LOCAL)"
+**Epic Link**: "none"
+**Stage**: Behaviour Specs & Test Plans (gate)
+**User Input**: "Approve. (I pressed Approve in the Helix band after reading the above.)"
+**Interpretation**: Continue to Next Stage (Development Handoff). Behaviour spec and test plan for story 2.1 approved as written.
+**Action**: Marked "Design complete — awaiting dev-implement". Committing spec/**, tests/.evals/**, state and audit on helix-work/add-get-books-random. Step 4 epic-level smoke test skipped (CI/CD Enabled: No).

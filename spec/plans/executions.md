@@ -92,3 +92,82 @@ flowchart TD
 | Behaviour Specs + Test Plans | EXECUTE | Always |
 | Code Generation (dev-implement) | EXECUTE | Story 1.1 |
 | Code Review / Remediate | AUTOMATIC | Inside dev-implement |
+
+---
+---
+
+# Execution Plan — Cycle 2: GET /books/random
+
+> **Existing-system context derived locally; Atlas was not consulted.**
+
+## Detailed Analysis Summary
+
+### Transformation Scope (Brownfield Only)
+- **Transformation Type**: Single component, additive
+- **Primary Changes**: New `GET /books/random` route in `src/app.js`, registered before `/books/:id`; `package.json` test script fixed to `node --test test/*.js`
+- **Related Components**: `src/store.js` (read-only via `listBooks()`, unchanged), `test/` (new `books-random.test.js`)
+
+### Change Impact Assessment
+- **User-facing changes**: Yes — new public read endpoint (additive)
+- **Structural changes**: No — no new layer or source file
+- **Data model changes**: No
+- **API changes**: Yes — additive endpoint; existing routes unchanged (route order protects `/books/:id`)
+- **NFR impact**: Negligible — O(n) copy of an in-memory list, no auth, no I/O
+
+### Component Relationships (Brownfield Only)
+| Component | Role | Change Type | Change Reason | Priority |
+|---|---|---|---|---|
+| `src/app.js` | Primary | Minor | New route | Critical |
+| `src/store.js` | Dependent (read) | None | Existing `listBooks()` reused | — |
+| `package.json` | Supporting | Configuration-only | Test script fails on Node 26 | Important |
+| `test/books-random.test.js` | Supporting | New | Unit tests for AC-1 to AC-5 | Critical |
+
+### Risk Assessment
+- **Risk Level**: Low
+- **Rollback Complexity**: Easy (remove one route and one test file)
+- **Testing Complexity**: Simple (randomness controlled by mocking `Math.random`; empty store by mocking `store.listBooks`)
+
+## Workflow Visualization
+
+Workspace Detection (DONE) -> Reverse Engineering (SKIP) -> Requirements Analysis (DONE) -> User Stories (DONE) -> Dependency Graph (DONE) -> Workflow Planning (DONE) -> Application Design (SKIP) -> Functional Design (SKIP) -> NFR Requirements and Design (SKIP) -> Infrastructure Design (SKIP) -> Architecture Doc (EXECUTE) -> Behaviour Specs and Test Plans (EXECUTE, one approval) -> STOP -> Code Generation via dev-implement (EXECUTE) -> Code Review (EXECUTE) -> Pull Request (EXECUTE)
+
+## Phases to Execute
+
+### PLANNING PHASE
+- [x] Workspace Detection — COMPLETED
+- [x] Reverse Engineering — SKIPPED (local RE set reused)
+- [x] Requirements Analysis — COMPLETED
+- [x] User Stories — COMPLETED
+- [x] Execution Plan — COMPLETED
+- [x] Application Design - SKIP
+  - **Rationale**: No new component or service; one route inside the existing `createApp()` boundary.
+
+### IMPLEMENTATION PHASE
+- [x] Functional Design - SKIP
+  - **Rationale**: No new business logic beyond an index pick and an empty guard; no data model change.
+- [x] NFR Requirements - SKIP
+  - **Rationale**: Existing NFR setup suffices; Security Baseline applied through REQ-NF-08.
+- [x] NFR Design - SKIP
+  - **Rationale**: NFR Requirements skipped.
+- [x] Infrastructure Design - SKIP
+  - **Rationale**: No deployment, networking or storage change.
+- [ ] Architecture Doc - EXECUTE (always, at the stop checkpoint; `architecture.md` refreshed for cycle 2 and the J1 rubric re-derived)
+- [ ] Behaviour Specs & Test Plans - EXECUTE (always, one approval at the stop checkpoint)
+- [ ] Code Generation - EXECUTE (always, via `dev-implement`)
+
+### Verification Engineer TRACK
+Test plans are authored at the stop checkpoint and executed by the Verification Engineer after story 2.1's PR merges, with sign-off through `ve-list-work`. This workflow does not schedule or run it.
+
+## Package Change Sequence (Brownfield Only)
+Single package; no sequence needed.
+
+## Estimated Timeline
+- **Total Phases**: 9 executed, 6 skipped
+- **Estimated Duration**: under an hour of agent time plus review gates
+
+## Success Criteria
+- **Primary Goal**: `GET /books/random` returns a random book (200) or `{ "error": "No books" }` (404)
+- **Key Deliverables**: route, unit tests, behaviour spec, manual test plan, story PR into `helix-work/add-get-books-random`
+- **Quality Gates**: `npm test` green, lint clean, Security Baseline review, J1/J2 judges, Helix checks on the pushed commit
+- **Integration Testing**: existing `/books`, `/books/:id` and `/health` tests stay green
+- **Operational Readiness**: no config or deployment change

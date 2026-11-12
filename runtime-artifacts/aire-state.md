@@ -100,7 +100,14 @@ graph TD
   - [x] Requirements Analysis — approved 2026-11-12T17:49:48Z
   - [x] User Stories — GATE 1 approved 2026-11-12T18:26:59Z
   - [x] Dependency Graph — 2026-11-12T18:26:59Z
-  - [ ] Workflow Planning — in progress
+  - [x] Workflow Planning — 2026-11-12T18:27:32Z
+  - [x] Application Design — SKIPPED (no new component)
+  - [x] Functional Design — SKIPPED (no new business logic or data model)
+  - [x] NFR Requirements / NFR Design — SKIPPED (existing NFR setup suffices)
+  - [x] Infrastructure Design — SKIPPED (no infrastructure change)
+  - [x] STOP Checkpoint (architecture.md, rubrics, behaviour spec + test plan) — approved 2026-11-12T19:50:22Z
+  - [x] Epic-level smoke test — skipped (CI/CD Enabled: No)
+- Execution Plan Summary: 15 stages; execute Architecture Doc, Behaviour Specs and Test Plans, Code Generation, Code Review, Pull Request; skip the five design stages and Reverse Engineering. See spec/plans/executions.md (Cycle 2).
 
 ## Context Project
 - Existing Knowledge: No
@@ -118,4 +125,9 @@ graph TD
 - Run ID: 997
 
 ## Current Status
-Cycle 1 (health-endpoint) closed — Epic PR #2 merged. Cycle 2 (Add GET /books/random) in PLANNING - Workflow Planning.
+Cycle 1 (health-endpoint) closed — Epic PR #2 merged. Cycle 2 (Add GET /books/random): Design complete — awaiting dev-implement.
+
+## Behaviour Specs & Test Plans
+- Story 2.1: spec/behavior/story-2.1.feature (8 scenarios, AC-1 to AC-5); spec/test-plans/story-2.1-add-get-books-random-endpoint/ (11 test cases)
+- AC coverage: 5/5
+- Approved: 2026-11-12T19:50:22Z (Helix band "Approve.")

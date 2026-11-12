@@ -1,31 +1,38 @@
 {
-  "rubricVersion": 1,
-  "sourceArchitecture": "spec/plans/architecture.md",
-  "generatedAt": "2026-10-22T05:14:02Z",
-  "constraints": [
+  "rubricName": "Architectural Alignment: bookshelf-api",
+  "rubricVersion": "2.0.0",
+  "generatedAt": "2026-11-12T18:28:12Z",
+  "derivedFrom": [
+    "spec/plans/architecture.md#10-verifiable-constraints"
+  ],
+  "evalCriteria": [
     {
-      "id": "VC-01",
-      "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-      "weight": 0.40,
-      "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
+      "id": "ARCH-01",
+      "metric": "Route placement and order",
+      "weight": 0.3,
+      "prompt": "In the diff, the route is in `src/app.js` and appears above the `/books/:id` route; score 0 if it is in another file or registered after `/books/:id`.",
+      "source": "requirements.md REQ-F-11; Section 3"
     },
     {
-      "id": "VC-02",
-      "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
+      "id": "ARCH-02",
+      "metric": "Store access through exported functions only",
       "weight": 0.25,
-      "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
+      "prompt": "The diff shows no change to `src/store.js` and the handler does not reach into store internals; score 0 otherwise.",
+      "source": "requirements.md REQ-NF-05; Section 3"
     },
     {
-      "id": "VC-03",
-      "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
-      "weight": 0.20,
-      "evidence": "package.json diff shows no new entries"
+      "id": "ARCH-03",
+      "metric": "Error contract",
+      "weight": 0.25,
+      "prompt": "The handler's empty branch returns status 404 with exactly the body `{ error: 'No books' }`; score 0 if the status, key or text differ or a stack or exception detail is returned.",
+      "source": "requirements.md REQ-F-10, REQ-NF-08; Section 5"
     },
     {
-      "id": "VC-04",
-      "description": "All pre-existing tests continue to pass after adding the health endpoint",
-      "weight": 0.15,
-      "evidence": "node --test test/*.test.js reports 0 failures"
+      "id": "ARCH-04",
+      "metric": "No new dependencies, built-in test toolchain",
+      "weight": 0.2,
+      "prompt": "The diff adds no dependency entry and no third-party `require` in `test/`; score 0 otherwise.",
+      "source": "requirements.md REQ-NF-05, REQ-NF-06"
     }
   ]
 }
