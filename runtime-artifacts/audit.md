@@ -346,3 +346,18 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 > quick-change add `GET /books/count` returning `{ "count": <number of books> }`
 
 **Pull Request**: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/8
+
+---
+
+## Quick Change — Session Resumed from Helix (no new work)
+
+**Timestamp**: 2026-11-12T07:55:13Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: quick-change — resumed at Pull Request (finished)
+**Action**: helix_run_status for run 992: stage Pull Request finished (reported locally), 4 of 15 stages; last checks submit 3 on 6200502: 9 passed, 0 failed, 1 n/a; gate "Ready for review". PR #8 is OPEN, unmerged, head b8991a6 (audit-only commits since the checked code). Pull Request is the last quick-change stage and the workflow says not to merge, so no further stage was run.
+
+**COMPLETE RAW USER INPUT**:
+> Pick up Helix run 992 ("Add GET /books/count"). This folder is checked out on its branch, helix-work/books-count. Then call helix_run_status with run_id 992, tell me in a few lines which stage the run reached and what Helix's checks last said, and carry on with the workflow from that stage. Pass run_id 992 on every Helix call. (I pressed Open in its own session in the Helix band.)
+
+**Pull Request**: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/8
