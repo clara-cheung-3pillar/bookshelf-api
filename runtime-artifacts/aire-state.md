@@ -51,13 +51,14 @@
 ## Story Generation Config
 - team_size: 2
 - story_creation_mode: all-at-once
-- target_story_count: 1
+- target_story_count: 1 (cycle 1); cycle 2: 1
 
 ## Story Tracker
 
 | Story ID | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Add GET /health endpoint | none | LOCAL | Ready for Testing | https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1 | yes | 2026-10-22T05:29:58Z | 2026-10-22T05:52:03Z | 2026-10-22T05:52:03Z |
+| 2.1 | Add GET /books/random endpoint | none | LOCAL | Ready for Development | — | — | — | — | 2026-11-12T17:54:16Z |
 
 ## Dependency Graph
 
@@ -67,6 +68,14 @@ graph TD
 ```
 
 Ready stories (no prerequisites, can start immediately): **1.1**
+
+### Cycle 2
+```mermaid
+graph TD
+    S21["2.1 — Add GET /books/random endpoint\n(ready — no prerequisites)"]
+```
+- Edges: none (2.1 requires nothing).
+- Ready now: **2.1**. Blocked: none.
 
 ## Stage Progress
 ### PLANNING PHASE
@@ -89,7 +98,9 @@ Ready stories (no prerequisites, can start immediately): **1.1**
   - [x] Workspace Detection — 2026-11-12T10:11:42Z
   - [x] Reverse Engineering — skipped 2026-11-12T17:47:28Z (local RE set in spec/plans/ reused; Atlas decision B stands)
   - [x] Requirements Analysis — approved 2026-11-12T17:49:48Z
-  - [ ] User Stories — in progress
+  - [x] User Stories — GATE 1 approved 2026-11-12T18:26:59Z
+  - [x] Dependency Graph — 2026-11-12T18:26:59Z
+  - [ ] Workflow Planning — in progress
 
 ## Context Project
 - Existing Knowledge: No
@@ -98,8 +109,13 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - New Reference Path(s): —
 - Recorded: 2026-11-12T17:47:28Z (from a Helix band "Approve." reply, read as no context)
 
+## Atlas Artifact Sync
+- Enabled: No
+- Source: user opt-out
+- Recorded: 2026-11-12T17:54:16Z
+
 ## Helix Run
 - Run ID: 997
 
 ## Current Status
-Cycle 1 (health-endpoint) closed — Epic PR #2 merged. Cycle 2 (Add GET /books/random) in PLANNING - User Stories.
+Cycle 1 (health-endpoint) closed — Epic PR #2 merged. Cycle 2 (Add GET /books/random) in PLANNING - Workflow Planning.

@@ -346,3 +346,59 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 > Approve. (I pressed Approve in the Helix band after reading the above.)
 
 **Action**: Requirements approved, including the three assumptions ("No books" message, books on loan eligible, no query parameters). Committing planning artifacts on helix-work/add-get-books-random and pushing (no PR).
+
+---
+
+## User Stories — Story Plan and Questions
+
+**Timestamp**: 2026-11-12T17:50:12Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — Part 1 Planning
+**Action**: team_size 2 (fixed default) and story_creation_mode all-at-once (fixed) reused. SPIDR log: Paths axis considered; empty-store 404 is a one-line variation. Plan saved to spec/spec-generation/story-generation-cycle-2.md (cycle 1's story-generation.md left untouched). Asked: story count (recommended 1, range 1-2, ceiling deviation flagged). Also asked the Atlas Artifact Sync opt-in (chat-only), which should have been asked once the cycle branch was recorded; nothing has been synced (default opt-out applies until answered).
+
+---
+
+## User Stories — Answers Received
+
+**Timestamp**: 2026-11-12T17:54:16Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — Part 1 answers / Atlas Artifact Sync opt-in
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+
+**Action**: Read as stated in the prompt: story count "ok" (target_story_count 1) and Atlas Artifact Sync "no" (Enabled: No, Source: user opt-out). Generating all stories now.
+
+---
+
+## User Stories: GATE 1: Story Set Approval (awaiting response)
+
+**Timestamp**: 2026-11-12T17:54:17Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — GATE 1
+**Action**: 1 story generated (2.1, 5 ACs), feature-based approach. Coverage 10/10 cycle-2 REQ-IDs. Granularity: 1 recorded deviation (two scenario classes; approved count 1). Story Tracker row 2.1 added (Ready for Development, Tracker ID LOCAL, Requires TBD). Presented: Request Changes / Approve & Continue.
+
+---
+
+## User Stories: GATE 1: Story Set Approval (response received)
+
+**Timestamp**: 2026-11-12T18:26:59Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: User Stories — GATE 1
+**COMPLETE RAW USER INPUT**:
+> Approve. (I pressed Approve in the Helix band after reading the above.)
+
+**Action**: Story set approved (story 2.1). Part 3: Tracker Type LOCAL, so the story stays local (Tracker ID LOCAL); no external calls. User Stories complete.
+
+---
+
+## Dependency Graph — Start
+
+**Timestamp**: 2026-11-12T18:26:59Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Dependency Graph
+**Action**: team_size 2 reused. Inferred edges: none. Story 2.1 requires nothing: GET /health (1.1) is merged on main and 2.1 consumes only the existing store.listBooks(). Immediately startable: 2.1. Shared files: src/app.js, package.json (touched by 2.1 only in this cycle; sibling Helix branches also edit them, so merge-conflict risk exists outside this cycle).

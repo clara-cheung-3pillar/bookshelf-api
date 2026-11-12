@@ -1,13 +1,19 @@
 version: 1
-generated_at: "2026-10-22T05:10:35Z"
+generated_at: "2026-11-12T18:26:59Z"
 team_size: 2
 
 shared_files:
-  - src/app.js        # only story 1.1 touches it; no conflict risk
+  - src/app.js        # story 2.1 adds a route; other open Helix branches edit it too (conflict risk at merge)
+  - package.json      # story 2.1 fixes the test script; also edited by other open Helix branches
 
 stories:
   - id: "1.1"
     title: "Add GET /health endpoint"
     tracker_id: LOCAL
-    requires: []       # no prerequisites — starts immediately
-    enables: []        # no dependents
+    requires: []       # cycle 1, merged into main
+    enables: []
+  - id: "2.1"
+    title: "Add GET /books/random endpoint"
+    tracker_id: LOCAL
+    requires: []       # consumes only the existing store.listBooks(); no prerequisite story
+    enables: []

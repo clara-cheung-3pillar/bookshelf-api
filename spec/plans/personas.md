@@ -13,3 +13,13 @@
 | Relevant Stories | 1.1 — Add GET /health endpoint |
 
 **Narrative**: As a developer or operator, I want a lightweight endpoint I can hit with curl, a load balancer probe, or a monitoring tool to confirm bookshelf-api is running and report its current uptime and book count — without making a data-altering request.
+
+## Persona 2: API Consumer (cycle 2)
+
+| Field | Value |
+|---|---|
+| Name | API consumer |
+| Role | Developer building a client (UI, chat bot, script) on top of bookshelf-api; a specialisation of Persona 1 |
+| Goals | Offer a reading suggestion from the shared shelf with a single request |
+| Pain Points | Must fetch the full `/books` list and sample it client-side today |
+| Relevant Stories | 2.1 — Add GET /books/random endpoint |
