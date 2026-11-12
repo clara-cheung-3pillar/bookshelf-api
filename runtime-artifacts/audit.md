@@ -510,3 +510,14 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 
 **COMPLETE RAW USER INPUT**:
 > Approve. (I pressed Approve in the Helix band after reading the above.)
+
+---
+
+## Development Handoff
+
+**Timestamp**: 2026-11-12T18:27:09Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: STOP Checkpoint — Development Handoff
+**Action**: Design artifacts committed d75dc9f and pushed to origin/helix-work/add-get-books-oldest. Epic smoke test skipped (CI/CD off). Handoff message presented; workflow HALTED until dev-implement.
+**Helix reports**: Behaviour Specs and Test Plans finished (approved) — run_id 996
