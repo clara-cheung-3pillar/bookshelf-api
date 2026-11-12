@@ -36,8 +36,9 @@
 
 ## Branching
 - Base Branch: main
-- Epic Branch: epic/health-endpoint
-- Epic PR: https://github.com/clara-cheung-3pillar/bookshelf-api/pull/2
+- Epic Branch: helix-work/add-get-books-random (created by the Helix band from main 57bf038; used as this cycle's integration branch)
+- Epic PR: (not raised)
+- Previous cycle: epic/health-endpoint, Epic PR https://github.com/clara-cheung-3pillar/bookshelf-api/pull/2 (merged into main)
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
@@ -81,5 +82,24 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - Source: user opt-out
 - Recorded: 2026-10-22T05:14:02Z
 
+## Cycle 2 — Add GET /books/random
+- Started: 2026-11-12T10:11:42Z
+- Request: Add GET /books/random, which returns one book chosen at random (200 with the book; 404 with an error message when there are no books; unit tests for both)
+- Stage Progress:
+  - [x] Workspace Detection — 2026-11-12T10:11:42Z
+  - [x] Reverse Engineering — skipped 2026-11-12T17:47:28Z (local RE set in spec/plans/ reused; Atlas decision B stands)
+  - [x] Requirements Analysis — approved 2026-11-12T17:49:48Z
+  - [ ] User Stories — in progress
+
+## Context Project
+- Existing Knowledge: No
+- Existing Knowledge Path(s): —
+- New References: No
+- New Reference Path(s): —
+- Recorded: 2026-11-12T17:47:28Z (from a Helix band "Approve." reply, read as no context)
+
+## Helix Run
+- Run ID: 997
+
 ## Current Status
-Epic PR raised (#2). All stories Ready for Testing. Cycle complete — awaiting Epic PR merge.
+Cycle 1 (health-endpoint) closed — Epic PR #2 merged. Cycle 2 (Add GET /books/random) in PLANNING - User Stories.
