@@ -4,11 +4,15 @@ const loans = new Map();
 let nextBookId = 1;
 let nextLoanId = 1;
 
-function seed() {
+function reset() {
   books.clear();
   loans.clear();
   nextBookId = 1;
   nextLoanId = 1;
+}
+
+function seed() {
+  reset();
   [
     { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', year: 2017 },
     { title: 'The Pragmatic Programmer', author: 'Andrew Hunt', year: 1999 },
@@ -49,4 +53,4 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+module.exports = { reset, seed, addBook, listBooks, getBook, lend, giveBack };
