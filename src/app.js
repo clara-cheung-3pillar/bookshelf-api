@@ -37,11 +37,7 @@ function createApp() {
   });
 
   app.get('/health', (req, res) => {
-    res.json({
-      status: 'ok',
-      uptimeSeconds: process.uptime(),
-      bookCount: store.listBooks().length,
-    });
+    res.json({ status: 'ok' });
   });
 
   return app;
