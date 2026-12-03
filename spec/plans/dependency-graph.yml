@@ -1,13 +1,13 @@
 version: 1
-generated_at: "2026-10-22T05:10:35Z"
+generated_at: 2025-04-28
 team_size: 2
 
 shared_files:
-  - src/app.js        # only story 1.1 touches it; no conflict risk
+  - package.json  # Test script fixed in earlier stage; no merge risk expected
 
 stories:
   - id: "1.1"
-    title: "Add GET /health endpoint"
-    tracker_id: LOCAL
-    requires: []       # no prerequisites — starts immediately
-    enables: []        # no dependents
+    title: "Add GET /health Endpoint"
+    tracker_id: "LOCAL"
+    requires: []  # No dependencies on other stories in this epic
+    enables: []   # No stories depend on this one
