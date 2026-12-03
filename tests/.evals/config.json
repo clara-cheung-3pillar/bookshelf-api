@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "generatedAt": "2026-10-22T05:14:02Z",
+  "project": "bookshelf-api",
+  "cycle": "health-endpoint",
+  "unitTestCoverageMin": 80,
+  "rubrics": {
+    "architecture": "tests/.evals/rubrics/architecture-rubric.json",
+    "security": "tests/.evals/rubrics/security-rubric.json"
+  },
+  "ciEnabled": false
+}

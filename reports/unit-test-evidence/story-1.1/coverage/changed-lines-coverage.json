@@ -1,0 +1,16 @@
+{
+  "story": "1.1",
+  "title": "Add GET /health endpoint",
+  "changedFiles": ["src/app.js"],
+  "newLines": {
+    "src/app.js": {
+      "description": "GET /health route (lines added after existing POST /loans/:id/return)",
+      "lineCoverage": "100%",
+      "branchCoverage": "100%",
+      "coveredBy": ["GET /health returns 200 with status ok (AC-1, AC-2)", "GET /health body.uptimeSeconds is a finite non-negative number (AC-3)", "GET /health body.bookCount equals store length (AC-4)"]
+    }
+  },
+  "verdict": "PASS",
+  "threshold": "80%",
+  "measured": "100%"
+}

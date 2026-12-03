@@ -1,0 +1,25 @@
+{
+  "story": "1.1",
+  "title": "Add GET /health endpoint",
+  "generatedAt": "2026-10-22T05:38:42Z",
+  "verdict": "PASS",
+  "gates": {
+    "D1_lint": { "status": "PASS", "tool": "eslint", "errors": 0, "warnings": 0, "delta": 0 },
+    "D2_types": { "status": "N/A", "reason": "Project uses plain JavaScript CommonJS — no TypeScript, no type checker applicable to this stack" },
+    "D3_sast": { "status": "PASS", "tool": "semgrep", "newFindings": 0, "preExisting": 1 },
+    "D4_deps": { "status": "PASS", "tool": "npm audit", "critical": 0, "high": 0 },
+    "D5_licenses": { "status": "PASS", "tool": "manual review", "disallowed": 0 },
+    "D6_complexity": { "status": "PASS", "tool": "eslint-complexity-rule", "maxComplexity": 1, "threshold": 12 },
+    "D7_secrets": { "status": "PASS", "tool": "detect-secrets v1.5.0", "secrets": 0, "note": "gitleaks crashed with Go runtime error in this sandbox; detect-secrets used as alternative-installer rung" },
+    "unitCoverage": { "status": "PASS", "tests": "6/6", "changedLineCoverage": "100%", "threshold": "80%" },
+    "behaviorB1": { "status": "PASS", "scenarios": "3/3" },
+    "behaviorB2": { "status": "N/A", "reason": "No other feature file exists in this repo beyond this unit's own 1.1-health-endpoint.feature" },
+    "behaviorB3": { "status": "PASS", "tests": "6/6", "note": "Last story in cycle; full suite passed" },
+    "apiContract": { "status": "PASS", "cases": "4/4" },
+    "playwright": { "status": "N/A", "reason": "No Frontend Components Generation step — GET /health is a pure API endpoint with no UI" },
+    "playwrightRegression": { "status": "N/A", "reason": "tests/e2e/ directory did not exist at baseline — no prior Playwright specs to regress against" },
+    "regression": { "status": "PASS", "baseline": "3 pass 0 fail", "postChange": "6 pass 0 fail", "newFailures": 0 },
+    "J1_architecture": { "status": "PASS", "score": 1.0, "threshold": 0.85 },
+    "J2_security": { "status": "PASS", "score": 1.0, "threshold": 0.85 }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "rubricVersion": 1,
+  "generatedAt": "2026-10-22T05:14:02Z",
+  "note": "Security Baseline is always enforced. Rules that do not apply to this project's scope are marked N/A.",
+  "rules": [
+    { "id": "SECURITY-01", "description": "Encryption at rest/in transit", "applicability": "N/A — no persistent data store; in-memory only" },
+    { "id": "SECURITY-02", "description": "Access logging on network intermediaries", "applicability": "N/A — no load balancer, API gateway, or CDN" },
+    { "id": "SECURITY-03", "description": "Security headers on HTTP responses", "applicability": "CHECK — Express app; ensure health endpoint does not expose sensitive headers" },
+    { "id": "SECURITY-04", "description": "Input validation", "applicability": "N/A — GET /health has no request body or path parameters" },
+    { "id": "SECURITY-05", "description": "SSRF prevention", "applicability": "N/A — no outbound HTTP calls" },
+    { "id": "SECURITY-06", "description": "File upload controls", "applicability": "N/A — no file uploads" },
+    { "id": "SECURITY-07", "description": "Access control / least privilege", "applicability": "CHECK — endpoint must not expose credentials, PII, or stack traces; no auth required but response must be non-sensitive" },
+    { "id": "SECURITY-08", "description": "CSRF protection", "applicability": "N/A — GET endpoint; no state-changing side effect" },
+    { "id": "SECURITY-09", "description": "JWT security", "applicability": "N/A — no authentication" },
+    { "id": "SECURITY-10", "description": "Network configuration", "applicability": "N/A — no infra changes" },
+    { "id": "SECURITY-11", "description": "Credential management", "applicability": "CHECK — health response must not include secrets or env vars" },
+    { "id": "SECURITY-12", "description": "Session integrity", "applicability": "N/A — stateless endpoint" },
+    { "id": "SECURITY-13", "description": "Supply chain / dependency pinning", "applicability": "CHECK — no new dependencies must be introduced (REQ-NF-01)" },
+    { "id": "SECURITY-14", "description": "XML/XXE hardening", "applicability": "N/A — JSON only" },
+    { "id": "SECURITY-15", "description": "Alerting on security events", "applicability": "N/A — no security-event alerting in scope" },
+    { "id": "SECURITY-16", "description": "Error handling — no stack traces in responses", "applicability": "CHECK — health endpoint must not leak stack traces in any error path" }
+  ]
+}

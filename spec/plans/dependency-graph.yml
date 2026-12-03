@@ -1,0 +1,13 @@
+version: 1
+generated_at: "2026-10-22T05:10:35Z"
+team_size: 2
+
+shared_files:
+  - src/app.js        # only story 1.1 touches it; no conflict risk
+
+stories:
+  - id: "1.1"
+    title: "Add GET /health endpoint"
+    tracker_id: LOCAL
+    requires: []       # no prerequisites — starts immediately
+    enables: []        # no dependents
