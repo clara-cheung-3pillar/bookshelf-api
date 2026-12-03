@@ -1,94 +1,82 @@
-# Execution Plan — Health Endpoint
+# Execution Plan — AIRE Iteration 1 (Health Endpoint)
 
-> **Existing-system context derived locally; Atlas was not consulted.**
+**Document ID**: executions.md  
+**Iteration**: 1  
+**Generated**: Workflow Planning Stage  
+**Status**: Auto-approved (no approval gate)
+
+---
+
+## Execution Plan Summary
+
+| Phase | Decision | Stages Executing | Stages Skipped |
+|-------|----------|------------------|-----------------|
+| Planning | Completed | Workspace Detection, Requirements Analysis, User Stories, Workflow Planning | Reverse Engineering (baseline known) |
+| Design | Conditional | — | Application Design, Functional Design, NFR Requirements & Design, Infrastructure Design |
+| Implementation | Full | Behaviour Specs & Test Plans, Code Generation | — |
+
+**Risk Level**: Low  
+**Estimated Duration**: ~30 minutes  
+**Next Stage**: Behaviour Specs & Test Plans
+
+---
 
 ## Detailed Analysis Summary
 
-### Transformation Scope
-- **Transformation Type**: Single component — add one route to `src/app.js`
-- **Primary Changes**: New `GET /health` route reading `process.uptime()` and `store.listBooks().length`
-- **Related Components**: `src/app.js` (new route), `src/store.js` (read-only, no changes), `test/` (new test)
+### Transformation Scope (Brownfield Only)
+
+**Transformation Type**: Minor feature addition  
+**Scope**: One endpoint + one test, no structural changes
+
+**Primary Changes**:
+- **New route**: `GET /health` in `src/app.js` (8 lines or fewer)
+- **New test**: One unit test in `test/health.test.js` (verify HTTP 200 + `{"status": "ok"}`)
+- **Dependencies**: None (no package.json changes)
+
+**Related Components**:
+- Express application (host component, existing)
+- No data layer, service layer, or dependent modules
 
 ### Change Impact Assessment
-- **User-facing changes**: No — health endpoint is internal/operational
-- **Structural changes**: No — no new layers, no new files in `src/`
-- **Data model changes**: No
-- **API changes**: Yes (additive only — new endpoint, no existing endpoints modified)
-- **NFR impact**: Negligible — lightweight synchronous read, no auth, no external calls
 
-### Risk Assessment: **Low**
-Isolated change, easy rollback (remove one route and one test), no infrastructure or data-model risk.
+| Impact Area | Affected? | Notes |
+|---|---|---|
+| **User-facing** | ✅ Yes | New monitoring endpoint exposed to clients |
+| **Structural** | ❌ No | No new services, components, or architectural changes |
+| **Data model** | ❌ No | Static response; no schema or database work |
+| **API** | ✅ Yes | New GET endpoint in service contract |
+| **NFR** | ❌ No | No performance, security, scalability, or observability concerns |
+
+### Component Relationships (Brownfield Only)
+
+**Primary Component**: bookshelf-api (Express REST service)
+- **Change Type**: Minor
+- **Change Reason**: One new route handler (GET /health) added to existing application
+- **Change Priority**: Important (operational requirement for monitoring)
+
+**Infrastructure Components**: None affected  
+**Shared Components**: None affected  
+**Dependent Components**: None affected  
+**Supporting Components**: None affected
+
+### Risk Assessment
+
+**Risk Level**: **Low**
+- Isolated change to existing component
+- No breaking changes (additive only)
+- No new dependencies or external integrations
+- Simple rollback (single route handler removed)
+
+**Rollback Complexity**: **Easy**
+- Remove route registration from `src/app.js` (1 line)
+- Remove test file or test case
+- No data migrations, no config changes, no deployment orchestration
+
+**Testing Complexity**: **Simple**
+- One acceptance criterion: HTTP 200 + response body
+- Existing test framework in place (node:test)
+- No multi-layer or integration complexity
 
 ---
 
 ## Workflow Visualization
-
-```mermaid
-flowchart TD
-    Start(["User Request"])
-
-    subgraph PLANNING["PLANNING PHASE"]
-        WD["Workspace Detection\nALWAYS"]
-        RE["Reverse Engineering\nEXECUTE — brownfield"]
-        RA["Requirements Analysis\nALWAYS"]
-        US["User Stories + GATE 1\nALWAYS"]
-        DG["Dependency Graph\nALWAYS"]
-        WP["Workflow Planning\nALWAYS"]
-        AppDesign["Application Design\nSKIP — no new components"]
-    end
-
-    subgraph IMPLEMENTATION["IMPLEMENTATION PHASE"]
-        FD["Functional Design\nSKIP — no new data models"]
-        NFR["NFR Requirements\nSKIP — existing setup sufficient"]
-        ID["Infrastructure Design\nSKIP — no infra changes"]
-        SPECS["Behaviour Specs + Test Plans\nALWAYS — 1 approval"]
-        STOP["STOP\nMANDATORY HALT"]
-        CG["Code Generation\ndev-implement Story 1.1"]
-        CR["Code Review / Remediate\nAUTOMATIC"]
-    end
-
-    Start --> WD --> RE --> RA --> US --> DG --> WP
-    WP -.-> AppDesign
-    WP --> SPECS
-    AppDesign -.-> FD
-    FD -.-> NFR
-    NFR -.-> ID
-    ID -.-> SPECS
-    SPECS --> STOP
-    STOP -->|dev-implement| CG --> CR
-
-    style WD fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style RE fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style RA fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style US fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style DG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style WP fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style AppDesign fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style FD fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style NFR fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style ID fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000
-    style SPECS fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style STOP fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
-    style CG fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style CR fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff
-    style Start fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000
-```
-
-## Stage Decisions
-
-| Stage | Decision | Reason |
-|---|---|---|
-| Workspace Detection | EXECUTE | Always |
-| Reverse Engineering | EXECUTE | Brownfield |
-| Requirements Analysis | EXECUTE | Always |
-| User Stories | EXECUTE | Always |
-| Dependency Graph | EXECUTE | Always |
-| Workflow Planning | EXECUTE | Always |
-| Application Design | **SKIP** | No new components; single route addition within existing `app.js` boundary |
-| Functional Design | **SKIP** | No new data models or complex business logic |
-| NFR Requirements | **SKIP** | No performance/security/scalability gaps — endpoint reads two values synchronously |
-| NFR Design | **SKIP** | NFR Requirements skipped |
-| Infrastructure Design | **SKIP** | No infrastructure changes |
-| Behaviour Specs + Test Plans | EXECUTE | Always |
-| Code Generation (dev-implement) | EXECUTE | Story 1.1 |
-| Code Review / Remediate | AUTOMATIC | Inside dev-implement |
