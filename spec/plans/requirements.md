@@ -1,57 +1,70 @@
-# Requirements — Health Endpoint
+# Requirements: Add GET /books/count Endpoint
 
-> **Existing-system context derived locally; Atlas was not consulted.**
+## Intent Summary
 
-## Intent Analysis
+**Request Type**: New Feature  
+**Scope**: Single endpoint addition with integration test  
+**Complexity**: Trivial  
+**Risk Level**: Very Low  
 
-| Field | Value |
-|---|---|
-| User request | Add a GET /health endpoint to bookshelf-api that returns status ok, the uptime in seconds and the number of books, with a test. Keep it small. |
-| Request type | New Feature |
-| Scope | Single component — `src/app.js` (new route) + `src/store.js` (read-only, existing `listBooks`) + new test |
-| Complexity | Trivial |
-| Depth | Minimal |
+The user requests a new `GET /books/count` endpoint that returns the total number of books in the store. This is a lightweight, independent feature with no impact on existing functionality.
 
 ---
 
 ## Functional Requirements
 
-| ID | Requirement |
-|---|---|
-| REQ-F-01 | The API MUST expose a `GET /health` endpoint. |
-| REQ-F-02 | The endpoint MUST return HTTP status `200 OK` in the response. |
-| REQ-F-03 | The response body MUST be a JSON object containing a `status` field with the value `"ok"`. |
-| REQ-F-04 | The response body MUST contain an `uptimeSeconds` field holding the process uptime in seconds (a number). |
-| REQ-F-05 | The response body MUST contain a `bookCount` field holding the current number of books in the in-memory store (a non-negative integer). |
-| REQ-F-06 | A unit/integration test MUST exist for the endpoint that asserts the three fields above are present and have correct types. |
+| ID | Requirement | Acceptance Criteria |
+|----|-------------|-------------------|
+| REQ-F-1 | Endpoint exists and is reachable | `GET /books/count` responds with HTTP 200 |
+| REQ-F-2 | Response body format is correct | Response is valid JSON with shape `{"count": <number>}` |
+| REQ-F-3 | Count reflects current store state | The `count` value equals the total number of books currently in the store |
+| REQ-F-4 | No existing code is modified | All existing endpoints and tests remain unchanged |
 
 ---
 
 ## Non-Functional Requirements
 
-| ID | Requirement |
-|---|---|
-| REQ-NF-01 | The implementation MUST stay small: a single route added to `src/app.js`, using existing `store.listBooks()` and `process.uptime()`; no new files in `src/`. |
-| REQ-NF-02 | The test MUST use the existing `node:test` + `node:assert` toolchain; no new test dependencies. |
-| REQ-NF-03 | The endpoint MUST NOT require authentication or special headers. |
-| REQ-NF-04 | Security Baseline (always enabled): the endpoint exposes only non-sensitive operational data (uptime, book count); no credentials, PII, or internal stack details are returned. |
+| ID | Requirement | Note |
+|----|-------------|------|
+| REQ-NF-1 | Code patterns | Follow existing code patterns in `src/app.js` |
+| REQ-NF-2 | Reuse existing logic | Use existing `store.listBooks()` function to retrieve the count |
+| REQ-NF-3 | Test patterns | Test follows the pattern of existing endpoint tests (e.g., `/health` endpoint) |
 
 ---
 
-## Extension Configuration (decided at Requirements Analysis)
+## Testing Requirements
 
-| Extension | Enabled | Decided At |
-|---|---|---|
-| Security Baseline | Yes (mandatory) | workflow start |
-| Playwright Test Automation | Yes (mandatory) | workflow start |
-| Resiliency Baseline | No | Requirements Analysis |
-| Property-Based Testing | No | Requirements Analysis |
+| ID | Requirement | Detail |
+|----|-------------|--------|
+| REQ-TEST-1 | Add exactly one integration test | Test verifies HTTP 200 response, valid JSON response body, and correct count value |
+| REQ-TEST-2 | No existing tests are modified | All 7 existing tests continue to pass unchanged |
 
 ---
 
-## Out of Scope
+## Assumptions
 
-- Authentication or authorisation on the health endpoint
-- Persistence layer changes
-- Additional health-check signals (memory, disk, DB ping)
-- Changes to any existing route
+- The endpoint should use the existing `store.listBooks()` function to calculate the count
+- The seeded test store with 4 books is the expected baseline for test data
+- No authentication or authorization is required for this public endpoint
+- No rate limiting or caching is specified
+- Performance and scalability constraints are not applicable to this lightweight query
+
+---
+
+## Context Project Artifacts Consulted
+
+- `spec/plans/epic-brief.md` — Acceptance criteria and implementation notes
+- `spec/plans/technology-stack.md` — Express 4.x, Node.js built-in test runner
+- `spec/plans/business-overview.md` — Business context for the bookshelf-api service
+
+---
+
+## Design References
+
+None — this feature has no UI, design mockups, or external design constraints.
+
+---
+
+## Traceability
+
+All requirements are derived from the Epic Brief. Each requirement maps directly to an acceptance criterion or scope statement. Test requirements are independent of code requirements, allowing parallel verification.
