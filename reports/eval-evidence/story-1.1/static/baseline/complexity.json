@@ -1,0 +1,1 @@
+{"tool":"eslint-complexity-rule","threshold":12,"newRoute":{"GET /health":{"complexity":1,"verdict":"PASS"}},"verdict":"PASS"}
