@@ -1,15 +1,49 @@
-# Personas — bookshelf-api
+# Personas: Bookshelf API
 
-> **Existing-system context derived locally; Atlas was not consulted.**
+## 1. API Consumer (Minimal Archetype)
 
-## Persona 1: Developer / Service Operator
+**Role**: Client application or user querying the bookshelf API  
+**Goal**: Retrieve the total number of books in the store with a lightweight, fast query  
+**Pain Point**: Currently no direct endpoint to get the count without fetching all books
 
-| Field | Value |
-|---|---|
-| Name | Dev/Ops team member |
-| Role | Developer or operator running or integrating with bookshelf-api |
-| Goals | Quickly confirm the service is alive and healthy; understand uptime and data state at a glance |
-| Pain Points | No existing health signal — must inspect logs or attempt a data endpoint to check liveness |
-| Relevant Stories | 1.1 — Add GET /health endpoint |
+**Characteristics**:
+- Needs HTTP 200 success and valid JSON response
+- Expects response in a simple, predictable format (`{"count": <number>}`)
+- No special authentication or authorization assumed
 
-**Narrative**: As a developer or operator, I want a lightweight endpoint I can hit with curl, a load balancer probe, or a monitoring tool to confirm bookshelf-api is running and report its current uptime and book count — without making a data-altering request.
+**Mapped Stories**:
+- Story 1.1: Implements the endpoint that this persona will consume
+- Story 1.2: Verifies the endpoint works correctly for this persona
+
+---
+
+## 2. API Developer (Team Member)
+
+**Role**: Developer adding and testing the new endpoint  
+**Goal**: Implement the feature following existing patterns and best practices  
+**Pain Point**: Must avoid breaking existing functionality and follow code conventions
+
+**Characteristics**:
+- Reuses existing `store.listBooks()` function
+- Follows Express.js patterns already in `src/app.js`
+- Ensures all tests pass (existing + new)
+
+**Mapped Stories**:
+- Story 1.1: Owns endpoint implementation
+- Story 1.2: Owns test logic and verification
+
+---
+
+## 3. QA Engineer (Implicit)
+
+**Role**: Verification and regression testing  
+**Goal**: Confirm endpoint correctness and integration with existing tests  
+**Pain Point**: Need comprehensive tests that verify happy-path behavior and prevent regressions
+
+**Characteristics**:
+- Writes integration-level tests
+- Verifies response status, format, and correctness
+- Ensures all existing tests remain unchanged and passing
+
+**Mapped Stories**:
+- Story 1.2: Owns test design and execution

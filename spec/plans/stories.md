@@ -1,54 +1,90 @@
+# User Stories: Add GET /books/count Endpoint
+
 EPIC TICKET: none (no Parent Epic recorded)
 
-# Stories — bookshelf-api Health Endpoint
+## Epic: Add GET /books/count Endpoint
 
-> **Existing-system context derived locally; Atlas was not consulted.**
+Provide a lightweight REST endpoint to query the total number of books in the store.
 
 ---
 
-## Story 1.1 — Add GET /health endpoint
+### Story 1.1: Implement GET /books/count Endpoint
 
-**As a** developer or service operator,
-**I want** a `GET /health` endpoint on bookshelf-api,
-**So that** I can confirm the service is alive and inspect its uptime and book count without touching data endpoints.
+**Narrative**  
+As an API developer,  
+I want to implement a new GET /books/count endpoint,  
+So that the API exposes a simple, fast query to retrieve the total book count.
 
-**Covers**: REQ-F-01, REQ-F-02, REQ-F-03, REQ-F-04, REQ-F-05, REQ-F-06, REQ-NF-01, REQ-NF-02, REQ-NF-03, REQ-NF-04
+**Persona**: API Developer
 
-**Persona**: Developer / Service Operator
+**Acceptance Criteria**
 
-### Acceptance Criteria
+1. Endpoint `GET /books/count` is registered in `src/app.js` and responds with HTTP 200 status code.
+2. Response body is valid JSON with the shape `{"count": <number>}`, where `count` is a positive integer.
+3. The `count` value reflects the current number of books returned by the existing `store.listBooks()` function.
+4. No existing endpoints or tests are modified; only new code is added.
+5. Implementation follows the existing code patterns in `src/app.js` (e.g., similar to the `/health` endpoint).
 
-| ID | Criterion |
-|---|---|
-| AC-1 | `GET /health` returns HTTP `200 OK`. *(covers REQ-F-01, REQ-F-02)* |
-| AC-2 | The response body is a JSON object containing `status: "ok"`. *(covers REQ-F-03)* |
-| AC-3 | The response body contains `uptimeSeconds` — a finite number ≥ 0. *(covers REQ-F-04)* |
-| AC-4 | The response body contains `bookCount` — a non-negative integer equal to the number of books currently in the store. *(covers REQ-F-05)* |
-| AC-5 | A test (using `node:test` + `node:assert`, no new deps) asserts AC-1 through AC-4 for the endpoint. *(covers REQ-F-06, REQ-NF-01, REQ-NF-02)* |
+**Covers**: REQ-F-1, REQ-F-2, REQ-F-3, REQ-F-4, REQ-NF-1, REQ-NF-2
 
-### Notes
-- Implementation: a single route added to `src/app.js`; no new source files.
-- Uses `process.uptime()` for uptime and `store.listBooks().length` for book count.
-- No authentication required (REQ-NF-03).
-- Endpoint returns no credentials, PII, or stack traces (REQ-NF-04 — Security Baseline).
+---
+
+### Story 1.2: Add Integration Test for GET /books/count
+
+**Narrative**  
+As a QA engineer,  
+I want to add an integration test for the GET /books/count endpoint,  
+So that the endpoint's correctness is verified and regressions are detected.
+
+**Persona**: API Developer (testing hat)
+
+**Acceptance Criteria**
+
+1. One integration test is added to the test suite (e.g., `test/health.test.js` or appropriate location).
+2. Test verifies that GET /books/count returns HTTP 200 status code.
+3. Test verifies that the response body is valid JSON with the shape `{"count": <number>}`.
+4. Test verifies that the count value matches the expected number of books in the store (e.g., 4 in the seeded test data).
+5. All 7 existing tests (3 store unit tests + 3 health endpoint tests + 1 new test) continue to pass unchanged.
+
+**Covers**: REQ-TEST-1, REQ-TEST-2, REQ-NF-3
 
 ---
 
 ## Requirements Coverage Matrix
 
-| REQ-ID | Requirement (short) | Covered by Story | Status |
-|---|---|---|---|
-| REQ-F-01 | Expose GET /health | 1.1 AC-1 | Fully covered |
-| REQ-F-02 | Return HTTP 200 | 1.1 AC-1 | Fully covered |
-| REQ-F-03 | Body: status "ok" | 1.1 AC-2 | Fully covered |
-| REQ-F-04 | Body: uptimeSeconds (number) | 1.1 AC-3 | Fully covered |
-| REQ-F-05 | Body: bookCount (integer) | 1.1 AC-4 | Fully covered |
-| REQ-F-06 | Test for all three fields | 1.1 AC-5 | Fully covered |
-| REQ-NF-01 | Single route, no new src files | 1.1 AC-5 Notes | Fully covered |
-| REQ-NF-02 | node:test + node:assert only | 1.1 AC-5 | Fully covered |
-| REQ-NF-03 | No auth required | 1.1 Notes | Fully covered |
-| REQ-NF-04 | No sensitive data in response | 1.1 Notes | Fully covered |
+| REQ-ID | Covering Stories | Status |
+|--------|------------------|--------|
+| REQ-F-1 | Story 1.1 | ✅ Covered (AC 1) |
+| REQ-F-2 | Story 1.1 | ✅ Covered (AC 2) |
+| REQ-F-3 | Story 1.1 | ✅ Covered (AC 3) |
+| REQ-F-4 | Story 1.1 | ✅ Covered (AC 4) |
+| REQ-NF-1 | Story 1.1 | ✅ Covered (AC 5) |
+| REQ-NF-2 | Story 1.1 | ✅ Covered (AC 3, implicit reuse) |
+| REQ-NF-3 | Story 1.2 | ✅ Covered (AC 1, test pattern) |
+| REQ-TEST-1 | Story 1.2 | ✅ Covered (ACs 1–4) |
+| REQ-TEST-2 | Story 1.2 | ✅ Covered (AC 5) |
 
-**Coverage check**: 10/10 REQ-IDs fully covered by story 1.1 ACs.
+**Coverage Status**: ✅ **Complete** — All 9 requirements are covered by the 2 stories. No gaps. No partial coverage.
 
-**Granularity check**: 1 story, 5 ACs (≤ 5 ceiling), 1 newly-touched layer (route in app.js), single scenario class (happy path — health always succeeds), no conjunction in title. 0 ceiling violations.
+---
+
+## Granularity Check
+
+| Story | AC Count | Layers | Title Check | Scenario Count | Status |
+|-------|----------|--------|-------------|-----------------|--------|
+| 1.1 | 5 | 1 (Handler) | ✅ No "and/or" | 1 (happy path) | ✅ Pass |
+| 1.2 | 5 | 1 (Test) | ✅ No "and/or" | 1 (happy path) | ✅ Pass |
+
+**Granularity Status**: ✅ **All stories pass ceilings.** No splits needed.
+
+---
+
+## Parallelism Check
+
+Both stories are independent in design and can be initiated in parallel:
+- Story 1.1 defines the endpoint logic.
+- Story 1.2 defines the test logic.
+
+In execution order, 1.2 would typically follow 1.1 (test after implementation), but they can be assigned to two team members simultaneously and worked on in parallel with a small ordering dependency.
+
+**Parallelism Status**: ✅ **Fits team_size = 2.**
