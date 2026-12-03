@@ -1,15 +1,44 @@
-# Personas — bookshelf-api
+# Personas — AIRE Iteration 1
 
-> **Existing-system context derived locally; Atlas was not consulted.**
+---
 
-## Persona 1: Developer / Service Operator
+## Persona 1: Sam, DevOps Engineer
 
-| Field | Value |
-|---|---|
-| Name | Dev/Ops team member |
-| Role | Developer or operator running or integrating with bookshelf-api |
-| Goals | Quickly confirm the service is alive and healthy; understand uptime and data state at a glance |
-| Pain Points | No existing health signal — must inspect logs or attempt a data endpoint to check liveness |
-| Relevant Stories | 1.1 — Add GET /health endpoint |
+**Role**: Operations / Infrastructure / Site Reliability  
+**Responsibility**: Monitor service health, uptime, and operational readiness  
 
-**Narrative**: As a developer or operator, I want a lightweight endpoint I can hit with curl, a load balancer probe, or a monitoring tool to confirm bookshelf-api is running and report its current uptime and book count — without making a data-altering request.
+**Goals**:
+- Quickly verify that bookshelf-api is running and responsive
+- Integrate health checks into monitoring dashboards and alerting systems
+- Reduce mean time to detection (MTTD) for service outages
+
+**Pain Points**:
+- No standardized health endpoint on this service (had to infer status from other routes)
+- Monitoring scripts and dashboards are fragile without a dedicated health check
+- Cannot easily distinguish between "service is down" and "service is running but slow"
+
+**Characteristics**:
+- Familiar with HTTP, REST, and JSON
+- Runs automated monitoring and alerting (Prometheus, Datadog, CloudWatch, etc.)
+- Needs simple, predictable endpoints with minimal latency
+- Prefers no-auth endpoints for health checks (simpler to configure and troubleshoot)
+
+**Story Coverage**:
+- **Story 1.1**: Add GET /health Endpoint
+
+**Devices & Tools**:
+- Monitoring platform (Prometheus, Datadog, etc.)
+- Curl, Postman, or similar HTTP tools for ad-hoc verification
+- Alerting system (PagerDuty, OpsGenie, etc.)
+
+**Quote**:
+> "I need a simple, public endpoint I can poll every 10 seconds. If it's down, I wake up. If it's up, my dashboard is green. That's it."
+
+---
+
+## Assumptions
+
+- Persona derived from business context in requirements.md ("supports monitoring and uptime verification")
+- No end-user/customer personas needed; this is an operational/internal feature
+- Single persona is sufficient for iteration 1 (scope is narrow)
+- Future personas (e.g., Platform Engineering, Development) may emerge in later iterations
