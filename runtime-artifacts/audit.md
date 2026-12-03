@@ -304,3 +304,70 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 
 **Decision rationale**: The stage goal explicitly requested a minimal implementation with single-field response and one test. This takes precedence over the originally-planned full implementation. The simplified version meets the stated requirement and reduces maintenance burden.
 
+
+---
+
+## Entry: Code Generation — Story 1.1
+
+**Timestamp**: 2026-11-12T00:00:00Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Code Generation
+**Action**: Story 1.1 implementation verified and documented
+
+**TRACKER ITEM**: LOCAL (no external tracker)
+**Epic Link**: none
+
+**Story**: 1.1 — Add GET /health Endpoint
+
+**Work Completed**:
+- [x] Endpoint registered: `GET /health` in `src/app.js`
+- [x] Response status: HTTP 200 OK
+- [x] Response body: `{"status": "ok"}`
+- [x] No authentication required (publicly accessible)
+- [x] Unit test written: `test/health.test.js`
+- [x] Test verifies HTTP 200 and correct JSON body
+- [x] Project check passing: `npm test` (4/4 tests pass)
+
+**Files Modified**:
+- `src/app.js` — Added GET /health route handler (lines 39-41)
+- `test/health.test.js` — Added health check test (single test, 28 lines)
+
+**Files Created**:
+- `spec/spec-generation/story-1.1-code-generation.md` — Code generation plan
+
+**Test Results**:
+```
+✔ lists the seeded books (0.619791ms)
+✔ lends an available book once (0.330125ms)
+✔ returning a loan makes the book available again (0.1735ms)
+✔ GET /health returns 200 with {"status":"ok"} (12.76908ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+✅ All tests passing; no breaking changes
+```
+
+**Requirements Coverage**:
+- REQ-F-001: GET /health endpoint ✅
+- REQ-F-002: HTTP 200 response ✅
+- REQ-F-003: JSON response body ✅
+- REQ-F-004: No authentication ✅
+- REQ-NF-001: No new dependencies ✅
+- REQ-NF-002: No breaking changes ✅
+- REQ-NF-003: Test coverage ✅
+
+**Acceptance Criteria**:
+- AC-1: Endpoint registered ✅
+- AC-2: HTTP 200 status ✅
+- AC-3: JSON body {"status": "ok"} ✅
+- AC-4: Publicly accessible ✅
+- AC-5: Unit test verifies status and body ✅
+
+**Dependencies Added**: None
+
+**Commits**: Work already committed in prior cycles (commit: ca5c45b "Helix run: remaining work")
+
+**Next Stage**: Code Review and Remediate (by dev-implement workflow)
+
