@@ -1,131 +1,132 @@
-# Architecture — bookshelf-api: Health Endpoint Cycle
+# Architecture: bookshelf-api (Health Endpoint)
 
-> **Existing-system context derived locally; Atlas was not consulted.**
-
-**Generated**: 2026-10-22T05:14:02Z
-**Version**: 1
-**Cycle**: health-endpoint (epic/health-endpoint branch)
-
----
+> **Version**: 1.0.0 · **Generated**: 2025-01-21T00:00:00Z · **AIRE**: v1
+> **Derived from**: spec/plans/requirements.md, spec/plans/stories.md, spec/plans/nfr.md, runtime-artifacts/aire-state.md
+> **Existing-system baseline**: brownfield (Express application already deployed)
 
 ## 1. System Context
 
-bookshelf-api is a single-process Node.js / Express REST API (in-memory store, no database, no
-auth, no external services). This cycle adds one read-only health endpoint; all other components
-are unchanged.
-
 ```mermaid
-graph TD
-    Client["HTTP Client\n(curl / load balancer / monitoring)"]
-    API["bookshelf-api\nNode.js / Express 4.x\n(port 3000)"]
-    Store["In-Memory Store\n(Map: books, Map: loans)"]
-    Runtime["Node.js Runtime\nprocess.uptime()"]
-
-    Client -->|GET /health| API
-    API -->|listBooks().length| Store
-    API -->|process.uptime()| Runtime
-    API -->|200 OK JSON| Client
+C4Context
+    title System Context — bookshelf-api with Health Endpoint
+    
+    Person(devops, "DevOps Engineer", "Monitors service health")
+    System(bookshelf, "bookshelf-api", "REST API for book inventory")
+    System_Ext(monitor, "Monitoring Dashboard", "Displays service status")
+    
+    Rel(devops, monitor, "Views uptime")
+    Rel(monitor, bookshelf, "Calls GET /health")
+    Rel(devops, bookshelf, "May debug via CLI")
 ```
 
-## 2. Component Architecture
+**Context**:  
+The bookshelf-api is an existing Express.js REST service deployed in a shared environment. External monitoring systems (and DevOps engineers) call the new `GET /health` endpoint to verify the service is running. The endpoint returns a constant OK status and requires no authentication.
 
-```mermaid
-graph LR
-    server["src/server.js\nEntry point"]
-    app["src/app.js\nRouter\n+ NEW: GET /health"]
-    store["src/store.js\nIn-memory store\n(unchanged)"]
-
-    server --> app
-    server --> store
-    app --> store
-```
-
-**Delta this cycle**: one route added to `src/app.js`. `src/store.js` and `src/server.js` unchanged.
-
-## 3. API Surface (after this cycle)
-
-| Method | Path | Description |
-|---|---|---|
-| GET | /books | List all books |
-| GET | /books/:id | Fetch book by ID |
-| POST | /books | Add a book |
-| POST | /books/:id/loans | Lend a book |
-| POST | /loans/:id/return | Return a loan |
-| **GET** | **/health** | **NEW — health check** |
-
-## 4. Data Flow — Health Endpoint
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant A as app.js
-    participant S as store.js (read-only)
-    participant R as Node.js Runtime
-
-    C->>A: GET /health
-    A->>S: listBooks()
-    S-->>A: Book[]
-    A->>R: process.uptime()
-    R-->>A: seconds (float)
-    A-->>C: 200 OK {"status":"ok","uptimeSeconds":N,"bookCount":M}
-```
-
-## 5. Technology Stack (unchanged)
-
-- Runtime: Node.js >= 20
-- Framework: Express ^4.19.2
-- Test runner: `node:test` + `node:assert` (built-in)
-- Store: in-memory Maps (no DB)
-
-## 6. Security Baseline (always enabled)
-
-- Endpoint returns only non-sensitive operational data (uptime, book count)
-- No credentials, PII, or stack traces in the response
-- No authentication required (internal health probe)
-- No new attack surface beyond the existing Express server
-
-## 7. Application Design Decisions
-
-| Decision | Choice | Reason |
-|---|---|---|
-| Implementation location | `src/app.js` — new route | Consistent with all other routes; no new files |
-| Uptime source | `process.uptime()` | Built-in, reliable, no deps |
-| Book count source | `store.listBooks().length` | Reuses existing exported function |
-| No new source files | Single route addition | "Keep it small" principle + REQ-NF-01 |
+**Actors**:
+- **Monitoring Dashboard / External Health Checkers**: Poll GET /health to include the service in uptime dashboards
+- **DevOps Engineers**: Read health check results to debug availability issues
 
 ---
 
-## 10. Verifiable Constraints
+## 2. Component Inventory
 
-These constraints are mechanically checked by the J1 evaluation gate against the merged code.
+| Component | Responsibility | Status | Source |
+|-----------|-----------------|--------|--------|
+| **bookshelf-api (Express App)** | REST API serving book inventory operations and health checks | Existing, modified | Brownfield baseline (reverse-engineering) |
+| **GET /health Route Handler** | Respond with static JSON `{"status": "ok"}` and HTTP 200 | New | Story 1.1, REQ-F-001 through REQ-F-003 |
+| **Health Unit Test** | Verify GET /health returns HTTP 200 and correct JSON body | New | Story 1.1, REQ-NF-003 |
 
-```json
-[
-  {
-    "id": "VC-01",
-    "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-    "weight": 0.40,
-    "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
-  },
-  {
-    "id": "VC-02",
-    "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
-    "weight": 0.25,
-    "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
-  },
-  {
-    "id": "VC-03",
-    "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
-    "weight": 0.20,
-    "evidence": "package.json diff shows no new entries"
-  },
-  {
-    "id": "VC-04",
-    "description": "All pre-existing tests continue to pass after adding the health endpoint",
-    "weight": 0.15,
-    "evidence": "node --test test/*.test.js reports 0 failures"
-  }
-]
+```mermaid
+flowchart TB
+    subgraph app["Express Application (bookshelf-api)"]
+        direction TB
+        route1["GET /health Route"]
+        route2["Existing Routes (GET /books, etc.)"]
+        middleware["Middleware Stack"]
+        route1 -.->|unchanged| middleware
+        route2 -.->|unchanged| middleware
+    end
+    
+    subgraph test["Test Suite (node:test)"]
+        health_test["health.test.js<br/>(New)"]
+        existing_test["books.test.js<br/>(Existing)"]
+    end
+    
+    client["HTTP Client<br/>(Monitoring System)"]
+    client -->|GET /health| route1
+    client -->|GET /books| route2
+    
+    health_test -->|validates| route1
+    existing_test -->|validates| route2
+    
+    style route1 fill:#90EE90
+    style health_test fill:#90EE90
+    style middleware fill:#87CEEB
+    style existing_test fill:#E8E8E8
+    style route2 fill:#E8E8E8
 ```
 
-**Weight sum**: 0.40 + 0.25 + 0.20 + 0.15 = **1.00** ✓
+**Status Legend**:
+- 🟢 **New**: Git diff shows addition (line +)
+- 🔵 **Existing**: No change, already in baseline (line context)
+- 🟡 **Modified**: Git diff shows change (line -, line +)
+
+---
+
+## 3. Layering and Boundaries
+
+**Express Route Layer** (top): HTTP entry points  
+↓ (may call)  
+**Middleware** (optional, existing): Logging, error handling, CORS (unchanged)  
+↓  
+**Route Handlers** (new GET /health; existing GET /books, etc.): Synchronous response logic  
+
+**Rule: Static Response Rule**  
+All new route handlers (including GET /health) must return a constant response without calling service layer, data access layer, or external services. Static health endpoint cannot depend on runtime state.
+
+**Rule: No Cross-Route Dependencies**  
+GET /health must not call any service function that also serves other routes. No shared validation, no shared dependencies.
+
+**Forbidden**: 
+- Database queries in GET /health
+- Calls to business logic service layer
+- Dependencies on other route handlers
+- Conditional logic based on application state
+
+---
+
+## 4. Data Architecture
+
+**Data Model**: None introduced.
+
+**Existing Data Model** (unchanged):
+- Book inventory stored in existing database (location and schema per aire-state.md)
+- GET /books, POST /books endpoints unchanged
+
+**New Endpoint Data**:
+- GET /health returns literal JSON object: `{"status": "ok"}`
+- No persistence, no schema, no transaction boundaries
+- Response is deterministic constant; no transformation pipeline
+
+**ER Diagram**: Not applicable (no data model changes).
+
+---
+
+## 5. API and Integration Contracts
+
+**New Contract: GET /health**
+
+| Attribute | Value |
+|-----------|-------|
+| **Method** | GET |
+| **Path** | `/health` |
+| **Host** | Same as existing bookshelf-api service |
+| **Authentication** | None (public endpoint) |
+| **Request Headers** | None required |
+| **Request Body** | None (GET has no body) |
+| **Response Status** | 200 OK (success); no error responses defined |
+| **Response Content-Type** | `application/json` |
+| **Response Body** | `{"status": "ok"}` (literal) |
+| **Versioning** | Not versioned (simple, stable health check) |
+
+**Example**:
