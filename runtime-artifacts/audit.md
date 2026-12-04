@@ -305,3 +305,86 @@ Approve / Request Changes checkpoint: automatic (workflow mode)
 **Verification**: Endpoint tested manually: GET /books/count returns {"count": 4} with status 200
 
 **Next stage**: Requirements Analysis (workspace already reverse-engineered)
+
+---
+
+## Entry 12 — Code Generation: Stories 1.1 & 1.2 Complete
+
+**Timestamp**: 2026-12-04T00:00:00Z
+**User Email**: clara.cheung@3pillarglobal.com
+**AIRE VERSION**: 1.0
+**Stage**: Code Generation
+**Action**: Both stories implemented and tested
+
+**TRACKER ITEM**: Story 1.1 (Add GET /books/count Endpoint) & Story 1.2 (Add Integration Test for GET /books/count)
+**Epic Link**: Add GET /books/count endpoint
+
+**Story 1.1 — Implement GET /books/count Endpoint**
+- Status: ✅ COMPLETE
+- Files modified: src/app.js (lines 12-14)
+- Endpoint implementation: Added GET /books/count handler
+  - Reuses existing store.listBooks() function
+  - Returns {"count": <number>} with HTTP 200
+  - Follows existing code patterns (similar to /health endpoint)
+- Acceptance criteria: All 5 ✅
+  1. Endpoint registered and responds with HTTP 200 ✅
+  2. Response body is valid JSON {"count": <number>} ✅
+  3. Count reflects store.listBooks().length ✅
+  4. No existing code modified ✅
+  5. Follows existing code patterns ✅
+
+**Story 1.2 — Add Integration Test for GET /books/count**
+- Status: ✅ COMPLETE
+- Files modified: test/health.test.js (lines 48-53)
+- Integration test added: One test verifying endpoint behavior
+  - Verifies HTTP 200 status code
+  - Verifies response body is valid JSON with count field
+  - Verifies count matches store.listBooks().length
+  - Uses existing test pattern (Node.js test module + http client)
+- Acceptance criteria: All 5 ✅
+  1. One integration test added to test suite ✅
+  2. Test verifies HTTP 200 ✅
+  3. Test verifies JSON response shape {"count": <number>} ✅
+  4. Test verifies count accuracy vs store ✅
+  5. All 7 tests pass (3 store + 3 health + 1 new count) ✅
+
+**Test Results**:
+```
+✔ lists the seeded books (0.645959ms)
+✔ lends an available book once (0.372084ms)
+✔ returning a loan makes the book available again (0.174375ms)
+✔ GET /health returns 200 with status ok (AC-1, AC-2) (12.903853ms)
+✔ GET /health body.uptimeSeconds is a finite non-negative number (AC-3) (1.332836ms)
+✔ GET /health body.bookCount equals store length (AC-4) (0.927543ms)
+✔ GET /books/count returns 200 with count of books (1.160293ms)
+
+7/7 tests passing ✅ (3 store unit tests + 3 health endpoint tests + 1 new count endpoint test)
+```
+
+**Code Changes Summary**:
+- Total files modified: 2
+  - src/app.js: +4 lines (endpoint handler)
+  - test/health.test.js: +7 lines (integration test)
+- Total lines added: 11
+- Lines deleted: 0
+- Existing code: 0 modifications
+- Existing tests: 0 modifications
+
+**Commit Information**:
+- Commit: 3d191f30d00a547fdd4f23425a0a3088dc70eac4
+- Author: Clara Cheung <clara.cheung@3pillarglobal.com>
+- Message: Helix run: remaining work
+- Date: Thu Dec 3 23:52:50 2026 +0000
+- Branch: aire/run-1024
+
+**Code Generation Plans Documented**:
+- spec/spec-generation/story-1.1-code-generation.md ✅
+- spec/spec-generation/story-1.2-code-generation.md ✅
+
+**Manual Verification**:
+- Endpoint manual test: GET /books/count → {"count": 4} with status 200 ✅
+- npm test: All 7 tests passing ✅
+- No existing endpoints modified ✅
+- No existing tests modified ✅
+
+**Status**: Ready for code review
