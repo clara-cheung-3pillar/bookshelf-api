@@ -19,3 +19,8 @@ test('returning a loan makes the book available again', () => {
   store.giveBack(loan.id);
   assert.equal(store.getBook(2).available, true);
 });
+
+test('getAuthors returns distinct authors sorted alphabetically from seeded books', () => {
+  const authors = store.getAuthors();
+  assert.deepEqual(authors, ['Andrew Hunt', 'Martin Fowler', 'Martin Kleppmann', 'Nicole Forsgren']);
+});
