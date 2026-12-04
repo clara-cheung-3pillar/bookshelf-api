@@ -57,8 +57,8 @@
 | Story ID | Title | Requires | Tracker ID | Status | PR | Merged | Start | End | Recorded |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Add GET /health endpoint | none | LOCAL | Ready for Testing | https://github.com/clara-cheung-3pillar/bookshelf-api/pull/1 | yes | 2026-10-22T05:29:58Z | 2026-10-22T05:52:03Z | 2026-10-22T05:52:03Z |
-| 1.1 (Iter 2) | Implement GET /books/count Endpoint | none | LOCAL | Ready for Testing | — | — | 2026-11-12T10:30:00Z | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z |
-| 1.2 (Iter 2) | Add Integration Test for GET /books/count | 1.1 (Iter 2) | LOCAL | Ready for Testing | — | — | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z |
+| 1.1 (Iter 2) | Implement GET /books/count Endpoint | none | LOCAL | In Development | — | — | 2026-11-12T10:30:00Z | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z |
+| 1.2 (Iter 2) | Add Integration Test for GET /books/count | 1.1 (Iter 2) | LOCAL | In Development | — | — | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z | 2026-11-12T10:40:00Z |
 
 ## Dependency Graph
 
@@ -87,6 +87,7 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 
 ### EXECUTION PHASE (Iteration 2 - /books/count endpoint)
 - [x] Code Generation — 2026-11-12T10:30:00Z (Story 1.1: Implement GET /books/count Endpoint)
+- [x] Code Generation — 2026-11-12T10:40:00Z (Story 1.2: Add Integration Test for GET /books/count)
 
 ## CI/CD Configuration
 - Enabled: No
@@ -94,4 +95,4 @@ Ready stories (no prerequisites, can start immediately): **1.1**
 - Recorded: 2026-10-22T05:14:02Z
 
 ## Current Status
-Iteration 2: Code Generation complete. Story 1.1 (Implement GET /books/count Endpoint) is complete. All 7 tests passing (3 store unit tests + 3 health endpoint tests + 1 new count endpoint test). npm test command fixed to properly discover test files. Ready for Code Review.
+Iteration 2: Code Generation complete. Both Story 1.1 (Implement GET /books/count Endpoint) and Story 1.2 (Add Integration Test for GET /books/count) are complete. All 7 tests passing (3 store unit tests + 3 health endpoint tests + 1 new count endpoint test). Ready for code review.
