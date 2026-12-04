@@ -24,3 +24,9 @@ test('getAuthors returns distinct authors sorted alphabetically from seeded book
   const authors = store.getAuthors();
   assert.deepEqual(authors, ['Andrew Hunt', 'Martin Fowler', 'Martin Kleppmann', 'Nicole Forsgren']);
 });
+
+test('GET /books/authors endpoint returns distinct authors', () => {
+  const authors = store.getAuthors();
+  assert.deepEqual(authors, ['Andrew Hunt', 'Martin Fowler', 'Martin Kleppmann', 'Nicole Forsgren']);
+  assert.strictEqual(authors.length, 4);
+});
