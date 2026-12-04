@@ -1,131 +1,92 @@
-# Architecture — bookshelf-api: Health Endpoint Cycle
+# Architecture: bookshelf-api (GET /books/count Endpoint)
 
-> **Existing-system context derived locally; Atlas was not consulted.**
-
-**Generated**: 2026-10-22T05:14:02Z
-**Version**: 1
-**Cycle**: health-endpoint (epic/health-endpoint branch)
+> **Version**: 1.0.0 · **Generated**: 2026-11-12T10:30:00Z · **AIRE**: v1
+>
+> **Derived from**: 
+> - `spec/plans/epic-brief.md` (feature scope)
+> - `spec/plans/requirements.md` (functional + non-functional requirements)
+> - `spec/plans/stories.md` (user stories and ACs)
+> - `spec/plans/application-design.md` (skipped; change is purely additive)
+> - `spec/plans/functional-design.md` (business logic minimal; no new entities)
+> - `spec/plans/nfr.md` (NFR analysis: no constraints beyond code patterns)
+> - `spec/plans/infrastructure-design.md` (no new infrastructure required)
+> - `runtime-artifacts/aire-state.md` (project context, team_size=2)
+>
+> **Existing-system baseline**: bookshelf-api monolithic Express 4.x REST API (Iteration 1 reverse-engineering complete; see `spec/plans/existing-system.md`)
 
 ---
 
 ## 1. System Context
 
-bookshelf-api is a single-process Node.js / Express REST API (in-memory store, no database, no
-auth, no external services). This cycle adds one read-only health endpoint; all other components
-are unchanged.
+**bookshelf-api** is a lightweight Node.js/Express REST service that exposes a bookstore's catalog. The new GET /books/count endpoint extends this service with a simple query operation: return the total number of books in the store.
 
 ```mermaid
-graph TD
-    Client["HTTP Client\n(curl / load balancer / monitoring)"]
-    API["bookshelf-api\nNode.js / Express 4.x\n(port 3000)"]
-    Store["In-Memory Store\n(Map: books, Map: loans)"]
-    Runtime["Node.js Runtime\nprocess.uptime()"]
-
-    Client -->|GET /health| API
-    API -->|listBooks().length| Store
-    API -->|process.uptime()| Runtime
-    API -->|200 OK JSON| Client
+C4Context
+    title System Context: bookshelf-api
+    
+    Person(user, "API Consumer", "Calls REST endpoints")
+    System(api, "bookshelf-api", "Express 4.x REST server\nIn-memory BookStore")
+    Rel(user, api, "GET /books\nGET /health\nGET /books/count (NEW)")
 ```
 
-## 2. Component Architecture
+**System Responsibility**: 
+- Maintain an in-memory catalog of books
+- Expose CRUD and query endpoints over HTTP
+- Support integration testing via npm test runner
 
-```mermaid
-graph LR
-    server["src/server.js\nEntry point"]
-    app["src/app.js\nRouter\n+ NEW: GET /health"]
-    store["src/store.js\nIn-memory store\n(unchanged)"]
+**External Dependencies**: None. The system is self-contained with no databases, message queues, or external services.
 
-    server --> app
-    server --> store
-    app --> store
-```
-
-**Delta this cycle**: one route added to `src/app.js`. `src/store.js` and `src/server.js` unchanged.
-
-## 3. API Surface (after this cycle)
-
-| Method | Path | Description |
-|---|---|---|
-| GET | /books | List all books |
-| GET | /books/:id | Fetch book by ID |
-| POST | /books | Add a book |
-| POST | /books/:id/loans | Lend a book |
-| POST | /loans/:id/return | Return a loan |
-| **GET** | **/health** | **NEW — health check** |
-
-## 4. Data Flow — Health Endpoint
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant A as app.js
-    participant S as store.js (read-only)
-    participant R as Node.js Runtime
-
-    C->>A: GET /health
-    A->>S: listBooks()
-    S-->>A: Book[]
-    A->>R: process.uptime()
-    R-->>A: seconds (float)
-    A-->>C: 200 OK {"status":"ok","uptimeSeconds":N,"bookCount":M}
-```
-
-## 5. Technology Stack (unchanged)
-
-- Runtime: Node.js >= 20
-- Framework: Express ^4.19.2
-- Test runner: `node:test` + `node:assert` (built-in)
-- Store: in-memory Maps (no DB)
-
-## 6. Security Baseline (always enabled)
-
-- Endpoint returns only non-sensitive operational data (uptime, book count)
-- No credentials, PII, or stack traces in the response
-- No authentication required (internal health probe)
-- No new attack surface beyond the existing Express server
-
-## 7. Application Design Decisions
-
-| Decision | Choice | Reason |
-|---|---|---|
-| Implementation location | `src/app.js` — new route | Consistent with all other routes; no new files |
-| Uptime source | `process.uptime()` | Built-in, reliable, no deps |
-| Book count source | `store.listBooks().length` | Reuses existing exported function |
-| No new source files | Single route addition | "Keep it small" principle + REQ-NF-01 |
+**Audiences**:
+- API consumers: code or tools calling REST endpoints
+- API developers: implement and test endpoints
+- Operations: run the monolithic Node.js process
 
 ---
 
-## 10. Verifiable Constraints
+## 2. Component Inventory
 
-These constraints are mechanically checked by the J1 evaluation gate against the merged code.
+| Component | Responsibility | Status | Source |
+|-----------|---|---|---|
+| **Express Router (src/app.js)** | Register routes, dispatch HTTP requests to handlers | Modified (add GET /books/count route) | Workspace Detection + existing codebase |
+| **BookStore Service (src/store.js)** | In-memory data store; provide `listBooks()` method to retrieve all books | Existing (no change) | Existing codebase; reused by new endpoint |
+| **Health Handler (src/app.js, GET /health)** | Reference implementation; pattern to copy for /books/count | Existing (no change) | Existing codebase |
+| **Count Handler (src/app.js, GET /books/count)** | NEW: Query store, count books, return JSON | New | Story 1.1 implementation |
+| **Integration Test Suite (test/health.test.js)** | Verify endpoint correctness | Modified (add one test for /books/count) | Story 1.2 test code |
+| **npm Test Runner (Node.js)** | Execute unit and integration tests | Existing (no change) | Existing codebase; unchanged configuration |
 
-```json
-[
-  {
-    "id": "VC-01",
-    "description": "GET /health returns HTTP 200 with JSON body containing status, uptimeSeconds and bookCount",
-    "weight": 0.40,
-    "evidence": "test/health.test.js assertions on statusCode, body.status, body.uptimeSeconds, body.bookCount"
-  },
-  {
-    "id": "VC-02",
-    "description": "Implementation is confined to a single route in src/app.js; no new files created in src/",
-    "weight": 0.25,
-    "evidence": "git diff epic/health-endpoint main -- src/ shows only src/app.js modified"
-  },
-  {
-    "id": "VC-03",
-    "description": "No new npm dependencies introduced (package.json devDependencies and dependencies unchanged)",
-    "weight": 0.20,
-    "evidence": "package.json diff shows no new entries"
-  },
-  {
-    "id": "VC-04",
-    "description": "All pre-existing tests continue to pass after adding the health endpoint",
-    "weight": 0.15,
-    "evidence": "node --test test/*.test.js reports 0 failures"
-  }
-]
+**Component Diagram** (Express app layer with handler functions and service integration):
+
+```mermaid
+flowchart TB
+    subgraph app["Express Application (src/app.js)"]
+        router["HTTP Router"]
+        health_h["Health Handler<br/>(GET /health)"]
+        count_h["Count Handler<br/>(GET /books/count) [NEW]"]
+        router -->|GET /health| health_h
+        router -->|GET /books/count| count_h
+    end
+    
+    subgraph service["Service Layer (src/store.js)"]
+        store["BookStore<br/>listBooks()"]
+    end
+    
+    health_h -->|call| store
+    count_h -->|call| store
+    
+    subgraph test["Test Layer (test/)"]
+        health_test["health.test.js<br/>3 health tests + 1 count test [NEW]"]
+    end
+    
+    health_test -.->|calls| router
 ```
 
-**Weight sum**: 0.40 + 0.25 + 0.20 + 0.15 = **1.00** ✓
+**Legend**:
+- `[NEW]` = added in this iteration
+- Solid arrows = code dependencies
+- Dashed arrows = test-time calls
+
+---
+
+## 3. Layering and Boundaries
+
+### Permitted Dependencies
