@@ -51,3 +51,19 @@ test('GET /books/authors returns empty array when store is empty', () => {
   const authors = store.getAuthors();
   assert.ok(Array.isArray(authors), 'must return array');
 });
+
+test('getAuthors and GET /books/authors are case-sensitive', () => {
+  store.addBook({ title: 'Book A', author: 'alice', year: 2020 });
+  store.addBook({ title: 'Book B', author: 'Alice', year: 2020 });
+  store.addBook({ title: 'Book C', author: 'ALICE', year: 2020 });
+  
+  const authors = store.getAuthors();
+  
+  assert.ok(authors.includes('alice'), 'lowercase variant must be present');
+  assert.ok(authors.includes('Alice'), 'mixed-case variant must be present');
+  assert.ok(authors.includes('ALICE'), 'uppercase variant must be present');
+  assert.strictEqual(authors.length, 7);
+  
+  const expectedOrder = ['ALICE', 'Alice', 'Andrew Hunt', 'Martin Fowler', 'Martin Kleppmann', 'Nicole Forsgren', 'alice'];
+  assert.deepEqual(authors, expectedOrder);
+});
