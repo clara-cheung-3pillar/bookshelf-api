@@ -49,4 +49,12 @@ function giveBack(loanId) {
   return { loan };
 }
 
-module.exports = { seed, addBook, listBooks, getBook, lend, giveBack };
+function getAuthors() {
+  const authorsSet = new Set();
+  for (const book of books.values()) {
+    authorsSet.add(book.author);
+  }
+  return Array.from(authorsSet).sort();
+}
+
+module.exports = { seed, addBook, listBooks, getBook, lend, giveBack, getAuthors };
