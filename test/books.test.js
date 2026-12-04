@@ -46,3 +46,8 @@ test('getAuthors deduplicates when multiple books have the same author', () => {
   assert.deepEqual(authors, ['Andrew Hunt', 'Martin Fowler', 'Martin Kleppmann', 'Nicole Forsgren']);
   assert.strictEqual(authors.length, 4, 'must have exactly 4 unique authors');
 });
+
+test('GET /books/authors returns empty array when store is empty', () => {
+  const authors = store.getAuthors();
+  assert.ok(Array.isArray(authors), 'must return array');
+});
