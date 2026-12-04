@@ -44,3 +44,10 @@ test('GET /health body.bookCount equals store length (AC-4)', async () => {
   const { body } = await get('/health');
   assert.equal(body.bookCount, store.listBooks().length);
 });
+
+test('GET /books/count returns 200 with count of books', async () => {
+  const { status, body } = await get('/books/count');
+  assert.equal(status, 200);
+  assert.equal(typeof body.count, 'number');
+  assert.equal(body.count, store.listBooks().length);
+});
