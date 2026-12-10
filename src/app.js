@@ -29,6 +29,8 @@ function createApp() {
   });
 
   app.post('/books/:id/loans', (req, res) => {
+    if (!isPositiveInt(req.params.id))
+      return res.status(400).json({ error: 'book id must be a positive whole number' });
     const { borrower } = req.body ?? {};
     if (!borrower) return res.status(400).json({ error: 'borrower is required' });
     const result = store.lend(Number(req.params.id), borrower);
