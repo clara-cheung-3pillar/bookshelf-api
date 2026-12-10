@@ -87,9 +87,13 @@ handlers, and no per-route middleware.
 
 ## 2. Desired end state
 
-- `GET /books/:id`, `POST /books/:id/loans`, and `POST /loans/:id/return` return
-  `400 { "error": "id must be a positive whole number" }` when `:id` is not a positive whole
-  number. Inputs that must trigger 400: `abc`, `1.5`, `-1`, `0` (and anything similar).
+- `GET /books/:id` and `POST /books/:id/loans` return
+  `400 { "error": "book id must be a positive whole number" }` when `:id` is not a positive
+  whole number.
+- `POST /loans/:id/return` returns
+  `400 { "error": "loan id must be a positive whole number" }` under the same condition.
+- Inputs that must trigger 400 on all three routes: `abc`, `1.5`, `-1`, `0` (and anything
+  similar).
 - A well-formed id that matches nothing continues to return 404, unchanged.
 - Three new HTTP-level regression tests (one per route) fail on the current code and pass
   after the fix.
@@ -100,34 +104,39 @@ handlers, and no per-route middleware.
 
 ### 3.1 Shared validation middleware, not per-handler guards
 
-**Decision**: add a single function `requirePositiveIntId` and register it as the first
-per-route middleware on the three affected routes.
+**Decision**: add a single middleware factory `requirePositiveIntId(resourceName)` and register
+the returned middleware as the first per-route argument on the three affected routes.
 
 ```js
-function requirePositiveIntId(req, res, next) {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id < 1) {
-    return res.status(400).json({ error: 'id must be a positive whole number' });
-  }
-  next();
+function requirePositiveIntId(resourceName) {
+  return (req, res, next) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+      return res.status(400).json({
+        error: `${resourceName} id must be a positive whole number`,
+      });
+    }
+    next();
+  };
 }
 
-app.get('/books/:id',        requirePositiveIntId, (req, res) => { ... });
-app.post('/books/:id/loans', requirePositiveIntId, (req, res) => { ... });
-app.post('/loans/:id/return',requirePositiveIntId, (req, res) => { ... });
+app.get('/books/:id',         requirePositiveIntId('book'), (req, res) => { ... });
+app.post('/books/:id/loans',  requirePositiveIntId('book'), (req, res) => { ... });
+app.post('/loans/:id/return', requirePositiveIntId('loan'), (req, res) => { ... });
 ```
 
 **Why**: the reviewer explicitly asked for the rule written once and shared. Per-route Express
 middleware is the idiomatic way to do this in an app that already registers routes directly on
 `app` with no router. The alternative — a plain helper function called at the top of each
 handler — still requires the `res.status(400).json(...)` line in all three places, so only the
-boolean test is shared; that is not fully DRY. The middleware approach puts both the predicate
-and the 400 response in a single function.
+boolean test is shared; that is not fully DRY. The factory approach puts both the predicate
+and the 400 response in a single function, while the `resourceName` argument lets the two book
+routes and the loan route each produce a contextually accurate message (see Decision 3.3).
 
-**Why not a global `app.use` guard**: only three of the six routes require this check, and each
-has a differently-named param (`:id` in all three, but the concept differs — book id vs loan id).
-A global guard would need to inspect the route pattern to decide whether to validate, adding
-complexity that per-route registration avoids entirely.
+**Why not a global `app.use` guard**: only three of the six routes require this check, and they
+take ids of two different kinds (book vs loan). A global guard would need to inspect the route
+pattern to decide whether to validate and which label to use, adding complexity that per-route
+registration avoids entirely.
 
 ### 3.2 Validation predicate: `Number.isInteger(id) && id >= 1`
 
@@ -151,16 +160,25 @@ integer counter. `Number.isInteger` tests exactly the right property.
 
 ### 3.3 Error message text
 
-**Decision**: `"id must be a positive whole number"`.
+**Decision**: use two distinct messages, one per id type:
 
-This matches the wording in the issue description ("the id must be a positive whole number") and
-is self-describing for API consumers. The indefinite article "a" is used for readability; "the"
-would imply a specific id is expected.
+| Routes | Message |
+|---|---|
+| `GET /books/:id`, `POST /books/:id/loans` | `"book id must be a positive whole number"` |
+| `POST /loans/:id/return` | `"loan id must be a positive whole number"` |
+
+The `:id` on the loan return route is a loan id; the `:id` on the two book routes is a book id.
+Using a generic `"id must be a positive whole number"` would not tell the client *which* kind of
+id it got wrong. The `resourceName` parameter to the factory ('book' or 'loan') is interpolated
+into the message, so the validation logic lives in one place while the label differs per route.
+
+The wording "must be a positive whole number" matches the issue description and is
+self-describing for API consumers.
 
 ### 3.4 Error response shape
 
-**Decision**: `{ "error": "id must be a positive whole number" }` — the same shape already used
-by every other error in the API. No new envelope, no `code` field, no `field` field.
+**Decision**: `{ "error": "<message>" }` — the same shape already used by every other error in
+the API. No new envelope, no `code` field, no `field` field.
 
 ### 3.5 Validation order for POST /books/:id/loans
 
@@ -185,7 +203,9 @@ The new file will:
 - Start the app on a random port (`:0`), following the pattern in `health.test.js`.
 - Define a `get(path)` helper and a `post(path, body)` helper using Node's built-in `http`.
 - Include one `test()` block per route per invalid input (or parameterised across invalid inputs)
-  confirming status 400 and `body.error === 'id must be a positive whole number'`.
+  confirming status 400 and the correct `body.error` message:
+  `'book id must be a positive whole number'` for `GET /books/:id` and `POST /books/:id/loans`,
+  `'loan id must be a positive whole number'` for `POST /loans/:id/return`.
 - Include one `test()` block per route confirming that a large valid id (e.g. 9999) still
   returns 404, not 400 — proving the validation gate does not absorb not-found cases.
 
@@ -225,9 +245,10 @@ Not a practical risk for this application.
 ### 5.3 Validation order change on POST /books/:id/loans
 
 Before the fix, sending `POST /books/abc/loans` without a body returns 400 `borrower is
-required` (the borrower check runs first). After the fix it returns 400 `id must be a positive
-whole number`. Both are 400; the client-visible status code does not change. API consumers who
-inspect the error message text may notice the difference. This is acceptable and correct.
+required` (the borrower check runs first). After the fix it returns 400
+`book id must be a positive whole number`. Both are 400; the client-visible status code does not
+change. API consumers who inspect the error message text may notice the difference. This is
+acceptable and correct.
 
 ### 5.4 No change to the store
 
@@ -248,7 +269,7 @@ would be a separate, optional refactor.
 
 | File | Change |
 |------|--------|
-| `src/app.js` | Add `requirePositiveIntId` middleware function; register it on the three affected routes |
+| `src/app.js` | Add `requirePositiveIntId(resourceName)` middleware factory; register the returned middleware on the three affected routes |
 | `test/id-validation.test.js` | New file: HTTP-level regression tests for the three routes |
 
 No changes to `src/store.js`, `src/server.js`, or the existing test files.
