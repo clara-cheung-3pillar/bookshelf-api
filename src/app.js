@@ -33,7 +33,7 @@ function createApp() {
     res.status(201).json(store.addBook({ title, author, year }));
   });
 
-  app.post('/books/:id/loans', (req, res) => {
+  app.post('/books/:id/loans', requirePositiveIntId('book'), (req, res) => {
     const { borrower } = req.body ?? {};
     if (!borrower) return res.status(400).json({ error: 'borrower is required' });
     const result = store.lend(Number(req.params.id), borrower);
