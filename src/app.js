@@ -1,6 +1,11 @@
 const express = require('express');
 const store = require('./store');
 
+function isPositiveInt(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1;
+}
+
 function createApp() {
   const app = express();
   app.use(express.json());
@@ -10,6 +15,8 @@ function createApp() {
   });
 
   app.get('/books/:id', (req, res) => {
+    if (!isPositiveInt(req.params.id))
+      return res.status(400).json({ error: 'book id must be a positive whole number' });
     const book = store.getBook(Number(req.params.id));
     if (!book) return res.status(404).json({ error: 'Book not found' });
     res.json(book);
