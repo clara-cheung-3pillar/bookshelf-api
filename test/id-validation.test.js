@@ -110,3 +110,34 @@ test('POST /books/9999/loans returns 404', async () => {
   const { status } = await post('/books/9999/loans', { borrower: 'Alice' });
   assert.equal(status, 404);
 });
+
+// --- POST /loans/:id/return ---
+
+test('POST /loans/abc/return returns 400', async () => {
+  const { status, body } = await post('/loans/abc/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/1.5/return returns 400', async () => {
+  const { status, body } = await post('/loans/1.5/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/-1/return returns 400', async () => {
+  const { status, body } = await post('/loans/-1/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/0/return returns 400', async () => {
+  const { status, body } = await post('/loans/0/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/9999/return returns 404', async () => {
+  const { status } = await post('/loans/9999/return', {});
+  assert.equal(status, 404);
+});

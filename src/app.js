@@ -42,7 +42,7 @@ function createApp() {
     res.status(201).json(result.loan);
   });
 
-  app.post('/loans/:id/return', (req, res) => {
+  app.post('/loans/:id/return', requirePositiveIntId('loan'), (req, res) => {
     const result = store.giveBack(Number(req.params.id));
     if (result.error) return res.status(404).json({ error: 'Loan not found' });
     res.json(result.loan);
