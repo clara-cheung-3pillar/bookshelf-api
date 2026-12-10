@@ -5,11 +5,23 @@ function createApp() {
   const app = express();
   app.use(express.json());
 
+  function requirePositiveIntId(resourceName) {
+    return function (req, res, next) {
+      const n = Number(req.params.id);
+      if (!Number.isInteger(n) || n < 1) {
+        return res.status(400).json({
+          error: `${resourceName} id must be a positive whole number`,
+        });
+      }
+      next();
+    };
+  }
+
   app.get('/books', (req, res) => {
     res.json(store.listBooks());
   });
 
-  app.get('/books/:id', (req, res) => {
+  app.get('/books/:id', requirePositiveIntId('book'), (req, res) => {
     const book = store.getBook(Number(req.params.id));
     if (!book) return res.status(404).json({ error: 'Book not found' });
     res.json(book);
