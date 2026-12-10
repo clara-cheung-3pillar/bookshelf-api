@@ -4,33 +4,27 @@ Questions about the current code as it stands today.
 
 ---
 
-1. **Where does id parsing happen in `app.js`?**
-   Each of the three route handlers (`GET /books/:id`, `POST /books/:id/loans`,
-   `POST /loans/:id/return`) converts `req.params.id` with `Number()` inline at
-   the handler level. Is there any shared middleware or helper already in the
-   codebase that participates in id handling across those routes?
+1. **Where is `req.params.id` converted to a number for the three affected routes?**
+   Is that conversion handled once in a shared location, or does each of
+   `GET /books/:id`, `POST /books/:id/loans`, and `POST /loans/:id/return`
+   perform it independently?
 
-2. **What does `Number(req.params.id)` produce for non-numeric and out-of-range inputs?**
-   What does `Number()` return for a non-numeric string such as `'abc'`, for a
-   decimal such as `'1.5'`, for `'-1'`, and for `'0'`? How does the store's
-   `Map.get()` behave when called with each of those values?
+2. **What values can `Number()` produce from a URL parameter string, and how does `Map.get()` behave with those results?**
+   URL parameters always arrive as strings. What does `Number()` produce for
+   strings that are non-numeric, fractional, or represent non-positive integers?
+   For each category of result, what does the store's `Map.get()` return?
 
-3. **Do the store functions perform any id validation of their own?**
-   `getBook(id)` calls `books.get(id) ?? null`; `lend(bookId, borrower)` calls
-   `books.get(bookId)`; `giveBack(loanId)` calls `loans.get(loanId)`. Do any of
-   these functions inspect or constrain the id value before the lookup?
+3. **Do any of `getBook`, `lend`, or `giveBack` in `store.js` validate or constrain the id argument before calling `Map.get()`?**
 
-4. **What is the current test coverage for the three affected HTTP routes?**
-   `test/books.test.js` tests the store layer directly (no HTTP server).
-   `test/health.test.js` spins up a real server but only targets `/health`. Are
+4. **What HTTP-level test coverage exists today for the three affected routes?**
+   `test/books.test.js` exercises the store layer directly (no server).
+   `test/health.test.js` starts a real server but only targets `/health`. Are
    there any existing HTTP-level tests for `GET /books/:id`,
    `POST /books/:id/loans`, or `POST /loans/:id/return`?
 
-5. **How does `POST /loans/:id/return` handle the result from `store.giveBack`?**
-   The handler checks `if (result.error)` and returns 404. `store.giveBack`
-   returns `{ error: 'not_found' }` for both a missing loan id and an
-   already-returned loan. Is `'not_found'` the only error value that `giveBack`
-   can currently return?
+5. **What are all the error values that `store.giveBack` can return?**
+   Under what conditions does `giveBack` return an object with an `error`
+   property, and what values can that property take?
 
 ---
 
