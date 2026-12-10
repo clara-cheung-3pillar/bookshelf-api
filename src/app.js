@@ -40,6 +40,8 @@ function createApp() {
   });
 
   app.post('/loans/:id/return', (req, res) => {
+    if (!isPositiveInt(req.params.id))
+      return res.status(400).json({ error: 'loan id must be a positive whole number' });
     const result = store.giveBack(Number(req.params.id));
     if (result.error) return res.status(404).json({ error: 'Loan not found' });
     res.json(result.loan);

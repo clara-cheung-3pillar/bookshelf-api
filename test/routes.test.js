@@ -114,3 +114,35 @@ test('POST /books/:id/loans returns 404 for valid absent id "9999"', async () =>
   assert.equal(status, 404);
   assert.equal(body.error, 'Book not found');
 });
+
+// Slice 3: POST /loans/:id/return id validation
+
+test('POST /loans/:id/return returns 400 for id "abc"', async () => {
+  const { status, body } = await post('/loans/abc/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/:id/return returns 400 for id "1.5"', async () => {
+  const { status, body } = await post('/loans/1.5/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/:id/return returns 400 for id "-1"', async () => {
+  const { status, body } = await post('/loans/-1/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/:id/return returns 400 for id "0"', async () => {
+  const { status, body } = await post('/loans/0/return', {});
+  assert.equal(status, 400);
+  assert.equal(body.error, 'loan id must be a positive whole number');
+});
+
+test('POST /loans/:id/return returns 404 for valid absent id "9999"', async () => {
+  const { status, body } = await post('/loans/9999/return', {});
+  assert.equal(status, 404);
+  assert.equal(body.error, 'Loan not found');
+});
