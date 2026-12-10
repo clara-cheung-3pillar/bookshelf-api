@@ -1,23 +1,21 @@
 # Questions — run 1086
 
-Technical questions about the current code that must be answered before a fix is designed.
-
 ---
 
-1. **Id conversion and guard in `src/app.js`**
-   Each of the three affected routes (`GET /books/:id` lines 12–16, `POST /books/:id/loans` lines 24–31, `POST /loans/:id/return` lines 33–37) calls `Number(req.params.id)` and passes the result directly into a store function. Is there any branch or check between that conversion and the store call that tests whether the value is a positive whole number, or does the raw converted value go straight to the store with no further validation?
+1. **Id parameter handling in `src/app.js`**
+   In each of the three routes (`GET /books/:id` lines 12–16, `POST /books/:id/loans` lines 24–31, `POST /loans/:id/return` lines 33–37), what code runs between reading `req.params.id` and passing the value into the corresponding store function?
 
-2. **Store behaviour with `NaN` and non-positive numbers in `src/store.js`**
-   `getBook` (line 31), `lend` (line 35), and `giveBack` (line 44) each look up an entry in a `Map` using the id. What do these functions return when the id is `NaN` (the result of `Number('abc')`) or a valid number such as `0` or `-1` that has no matching key — specifically, which code path is taken and what value is returned to the caller in `app.js`?
+2. **Store behaviour for absent keys in `src/store.js`**
+   `getBook` (line 31), `lend` (line 35), and `giveBack` (line 44) each look up an entry in a `Map` by id. What do these functions return when called with a key that has no matching entry in the `Map`, and which response code does `app.js` send back in each case?
 
-3. **Additional source files or middleware in `src/`**
-   Are there any files in `src/` other than `app.js`, `store.js`, and `server.js` — for example a shared validation helper, an Express error handler registered with four arguments `(err, req, res, next)`, or any other middleware — through which requests to the three routes pass?
+3. **Other files and middleware in `src/`**
+   Are there any files in `src/` beyond `app.js`, `store.js`, and `server.js`, and does `app.js` register any Express middleware other than `express.json()`?
 
-4. **Existing HTTP-level test coverage for the three routes**
-   `test/books.test.js` tests the store directly and `test/health.test.js` tests the `/health` HTTP endpoint using a local `get()` helper. Do either file include HTTP-level tests for `GET /books/:id`, `POST /books/:id/loans`, or `POST /loans/:id/return`? Does the `get()` helper in `health.test.js` support sending `POST` requests with a body?
+4. **HTTP-level test coverage for the three routes**
+   `test/books.test.js` tests the store directly and `test/health.test.js` tests the `/health` endpoint over HTTP. Do either file contain HTTP-level tests for `GET /books/:id`, `POST /books/:id/loans`, or `POST /loans/:id/return`, and what HTTP methods does the `get()` helper in `health.test.js` support?
 
 5. **Loan id versus book id in `src/store.js`**
-   `POST /loans/:id/return` passes `:id` as a **loan** id to `store.giveBack`, while the other two routes use it as a **book** id. How are loan ids generated and stored (counter, type, starting value) compared with book ids, and do the two `Map` instances share any key space?
+   `POST /loans/:id/return` passes `:id` as a loan id to `store.giveBack`, while the other two routes pass it as a book id. How are loan ids and book ids generated (counter, starting value, type), and are the two id sequences kept in separate `Map` instances?
 
 ---
 
